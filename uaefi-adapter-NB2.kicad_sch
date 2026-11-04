@@ -6024,6 +6024,456 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Power_Management:AUIPS2041L"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 3.81 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+		(property "Value" "AUIPS2041L"
+				(at 3.81 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+		(property "Datasheet" "https://www.infineon.com/dgdl/Infineon-AUIPS2041-DS-v01_00-EN.pdf?fileId=5546d4625a888733015aae147a9d4c57"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		(property "Description" "Intelligent Power Low Side Switch, 68V, 5A, SOT-223"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		(property "ki_keywords" "low side switch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		(property "ki_fp_filters" "SOT?223*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AUIPS2041L_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 2.54 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "AUIPS2041L_1_1"
+				(pin input line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "DC Motor"
 		(exclude_from_sim no)
@@ -6196,24 +6646,8 @@
 		(uuid "07a21595-247d-4387-b550-9b17da6fdd86")
 	)
 	(no_connect
-		(at 187.325 265.43)
-		(uuid "18cf0e20-e1cf-4d14-bb5a-2d22a2e71262")
-	)
-	(no_connect
 		(at 213.995 275.59)
 		(uuid "4271b7cf-cb56-4019-ba66-5dd788a71571")
-	)
-	(no_connect
-		(at 187.325 270.51)
-		(uuid "4a24deb1-b72e-4a35-beb3-f633bec48e85")
-	)
-	(no_connect
-		(at 187.325 267.97)
-		(uuid "5a0cfb0e-44bd-4aea-81e1-afcbbd49169c")
-	)
-	(no_connect
-		(at 187.325 260.35)
-		(uuid "80cc81b0-0bc1-49e3-883d-883d9978e4f4")
 	)
 	(no_connect
 		(at 213.995 242.57)
@@ -6232,20 +6666,12 @@
 		(uuid "accffb99-c27c-4ba8-9626-7249ca44bb7f")
 	)
 	(no_connect
-		(at 187.325 262.89)
-		(uuid "bd1aeaea-c89a-40ce-9f1d-3786b16e4112")
-	)
-	(no_connect
 		(at 213.995 219.71)
 		(uuid "c5157d97-b5ea-4124-9d15-c81043797ebd")
 	)
 	(no_connect
 		(at 213.995 222.25)
 		(uuid "cff18bb9-daaa-4d48-8081-7db8aa003ebb")
-	)
-	(no_connect
-		(at 187.325 257.81)
-		(uuid "f509a270-48b0-4ded-a780-6859a7720bd7")
 	)
 	(bus_entry
 		(at 174.625 252.73)
@@ -6381,15 +6807,6 @@
 			(type default)
 		)
 		(uuid "91337a2a-13bd-48b6-bd9c-4bb39bd43438")
-	)
-	(bus_entry
-		(at 182.245 90.17)
-		(size -2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bdd204d2-fa0c-4e43-af26-f3b00546a644")
 	)
 	(bus_entry
 		(at 174.625 227.33)
@@ -6535,7 +6952,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.325 265.43) (xy 213.995 265.43)
+			(xy 191.135 265.43) (xy 213.995 265.43)
 		)
 		(stroke
 			(width 0)
@@ -6545,7 +6962,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 224.79) (xy 213.995 224.79)
+			(xy 179.705 224.79) (xy 213.995 224.79)
 		)
 		(stroke
 			(width 0)
@@ -6613,16 +7030,6 @@
 			(type default)
 		)
 		(uuid "32b8dd0f-7c52-49d8-be13-452d33df5ebc")
-	)
-	(wire
-		(pts
-			(xy 182.245 90.17) (xy 213.995 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "336d24e4-529f-4294-bc2d-8bf96213cb29")
 	)
 	(bus
 		(pts
@@ -6800,7 +7207,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.325 267.97) (xy 213.995 267.97)
+			(xy 191.135 267.97) (xy 213.995 267.97)
 		)
 		(stroke
 			(width 0)
@@ -7014,7 +7421,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.325 260.35) (xy 213.995 260.35)
+			(xy 191.135 260.35) (xy 213.995 260.35)
 		)
 		(stroke
 			(width 0)
@@ -7044,7 +7451,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.325 270.51) (xy 213.995 270.51)
+			(xy 191.135 270.51) (xy 213.995 270.51)
 		)
 		(stroke
 			(width 0)
@@ -7147,7 +7554,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.325 257.81) (xy 213.995 257.81)
+			(xy 191.135 257.81) (xy 213.995 257.81)
 		)
 		(stroke
 			(width 0)
@@ -7198,7 +7605,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.325 262.89) (xy 213.995 262.89)
+			(xy 191.135 262.89) (xy 213.995 262.89)
 		)
 		(stroke
 			(width 0)
@@ -7423,16 +7830,6 @@
 		)
 		(uuid "212efe06-4a93-494f-a68a-1d06d010d178")
 	)
-	(label "ETB_N"
-		(at 188.595 90.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2caedfb4-3d0d-427a-a5e8-43d276317db4")
-	)
 	(label "EGT+"
 		(at 152.4 187.325 0)
 		(effects
@@ -7543,7 +7940,7 @@
 		)
 		(uuid "71bbf46a-180e-4a79-a787-7b7682802469")
 	)
-	(label "ETB_P"
+	(label "ALT_DRV"
 		(at 194.31 100.33 180)
 		(effects
 			(font
@@ -7593,7 +7990,7 @@
 		)
 		(uuid "890cf9ff-b92f-4a07-bc33-d2a685db0c8e")
 	)
-	(label "IN_FLEX"
+	(label "IN_NEUTRAL"
 		(at 179.705 224.79 0)
 		(effects
 			(font
@@ -7603,7 +8000,7 @@
 		)
 		(uuid "a69ea5af-40b5-492c-96eb-fe2b30b28ab2")
 	)
-	(label "OUT_FUEL_PUMP"
+	(label "OUT_PUMP"
 		(at 179.705 151.13 0)
 		(effects
 			(font
@@ -11039,6 +11436,4154 @@
 				)
 			)
 		)
+	)
+	(no_connect
+		(at 30.48 163.83)
+		(uuid "379bc71c-1ee7-40e1-a197-26be77d0a3eb")
+	)
+	(no_connect
+		(at 38.1 163.83)
+		(uuid "b7054d9a-6efa-49dd-8a8c-515c55b16904")
+	)
+	(no_connect
+		(at 53.34 163.83)
+		(uuid "199f1042-8e4f-405d-8951-1e8f294602a4")
+	)
+	(no_connect
+		(at 60.96 163.83)
+		(uuid "46d03b0e-6a19-4958-a275-232900f21d63")
+	)
+	(no_connect
+		(at 68.58 163.83)
+		(uuid "0e188961-1aef-426d-98c4-27110b0484ca")
+	)
+	(no_connect
+		(at 76.2 163.83)
+		(uuid "15ad9661-d3e2-4db8-bcce-50290684ca82")
+	)
+	(no_connect
+		(at 83.82 163.83)
+		(uuid "d5709bb7-d55f-455d-b2b9-390b3549372b")
+	)
+	(no_connect
+		(at 27.94 166.37)
+		(uuid "8ad56e2b-f1a1-4185-9840-97302689bb54")
+	)
+	(no_connect
+		(at 35.56 166.37)
+		(uuid "101ad366-c218-4b25-ac93-64296bfbebc0")
+	)
+	(no_connect
+		(at 43.18 166.37)
+		(uuid "e8f24549-ddde-4436-ae25-1dab76f7e53e")
+	)
+	(no_connect
+		(at 50.8 166.37)
+		(uuid "4af079b4-b1e9-42f1-b925-706de84abb4f")
+	)
+	(no_connect
+		(at 58.42 166.37)
+		(uuid "49ec1605-fa59-410c-9744-9c06485a229e")
+	)
+	(no_connect
+		(at 66.04 166.37)
+		(uuid "128d597e-be65-4fd5-bf30-d948abb6b4d8")
+	)
+	(no_connect
+		(at 73.66 166.37)
+		(uuid "2880c042-4342-405a-afc4-b080cc914881")
+	)
+	(no_connect
+		(at 81.28 166.37)
+		(uuid "ab6d287e-4343-4d4a-b8f9-3937b7994fc8")
+	)
+	(no_connect
+		(at 25.4 168.91)
+		(uuid "9f10c178-9c35-4c9a-ade0-5b66a9f00a50")
+	)
+	(no_connect
+		(at 33.02 168.91)
+		(uuid "fe4fa6c8-336b-4810-bff9-8c83de5ae192")
+	)
+	(no_connect
+		(at 40.64 168.91)
+		(uuid "66395c19-aa64-4f57-b0e8-5374487ac51b")
+	)
+	(no_connect
+		(at 48.26 168.91)
+		(uuid "bc206a5c-773f-4857-94cd-e6f7036ba221")
+	)
+	(no_connect
+		(at 55.88 168.91)
+		(uuid "2ddcaecb-5580-41cb-8ad0-a0af2bf63a72")
+	)
+	(no_connect
+		(at 71.12 168.91)
+		(uuid "a774ed7c-e9b7-479c-9948-5148a8feb215")
+	)
+	(no_connect
+		(at 78.74 168.91)
+		(uuid "850f9610-ef34-47bf-9d46-488d391a17a4")
+	)
+	(label "2C"
+		(at 35.56 189.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a41d043a-df07-4c0e-bbae-333e34a65e96")
+	)
+	(no_connect
+		(at 43.18 189.23)
+		(uuid "e9e5626f-92dc-4d44-af04-25dfde6ada35")
+	)
+	(no_connect
+		(at 50.8 189.23)
+		(uuid "d2e2429c-df39-4be5-835b-a5fbe8d74635")
+	)
+	(no_connect
+		(at 66.04 189.23)
+		(uuid "88869a4a-64f0-49e4-87e6-8b217ae4f8d2")
+	)
+	(label "OUT_MIL"
+		(at 73.66 189.23 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "64f94633-6fca-46d8-b606-fb25df958b29")
+	)
+	(label "OUT_RAD_FAN"
+		(at 33.02 191.77 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c4a68656-ccbb-4936-8b28-4409566e40fa")
+	)
+	(no_connect
+		(at 40.64 191.77)
+		(uuid "f94b5cfb-86d1-4c99-aa55-f97d13913722")
+	)
+	(no_connect
+		(at 48.26 191.77)
+		(uuid "9f234f79-46c2-48e5-9442-6471d90620e7")
+	)
+	(label "OUT_AC_RELAY"
+		(at 55.88 191.77 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1c8b4fb5-4f57-43b4-9cf5-cf0f2ba58764")
+	)
+	(no_connect
+		(at 63.5 191.77)
+		(uuid "26ec8515-8a17-404f-a00b-6d4260766c48")
+	)
+	(label "OUT_IAC"
+		(at 71.12 191.77 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d33f63f7-89de-4864-bc15-dae271a2cf39")
+	)
+	(label "OUT_INJ1"
+		(at 30.48 194.31 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ac20b932-484e-4c1d-ab06-93b21f4fd4ab")
+	)
+	(label "OUT_INJ2"
+		(at 38.1 194.31 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "68e9d47b-ceb6-4681-be70-f3fa50b062a0")
+	)
+	(label "OUT_INJ3"
+		(at 45.72 194.31 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c261827d-4e47-4810-bd2c-a73969c9adf3")
+	)
+	(label "OUT_INJ4"
+		(at 53.34 194.31 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1a3d8f3e-838f-4a0b-95f9-7522ea05d14a")
+	)
+	(label "OUT_PUMP"
+		(at 60.96 194.31 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6209c9c6-8f31-4604-bc3d-2703621660e5")
+	)
+	(label "2P"
+		(at 68.58 194.31 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "18eded10-7979-4210-ab90-7863441e69ee")
+	)
+	(label "OUT_PURGE"
+		(at 22.86 214.63 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "df3b9430-caa5-46a1-ac5f-1179d39a0862")
+	)
+	(label "OUT_IGN1"
+		(at 30.48 214.63 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c319e1dc-a8ea-4910-a3ce-b1aeb623c3db")
+	)
+	(label "OUT_IGN2"
+		(at 38.1 214.63 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "59c4fc40-19af-487d-8454-8b71ddbd1207")
+	)
+	(no_connect
+		(at 45.72 214.63)
+		(uuid "5223e4b9-97f7-4d8f-baaf-0a640b4cfcc6")
+	)
+	(label "OUT_TACH"
+		(at 53.34 214.63 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "836d84f5-80fd-4f4d-b1b2-8f3c8a36b989")
+	)
+	(label "IN_VSS"
+		(at 66.04 214.63 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9ee0f9a7-fbf7-4760-b5c8-8361f4c8432a")
+	)
+	(label "3W"
+		(at 73.66 214.63 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "015a1d58-6727-45be-a8fe-6f9635bd4b7c")
+	)
+	(no_connect
+		(at 81.28 214.63)
+		(uuid "890ddfb3-f5be-49c3-864d-3c07e50d355d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 20.32 217.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "48d853b9-0d77-4908-ad9b-d6bee0b9054b")
+		(property "Reference" "#PWR045"
+			(at 20.32 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 20.32 221.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 20.32 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 20.32 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3393198a-e111-4e54-a2de-9ceb9280b184")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR045")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 27.94 217.17)
+		(uuid "ec8345c1-42da-4047-974a-de2da9174cb3")
+	)
+	(label "3H"
+		(at 35.56 217.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c322f2bb-7ebc-4d61-8cbf-9105502fab25")
+	)
+	(no_connect
+		(at 43.18 217.17)
+		(uuid "93344f4c-7041-4f88-b42f-fa5bc5416d7b")
+	)
+	(no_connect
+		(at 50.8 217.17)
+		(uuid "d1e65e3d-3a18-4d83-a12e-d5e80c9b4e34")
+	)
+	(no_connect
+		(at 58.42 217.17)
+		(uuid "1719a181-887d-4c69-934b-102c0dea60a5")
+	)
+	(no_connect
+		(at 63.5 217.17)
+		(uuid "2de6cb9e-e0c1-4380-b5d7-1b58e2a7cc1c")
+	)
+	(label "IN_CAM"
+		(at 71.12 217.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "51856845-ac60-447d-ae2b-11274afb671e")
+	)
+	(label "IN_CRANK"
+		(at 78.74 217.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1a2638b5-e72e-4cdd-9277-d22191373f6c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 17.78 219.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b1a5269c-5a09-4c02-82eb-bff7cbe60854")
+		(property "Reference" "#PWR046"
+			(at 17.78 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 17.78 224.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 17.78 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 17.78 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 17.78 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "21522d61-dfca-4760-92a7-44f70288c6c3")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR046")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 25.4 219.71)
+		(uuid "9576a9b2-1fa4-4579-a035-95e18237db21")
+	)
+	(no_connect
+		(at 40.64 219.71)
+		(uuid "be1a85b2-c788-4945-a0cd-85a44baeb19a")
+	)
+	(label "OUT_ALT"
+		(at 48.26 219.71 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "563bebce-83f7-4bbf-a90f-437e1bf5f173")
+	)
+	(no_connect
+		(at 55.88 219.71)
+		(uuid "ab162505-b0e1-4428-a96c-67b240b8154e")
+	)
+	(label "OUT_CHARGE"
+		(at 68.58 219.71 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "91def375-6e6f-412d-b4ee-17944c1763af")
+	)
+	(label "3X"
+		(at 76.2 219.71 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d74be120-49e4-4308-ac28-ce82ca3b8bf8")
+	)
+	(label "IN_PS"
+		(at 30.48 240.03 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "39c67549-735b-450e-be61-1509573c0113")
+	)
+	(label "IN_AC_REQ"
+		(at 38.1 240.03 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d4fa856e-af59-47b9-ba56-33bddce46553")
+	)
+	(label "IN_CLUTCH"
+		(at 45.72 240.03 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e0ef2557-76bc-4315-9565-4d2d55bcefbe")
+	)
+	(no_connect
+		(at 50.8 240.03)
+		(uuid "659d23a4-6009-4ec2-b372-8d9867306336")
+	)
+	(label "IN_IAT"
+		(at 58.42 240.03 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3214b20f-a05c-4a17-a34a-6748416151d7")
+	)
+	(no_connect
+		(at 73.66 240.03)
+		(uuid "8b1c53e0-358b-45ad-bd6c-8e702450429d")
+	)
+	(no_connect
+		(at 81.28 240.03)
+		(uuid "02cd9481-61fc-41c9-8404-39384726dc23")
+	)
+	(no_connect
+		(at 93.98 240.03)
+		(uuid "2d3070c6-732f-43a6-8d02-1ea645fb14ea")
+	)
+	(no_connect
+		(at 101.6 240.03)
+		(uuid "8ffc4121-e7c5-42e0-8937-416da29e4268")
+	)
+	(no_connect
+		(at 109.22 240.03)
+		(uuid "f68e9e61-1a56-440d-afdb-4cb5b8d1fa81")
+	)
+	(label "IN_BRAKE"
+		(at 27.94 242.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4568fe2c-1a90-466c-aa8d-a99807ed3d36")
+	)
+	(no_connect
+		(at 35.56 242.57)
+		(uuid "f9201d6a-8a85-4fc4-8f7a-8a20550ffdc2")
+	)
+	(label "IN_NEUTRAL"
+		(at 43.18 242.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "19bb8af2-30bb-4e00-8fc4-80f6513b6c33")
+	)
+	(no_connect
+		(at 48.26 242.57)
+		(uuid "ea526ad9-84cf-4035-8d3b-6b0ecca55ea2")
+	)
+	(label "IN_KNOCK"
+		(at 55.88 242.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "27004708-a5ac-4f28-b5b0-d2212f2c97be")
+	)
+	(label "IN_CLT"
+		(at 63.5 242.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "38fa8fa1-c36a-4916-b8a7-aa14fcce40ed")
+	)
+	(label "4S"
+		(at 71.12 242.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "50019947-4cb9-433a-8966-42490456a73b")
+	)
+	(label "IN_TPS1"
+		(at 78.74 242.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2299ddcc-8072-4f64-b0c1-b239660c9a4b")
+	)
+	(label "IN_MAF"
+		(at 83.82 242.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6175cc9c-783f-4b6f-9457-2eec4c11c8a4")
+	)
+	(no_connect
+		(at 91.44 242.57)
+		(uuid "de4050d8-199e-4ece-ad46-2875b49b3092")
+	)
+	(label "4AD"
+		(at 99.06 242.57 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1d213c88-8d2c-4c17-b863-45edeb223dc9")
+	)
+	(no_connect
+		(at 106.68 242.57)
+		(uuid "e5da032c-ee1c-490a-950b-84c08f2d9f08")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 25.4 245.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2d0f012a-58e0-4c73-ba14-129997e9f94f")
+		(property "Reference" "#PWR047"
+			(at 25.4 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 25.4 249.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 25.4 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25.4 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 25.4 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "967247cf-d988-42bc-b9aa-b4a4245e79c4")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR047")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "4D"
+		(at 33.02 245.11 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f92af611-48d6-4540-8423-fb2b17a46a8d")
+	)
+	(symbol
+		(lib_id "power:+5VP")
+		(at 53.34 245.11 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "16c30f5d-f05d-4b2f-b190-c5f70751059a")
+		(property "Reference" "#PWR048"
+			(at 53.34 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5VP"
+			(at 53.34 249.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 53.34 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 53.34 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 53.34 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3a427f46-a74e-43c4-96c5-ea1affb2094c")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR048")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 60.96 245.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d1e91542-3b9d-4690-85e4-72928c263639")
+		(property "Reference" "#PWR049"
+			(at 60.96 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 60.96 249.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.96 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60.96 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0d9d1f68-226c-430a-8d71-9d2e6831e493")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR049")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "OUT_VVT"
+		(at 68.58 245.11 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3feb0784-a1b9-4ac7-8062-29c78bcd0aae")
+	)
+	(no_connect
+		(at 76.2 245.11)
+		(uuid "bf33c809-c40d-4091-8594-235364400239")
+	)
+	(no_connect
+		(at 88.9 245.11)
+		(uuid "7376e7e9-9193-4bde-9b8c-0895cbf1eb9e")
+	)
+	(no_connect
+		(at 96.52 245.11)
+		(uuid "11f47d19-2aac-45a9-85a3-98390368f508")
+	)
+	(label "4AF"
+		(at 104.14 245.11 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0520293b-c6db-4ba7-bb70-ac7cbd02cf5a")
+	)
+	(no_connect
+		(at 30.48 265.43)
+		(uuid "267ddceb-fb3b-4c06-a998-4795d327cdba")
+	)
+	(no_connect
+		(at 38.1 265.43)
+		(uuid "aafb244e-9937-4b6c-bd9f-e86624b29c43")
+	)
+	(no_connect
+		(at 45.72 265.43)
+		(uuid "cf0797a9-3512-4a30-aaf3-2741c07947e7")
+	)
+	(no_connect
+		(at 58.42 265.43)
+		(uuid "41f2d467-25a0-4943-9f62-7d73f6ce4079")
+	)
+	(no_connect
+		(at 66.04 265.43)
+		(uuid "c03ddcef-6280-4d3b-bee8-991d572e5022")
+	)
+	(no_connect
+		(at 71.12 265.43)
+		(uuid "e35895f4-2650-4cf6-88d6-880507922c19")
+	)
+	(no_connect
+		(at 78.74 265.43)
+		(uuid "7f5e676b-d702-466d-8e37-e45a6353f7fb")
+	)
+	(no_connect
+		(at 86.36 265.43)
+		(uuid "7b927fe0-836b-45cc-ba5e-ef591b4715e9")
+	)
+	(no_connect
+		(at 93.98 265.43)
+		(uuid "d80eec6e-eacf-4bc5-a690-ce1dff56b9b2")
+	)
+	(no_connect
+		(at 27.94 267.97)
+		(uuid "52363a7d-132f-407f-8226-9c1dbf7f9625")
+	)
+	(no_connect
+		(at 35.56 267.97)
+		(uuid "2b6db4b6-817d-4f4f-bc84-fc95a91a55da")
+	)
+	(no_connect
+		(at 43.18 267.97)
+		(uuid "6c11ad50-66aa-4719-af5f-e3f1b1cfbf15")
+	)
+	(no_connect
+		(at 50.8 267.97)
+		(uuid "ea3a6eca-0ced-468d-8157-85d7a6c7011c")
+	)
+	(no_connect
+		(at 55.88 267.97)
+		(uuid "e4dd4625-6d6e-4f60-996b-8866c41f7558")
+	)
+	(no_connect
+		(at 63.5 267.97)
+		(uuid "0e507158-4f4e-4f30-ac45-fdcb271fe73d")
+	)
+	(no_connect
+		(at 68.58 267.97)
+		(uuid "c1f45213-6c32-48e2-a31e-12e44e5b3a39")
+	)
+	(no_connect
+		(at 76.2 267.97)
+		(uuid "93c83ec2-b68c-4bb7-b7cc-23f80816d0b8")
+	)
+	(no_connect
+		(at 83.82 267.97)
+		(uuid "b48e3806-840c-44e2-9baf-6f11af62b54b")
+	)
+	(no_connect
+		(at 91.44 267.97)
+		(uuid "15acf396-d3be-4133-90ca-323f6430f51f")
+	)
+	(no_connect
+		(at 25.4 270.51)
+		(uuid "4656d5fd-7e13-408f-a80c-2367b329f099")
+	)
+	(no_connect
+		(at 33.02 270.51)
+		(uuid "63041eef-1bab-48b5-bafa-a0e358ae2cbb")
+	)
+	(no_connect
+		(at 40.64 270.51)
+		(uuid "064239b5-a986-4b61-ac1e-ea008bc2ea80")
+	)
+	(no_connect
+		(at 48.26 270.51)
+		(uuid "7155ac61-ac8f-4b5f-8ffd-7ca8295c97d3")
+	)
+	(no_connect
+		(at 53.34 270.51)
+		(uuid "06b08a36-7067-4f52-a573-203221db10b0")
+	)
+	(no_connect
+		(at 60.96 270.51)
+		(uuid "4a624230-2286-441d-ab9a-5b1e87413c99")
+	)
+	(no_connect
+		(at 73.66 270.51)
+		(uuid "3ade199b-77ea-4810-bad2-b1ac8183cdca")
+	)
+	(no_connect
+		(at 81.28 270.51)
+		(uuid "ad57e562-0147-491f-9777-33269d3d5566")
+	)
+	(no_connect
+		(at 88.9 270.51)
+		(uuid "dbc8b79c-6a6f-46bf-bc33-1564a1340f9a")
+	)
+	(label "OUT_AC_RELAY"
+		(at 213.995 113.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "152ab111-28d3-4792-914b-acbb16e1fc55")
+	)
+	(label "OUT_AC_FAN"
+		(at 213.995 115.57 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a2449aed-5659-41df-b644-1ac2b77592a4")
+	)
+	(label "OUT_VVT"
+		(at 213.995 128.27 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e3ec10c3-149b-4724-be99-c39984d35a0f")
+	)
+	(label "OUT_RAD_FAN"
+		(at 213.995 130.81 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fcb783a4-5dd2-4dbf-9fc7-e59faa02d9fa")
+	)
+	(label "OUT_MAIN_RELAY"
+		(at 213.995 133.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c8380991-c09c-407d-bfab-7e0f39084a2c")
+	)
+	(label "OUT_IGN6"
+		(at 213.995 135.89 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "64168ca3-c664-459a-87ee-715bafd72efc")
+	)
+	(label "OUT_IGN5"
+		(at 213.995 143.51 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1eec00f8-5cac-456e-82ac-9df36403a534")
+	)
+	(label "OUT_PURGE"
+		(at 213.995 153.67 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6fdac4a5-7446-49b7-999b-96538f56efd4")
+	)
+	(label "OUT_IAC"
+		(at 213.995 156.21 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "68ffb859-ed3a-4fbf-a36b-316f1c3af9d5")
+	)
+	(label "IN_MAF"
+		(at 213.995 166.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "63a9b85d-cb64-49a1-8709-29c537d002fc")
+	)
+	(label "IN_CAM"
+		(at 213.995 171.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "22721a81-f8a3-4489-8dae-85345f95e862")
+	)
+	(label "IN_VSS"
+		(at 213.995 173.99 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "96bf48b0-3bec-489a-921c-956440c20e9f")
+	)
+	(label "IN_CRANK"
+		(at 213.995 176.53 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fa695b9e-12e7-4e39-8f0b-d1a9e633c302")
+	)
+	(label "IN_CLUTCH"
+		(at 213.995 181.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b577816c-9e61-416d-8a8a-3b8e61b53963")
+	)
+	(label "IN_FUEL_LEVEL"
+		(at 213.995 196.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dcac402f-d6ca-458d-b4de-52ecb870c04f")
+	)
+	(label "IN_PS"
+		(at 213.995 214.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f0382475-f53f-46e5-b013-1ab1c5a45678")
+	)
+	(label "IN_BRAKE"
+		(at 213.995 217.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "57512b6c-82c5-4d32-b666-d932dee1e30e")
+	)
+	(label "IN_AC_REQ"
+		(at 213.995 237.49 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5d769520-50ff-4038-ae75-b4eed995f62c")
+	)
+	(label "IN_KNOCK"
+		(at 213.995 247.65 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "333dcfa2-bc2a-4e72-b866-3b17150f3c15")
+	)
+	(no_connect
+		(at 213.995 92.71)
+		(uuid "847bb551-3938-4525-bf6a-2e61119d2ce1")
+	)
+	(no_connect
+		(at 213.995 102.87)
+		(uuid "dcf364b6-4654-42ef-88c4-0e3f2b56b006")
+	)
+	(no_connect
+		(at 213.995 199.39)
+		(uuid "aea8333d-28ba-4c77-8e96-4d6043108b15")
+	)
+	(no_connect
+		(at 213.995 201.93)
+		(uuid "85d5648c-f8e9-425c-a907-76fe36c74f3a")
+	)
+	(no_connect
+		(at 213.995 204.47)
+		(uuid "833f127b-7996-4c2f-8565-04aaeb07fc5c")
+	)
+	(no_connect
+		(at 213.995 207.01)
+		(uuid "4a77e828-6e39-4275-bce8-de835de5f3e6")
+	)
+	(no_connect
+		(at 213.995 234.95)
+		(uuid "f08d0f58-cbd0-4fad-ace9-6db21ca5dc94")
+	)
+	(no_connect
+		(at 156.21 224.79)
+		(uuid "66218813-0af2-455c-ad9c-7389cddee612")
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 30 300 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f9e4746d-7834-47f1-a737-00565010bd99")
+		(property "Reference" "F1"
+			(at 30 294.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fuse-Pad"
+			(at 30 305.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:PAD-1206-PAD"
+			(at 30 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "ECU supply from main relay (4AF)"
+			(at 30 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "61143384-841a-4def-9cdc-38ac4a3d2ff8")
+		)
+		(pin "2"
+			(uuid "6637dec3-93e7-48c8-ac16-68bb824fef9f")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "4AF"
+		(at 24.92 300 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "16430b7d-4cab-487c-80bb-3b8b1d3df020")
+	)
+	(symbol
+		(lib_id "misc:+12V_RAW")
+		(at 35.08 300 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4e9a3386-97df-4365-bd62-60944f503117")
+		(property "Reference" "#PWR050"
+			(at 35.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V_RAW"
+			(at 39.58 300 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 35.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "09781830-b154-4efa-af02-3e9228472af7")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR050")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 70 300 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "8a8642c8-1dd0-4780-8f0a-bd731726379d")
+		(property "Reference" "F2"
+			(at 70 294.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fuse-Pad"
+			(at 70 305.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:PAD-1206-PAD"
+			(at 70 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 70 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2P to 12V (fit after harness check)"
+			(at 70 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "77f5e724-52f2-4c05-9c8f-425e8c9262d3")
+		)
+		(pin "2"
+			(uuid "28e8853a-6a64-4cd8-a92a-a3397fe7ea36")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "F2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "2P"
+		(at 64.92 300 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4ee3031d-a845-49dc-86c4-6ec70d395599")
+	)
+	(symbol
+		(lib_id "misc:+12V_RAW")
+		(at 75.08 300 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7e2a550b-681e-4b45-b1b7-6a589976e444")
+		(property "Reference" "#PWR051"
+			(at 75.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V_RAW"
+			(at 79.58 300 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 75.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 75.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 75.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "90fba2f7-cc13-40a7-b2c5-c5eb08b76374")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 110 300 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "ff27e6d2-1d5c-4a3b-a487-0147c50e47c2")
+		(property "Reference" "F3"
+			(at 110 294.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fuse-Pad"
+			(at 110 305.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:PAD-1206-PAD"
+			(at 110 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4D to 12V (fit after harness check)"
+			(at 110 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5ae8d5ad-ed93-4434-bef0-b3d832a1173b")
+		)
+		(pin "2"
+			(uuid "a2971ec7-09dd-42c8-ba52-cd737da9511d")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "F3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "4D"
+		(at 104.92 300 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "203b48d6-5a23-4c99-abf4-b8ec9ecbf5f2")
+	)
+	(symbol
+		(lib_id "misc:+12V_RAW")
+		(at 115.08 300 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "07e86677-7d63-4fd7-9af6-7e50edd18647")
+		(property "Reference" "#PWR052"
+			(at 115.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V_RAW"
+			(at 119.58 300 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 115.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 115.08 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c71b274e-f41c-4854-8be5-663092f226bd")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 150 300 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5fba4494-aaa8-4519-95e7-b53e1a38848c")
+		(property "Reference" "JP1"
+			(at 150 294.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper"
+			(at 150 305.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
+			(at 150 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 150 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Ignition 4S to uaEFI A7"
+			(at 150 300 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "02ebc4ed-ff48-45c1-9f7f-1acf94b77a80")
+		)
+		(pin "2"
+			(uuid "6e90bc96-040f-4fef-bc17-27ffac7cccd7")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "4S"
+		(at 144.92 300 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dfd54b73-cf87-4d9a-ac42-7300a8c25da6")
+	)
+	(label "IN_VIGN"
+		(at 155.08 300 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "40437a73-26d2-4a95-aa59-eb2c72684697")
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 30 320 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8f91ca62-8700-4bd4-ba31-1bca6bbbfd34")
+		(property "Reference" "JP2"
+			(at 30 314.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper"
+			(at 30 325.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
+			(at 30 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Main relay control"
+			(at 30 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "90dc016a-91c3-4fb5-b547-d511a97f8509")
+		)
+		(pin "2"
+			(uuid "dd4585cc-a8f3-443c-91c2-a8ac55edf23d")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "JP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "3H"
+		(at 24.92 320 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a233e699-2b25-4eef-b297-694a3fadb971")
+	)
+	(label "OUT_MAIN_RELAY"
+		(at 35.08 320 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4492dd74-45b1-4ba4-8180-464f1836d8a7")
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 70 320 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "71a209e5-c377-48d8-9d31-26df4e4cf86f")
+		(property "Reference" "JP3"
+			(at 70 314.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper"
+			(at 70 325.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
+			(at 70 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 70 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A/C fan relay"
+			(at 70 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "777258c0-7d00-4484-ba62-1cf37e8763bb")
+		)
+		(pin "2"
+			(uuid "9b736e15-9709-4982-a420-06be7386a250")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "2C"
+		(at 64.92 320 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ea21ea3e-1b41-45d1-a534-e4dcb8003906")
+	)
+	(label "OUT_AC_FAN"
+		(at 75.08 320 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0795b7e6-fa59-400d-bd02-179fa9063192")
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 110 320 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "2da2c380-8ee7-42ae-bef6-efd881bdb557")
+		(property "Reference" "JP4"
+			(at 110 314.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper"
+			(at 110 325.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
+			(at 110 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fuel level (optional)"
+			(at 110 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f814eaef-4378-4bc0-a390-0229de0f25a5")
+		)
+		(pin "2"
+			(uuid "c0fb5e6c-f536-4a1a-940a-aac756db947c")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "JP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "4AD"
+		(at 104.92 320 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "70bf47b2-24db-4bf5-97d3-a8a8d6e63c4c")
+	)
+	(label "IN_FUEL_LEVEL"
+		(at 115.08 320 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aa38832f-aace-4ca0-b244-97e6ea5e4cec")
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 150 320 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "ccdb5de4-adeb-4720-bf3b-1bb52868be42")
+		(property "Reference" "JP5"
+			(at 150 314.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper"
+			(at 150 325.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
+			(at 150 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 150 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "CAN H on 3W (optional)"
+			(at 150 320 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b99b12d5-e36d-4bfd-bc9f-03a411e2f0c8")
+		)
+		(pin "2"
+			(uuid "bf317042-746b-461f-9017-8e13d52775c9")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "JP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "3W"
+		(at 144.92 320 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ac8a6c52-82f2-4279-bea8-58b424c21921")
+	)
+	(label "CANH"
+		(at 155.08 320 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8ed32a9b-da9e-42ce-a705-8768491d9ad5")
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 30 340 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "b078962d-0883-402d-be14-e76ffd1e44c6")
+		(property "Reference" "JP6"
+			(at 30 334.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper"
+			(at 30 345.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
+			(at 30 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "CAN L on 3X (optional)"
+			(at 30 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6d784b77-a285-4311-907c-a08c09d66e44")
+		)
+		(pin "2"
+			(uuid "fda4186e-9873-457e-bd22-8fc9589e5f10")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "JP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "3X"
+		(at 24.92 340 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b0ed0149-12cf-47a0-b323-9257ad755f47")
+	)
+	(label "CANL"
+		(at 35.08 340 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0709a003-c11e-42ae-ac48-457d8bf893bb")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 70 340 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5cce6b61-31bb-4a83-aaf8-64f4427aaee3")
+		(property "Reference" "R6"
+			(at 70 334.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 70 345.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 70 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 70 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Alternator control series"
+			(at 70 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3b7c1d84-1c48-4c8e-8c18-59984324315b")
+		)
+		(pin "2"
+			(uuid "db1d065c-ae4e-479d-bf3a-beece4a952e3")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ALT_DRV"
+		(at 66.19 340 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed1ba17a-d86c-46bb-aa19-ef528b5f775f")
+	)
+	(label "OUT_ALT"
+		(at 73.81 340 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "491b51a9-ffaf-4862-ab51-ce7c10da37b5")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 110 340 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "18baac89-4fc3-4020-8555-d88e48dfea50")
+		(property "Reference" "C1"
+			(at 110 334.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 110 345.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:C0805"
+			(at 110 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Alternator control filter"
+			(at 110 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b93fb9be-3f71-4b78-abf3-f1f88a1f28ed")
+		)
+		(pin "2"
+			(uuid "4f08f5f4-eed1-4f52-b9c5-7a1a9c99c02e")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "OUT_ALT"
+		(at 110 336.19 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "581b5e6c-2c98-4f68-abfa-764bd0e7dbe2")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 110 343.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aee13e2a-ad5d-41c7-9cf0-6259e94f263d")
+		(property "Reference" "#PWR053"
+			(at 110 343.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 110 348.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 110 343.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110 343.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 110 343.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5e0c4099-41bf-4bed-aeeb-74ad2168e9e0")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 150 340 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "92e8f91d-3da8-46b6-b265-27b3ff74224f")
+		(property "Reference" "R1"
+			(at 150 334.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TBD"
+			(at 150 345.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 150 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 150 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Tach pull-up to ignition"
+			(at 150 340 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3f05b66-f572-4082-a5d1-da41b67290f5")
+		)
+		(pin "2"
+			(uuid "3d98ae12-e3dc-4076-bc64-e6dac46e4861")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IN_VIGN"
+		(at 150 336.19 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c626a0a4-7c6d-4839-9256-fd116cdb95bd")
+	)
+	(label "OUT_TACH"
+		(at 150 343.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a600e5ed-ba7b-4043-8417-003c36799b58")
+	)
+	(symbol
+		(lib_id "Power_Management:AUIPS2041L")
+		(at 40 365 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea2af3d6-5ec3-40ed-af0c-351595050321")
+		(property "Reference" "Q1"
+			(at 42.54 354.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ZXMS6005SGTA"
+			(at 42.54 375.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+			(at 40 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.infineon.com/dgdl/Infineon-AUIPS2041-DS-v01_00-EN.pdf?fileId=5546d4625a888733015aae147a9d4c57"
+			(at 40 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Tach low-side driver"
+			(at 40 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C174042"
+			(at 40 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5ad515ff-d4c8-471d-83df-e177468a7bfc")
+		)
+		(pin "2"
+			(uuid "942033d6-f5f1-4836-a8b3-3943f9969977")
+		)
+		(pin "3"
+			(uuid "bb15ab95-0536-44a9-a7aa-23ad9ded825c")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "OUT_IGN5"
+		(at 29.84 365 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4484b516-795f-4d3d-b2d0-77e377c4efc0")
+	)
+	(label "OUT_TACH"
+		(at 40 357.38 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e70d3436-8c58-4f2b-a77a-71e8f72eff8c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 40 372.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ac008bb2-e750-491f-9d9b-bd717e301eb9")
+		(property "Reference" "#PWR054"
+			(at 40 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 40 377.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 40 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 40 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e6636619-ba39-4953-88b6-e71c9834a7a8")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Power_Management:AUIPS2041L")
+		(at 80 365 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bd4bd591-cb82-46b3-a271-3acdb2357e6c")
+		(property "Reference" "Q2"
+			(at 82.54 354.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ZXMS6005SGTA"
+			(at 82.54 375.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+			(at 80 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.infineon.com/dgdl/Infineon-AUIPS2041-DS-v01_00-EN.pdf?fileId=5546d4625a888733015aae147a9d4c57"
+			(at 80 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "MIL low-side driver"
+			(at 80 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C174042"
+			(at 80 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c3bac08f-dcd1-4fda-9076-e0dda49342a5")
+		)
+		(pin "2"
+			(uuid "fa9a74f4-6948-4a43-9859-72c47a23fdec")
+		)
+		(pin "3"
+			(uuid "ad49c129-365d-458a-be04-eed3a60b6d0d")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "OUT_IGN6"
+		(at 69.84 365 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "19d4d818-f753-44f9-bd85-4fd1be4c7a30")
+	)
+	(label "OUT_MIL"
+		(at 80 357.38 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ff267a88-2e6c-4615-b27a-6616b383f103")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 80 372.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9911d897-2379-4a1d-b814-c50c56d9b664")
+		(property "Reference" "#PWR055"
+			(at 80 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 80 377.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 80 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 80 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1bb0eca8-00c3-40ec-9645-9652fc27525e")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Power_Management:AUIPS2041L")
+		(at 120 365 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea7e3fc7-6171-4d7d-9d7d-ca601f2a019e")
+		(property "Reference" "Q3"
+			(at 122.54 354.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ZXMS6005SGTA"
+			(at 122.54 375.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+			(at 120 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.infineon.com/dgdl/Infineon-AUIPS2041-DS-v01_00-EN.pdf?fileId=5546d4625a888733015aae147a9d4c57"
+			(at 120 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Charge warning lamp low-side driver"
+			(at 120 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C174042"
+			(at 120 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0de149e9-ca92-43ad-a0e2-3c53419a01f4")
+		)
+		(pin "2"
+			(uuid "ffb6754b-818d-45bc-ae0f-a6a41a3ece15")
+		)
+		(pin "3"
+			(uuid "8031c3e3-0de0-4790-ad2e-67d47812ea27")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "Q3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "OUT_IGN3"
+		(at 109.84 365 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2607ad8e-2db7-46aa-9128-24076a9145f5")
+	)
+	(label "OUT_CHARGE"
+		(at 120 357.38 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "780c6551-0b21-4752-8128-cc1b924f9cfe")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 120 372.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d2b19c2a-208d-43c0-a505-8e14d2201963")
+		(property "Reference" "#PWR056"
+			(at 120 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 120 377.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 120 372.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a3e8b4c4-0d84-469e-9361-d59785e1065d")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR056")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x03_Top_Bottom")
+		(at 155 365 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a94004a6-e9de-41dd-9754-5c1447548bfe")
+		(property "Reference" "J6"
+			(at 155 359.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5569-06A2"
+			(at 155 370.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal"
+			(at 155 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 155 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LSU 4.9 (same pinout as uaEFI J3)"
+			(at 155 365 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "372cb5a9-5a15-40a5-8209-c10b0dd31594")
+		)
+		(pin "2"
+			(uuid "5754bf56-571f-41aa-964d-3afcc1882ba6")
+		)
+		(pin "3"
+			(uuid "c5ece5fb-e016-4193-860e-990d9419518e")
+		)
+		(pin "4"
+			(uuid "85c50729-d835-461d-b3a0-636231c2fe58")
+		)
+		(pin "5"
+			(uuid "c900f08e-109a-4f60-9585-84ccbb31b9e8")
+		)
+		(pin "6"
+			(uuid "d82840e9-f1d0-4d48-8b53-9748f3d2cd75")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "WBO_HTR+"
+		(at 149.92 362.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "26966992-f40b-404d-90d7-e994401040fe")
+	)
+	(label "WBO_Rtrim"
+		(at 149.92 365 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0d494bc1-5d00-4436-92fa-00ce9822e794")
+	)
+	(label "WBO_HTR-"
+		(at 149.92 367.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "701fd57b-11d0-4763-9993-934a4ec3bd9c")
+	)
+	(label "WBO_Vs"
+		(at 162.62 362.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "06e68de7-ff62-4337-8aaf-2d7f0844d3b8")
+	)
+	(label "WBO_Ip"
+		(at 162.62 365 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "592f6ca3-84e1-4cb0-bacb-60ede547942e")
+	)
+	(label "WBO_Vm"
+		(at 162.62 367.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8056a02e-49b3-4bc9-b9b4-43073c1e760b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 25 385 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "16e685b0-8765-4170-a235-0c3a900128eb")
+		(property "Reference" "R2"
+			(at 25 379.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 25 390.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 25 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Clutch switch pull-up"
+			(at 25 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "924abd4f-cb7b-42a6-9ca8-3d06d20c1324")
+		)
+		(pin "2"
+			(uuid "b40d7534-d2f9-4979-b37a-6f83815954b8")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5VP")
+		(at 25 381.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ec199819-d521-4949-93f1-d4cbce9c469d")
+		(property "Reference" "#PWR057"
+			(at 25 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5VP"
+			(at 25 376.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 25 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 25 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8ea8b20b-2947-4e49-ba55-30fdb9ef897d")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR057")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IN_CLUTCH"
+		(at 25 388.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d246a79b-2ba5-4186-9728-499e7adc5ec4")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 60 385 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f6ccee96-16ae-4c44-aca3-0509d906ff22")
+		(property "Reference" "R3"
+			(at 60 379.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 60 390.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 60 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power steering switch pull-up"
+			(at 60 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7503d475-0719-41b6-b8b6-79ca7e685be1")
+		)
+		(pin "2"
+			(uuid "1180e977-5626-44a9-a9d2-b171f3cfc03a")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5VP")
+		(at 60 381.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "867ba9e1-791b-4c97-9125-50d272347cb9")
+		(property "Reference" "#PWR058"
+			(at 60 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5VP"
+			(at 60 376.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3178aeb-4dd0-4a5b-a841-039096a99a0f")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR058")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IN_PS"
+		(at 60 388.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4832e104-c347-4260-a179-a0b56ca1caae")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 100 385 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "330284a7-7293-41b4-89fb-2f075e8b407a")
+		(property "Reference" "R4"
+			(at 100 379.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 100 390.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 100 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Brake switch pull-up (fit if switch-to-GND)"
+			(at 100 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1be5f527-c649-4482-aadd-462fb5d3dd10")
+		)
+		(pin "2"
+			(uuid "52800e0e-ec24-4912-9485-aa35eb8d2616")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5VP")
+		(at 100 381.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cdf8c2f6-d5ee-49ab-b9f0-2a016df9176d")
+		(property "Reference" "#PWR059"
+			(at 100 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5VP"
+			(at 100 376.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 100 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 100 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "beaae6ee-3ede-4017-a5ad-95be2a24678d")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR059")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IN_BRAKE"
+		(at 100 388.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c609bf56-927a-4163-9f00-9634bcddc98a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 140 385 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "37177d1f-2ca3-4f86-90f8-24f075ae9ed5")
+		(property "Reference" "R5"
+			(at 140 379.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 140 390.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 140 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 140 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A/C request pull-up (fit if switch-to-GND)"
+			(at 140 385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5e7944e9-7002-4cc0-9c0a-76b4ec3a66df")
+		)
+		(pin "2"
+			(uuid "ba9fa93c-35f4-4154-91dc-2c6bc504fecb")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5VP")
+		(at 140 381.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "208b64c7-2e22-4470-a6ea-d0d7eeb016c0")
+		(property "Reference" "#PWR060"
+			(at 140 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5VP"
+			(at 140 376.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 140 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 140 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 140 381.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a409c764-07c8-429f-8cb3-49b8237286d5")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR060")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IN_AC_REQ"
+		(at 140 388.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "80bf3da3-3cab-4ff4-aa0c-c5f9bb2529bd")
+	)
+	(no_connect
+		(at 213.995 90.17)
+		(uuid "5d09b72f-dd78-4210-afeb-8ce6da0d987e")
 	)
 	(sheet_instances
 		(path "/"

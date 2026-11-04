@@ -1,0 +1,25 @@
+(version 1)
+
+# Minimum track width per net class (net classes are defined in uaefi-adapter-NB2.kicad_pro).
+# The net class track_width is only the routing default; these rules make DRC flag tracks that are too thin.
+(rule "POWER min width"
+  (condition "A.NetClass == 'POWER'")
+  (constraint track_width (min 1.0mm)))
+(rule "GND min width"
+  (condition "A.NetClass == 'GND'")
+  (constraint track_width (min 1.0mm)))
+(rule "WBO_HTR min width"
+  (condition "A.NetClass == 'WBO_HTR'")
+  (constraint track_width (min 0.8mm)))
+(rule "INJ min width"
+  (condition "A.NetClass == 'INJ'")
+  (constraint track_width (min 0.5mm)))
+(rule "SOLENOID min width"
+  (condition "A.NetClass == 'SOLENOID'")
+  (constraint track_width (min 0.5mm)))
+(rule "LOAD min width"
+  (condition "A.NetClass == 'LOAD'")
+  (constraint track_width (min 0.3mm)))
+(rule "SENSOR_PWR min width"
+  (condition "A.NetClass == 'SENSOR_PWR'")
+  (constraint track_width (min 0.3mm)))
