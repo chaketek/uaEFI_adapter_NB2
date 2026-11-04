@@ -14,11 +14,17 @@
   - **車両側コネクタ部品** (フットプリント / シンボル / 3D モデル、Gerber 上の配置)
   - **ピンコネクション** (車両コネクタの各ピンへの機能割り当て)
 - 完成例として [rusefi/uaefi-NA6-adapter](https://github.com/rusefi/uaefi-NA6-adapter) (NA6 用アダプタ) が参考になる。
+  - NA6 も外形 154 x 159 mm、取付穴 6 個の配置が Hellen NB2 と完全に同じ (NA/NB 共通ケース)。
+  - uaEFI の配置や、どの補助コネクタを残すかの参考にできる。
 
 ## ツールチェーン
 
-- **KiCad 10.0** (ローカルにインストール済み。hellen-one の CI も KiCad 10 を使うので同じバージョンに揃える)
-- Gerber / BOM / CPL は hellen-one の GitHub Actions ワークフロー (`andreika-git/hellen-one/.github/workflows/create-board.yaml`) で生成する。Template の `.github/workflows/create-board.yaml` はこれを呼ぶだけ。
+- **KiCad 10.0** (ローカルは 10.0.3)。hellen-one の CI も KiCad 10 を使うので、同じバージョンに揃える。
+- Gerber / BOM / CPL は hellen-one の GitHub Actions ワークフロー (`andreika-git/hellen-one/.github/workflows/create-board.yaml@master`) で生成する。
+  - Template の `.github/workflows/create-board.yaml` はこれを呼ぶだけ。
+  - CI が実行するのは、サブモジュールで固定されたコミットの `hellen-one/kicad/bin/export.sh`。
+  - `export.sh` は `revision.txt` の `$BOARD_PREFIX$BOARD_SUFFIX` を名前に持つ `.kicad_sch` / `.kicad_pcb` を探す。そのため、プロジェクトのファイル名は **`uaefi-adapter-NB2.*`** でなければならない。
+  - PCB に `aux_axis_origin` が必要 (位置ファイル・ドリルの原点に使われる)。
 - サブモジュール (Template 側):
   - `hellen-one`: https://github.com/andreika-git/hellen-one (モジュールのフットプリントとビルドスクリプト)
   - `kicad6-libraries`: https://github.com/rusefi/kicad6-libraries
@@ -31,40 +37,104 @@
 - サブモジュールは Template が固定しているコミットのまま、`--recursive` で取得済み。
   - `hellen-one` は `a7f849a` (2025-08-21) で、上流 master より 57 コミット古い。
   - 上流の `update-hellen-one-reference` ワークフローでも更新できる。
-- **プロジェクト用ライブラリテーブル**: Template には無かったので、uaefi-NA6-adapter に倣って作成した。すべて `${KIPRJMOD}` 相対で登録している。
+- **プロジェクトファイル**: `uaefi-adapter-NB2.kicad_pro / .kicad_sch / .kicad_pcb / .kicad_prl`
+  - Template の `uaefi-adapter.*` から名前を変更した。
+  - sch / pcb は KiCad 10 形式に変換済み (sch `20260306`、pcb `20260206`)。
+  - 回路図の instances の project 名と、PCB の Sheetfile も新しい名前に合わせてある。
+- **`revision.txt`**: `BOARD_PREFIX=uaefi-adapter-`、`BOARD_SUFFIX=NB2`、`BOARD_REVISION=a` → 基板名は `uaefi-adapter-NB2-a`
+- **プロジェクト用ライブラリテーブル**: すべて `${KIPRJMOD}` 相対で登録している。
   - `fp-lib-table`:
     - `hellen-one-common` → `hellen-one/kicad/footprints`
     - `hellen-one-uaefi-0.2` → `hellen-one/modules/uaefi/0.2`
+    - `NB2` → `NB2.pretty`
     - `kicad6-libraries` → `kicad6-libraries`
   - `sym-lib-table`:
     - `hellen-one-uaefi-0.2` → `hellen-one/modules/uaefi/0.2/uaefi.kicad_sym`
     - `hellen-one-common` → `hellen-one/kicad/hellen-one-common.kicad_sym`
+    - `NB2` → `NB2.kicad_sym`
     - `misc` → `kicad6-libraries/misc.kicad_sym`
-  - KiCad 標準ライブラリ (`Connector_Generic`、`power`、`Connector_Molex`) はグローバルテーブルから解決される。
-  - 回路図・PCB が参照するシンボルとフットプリントは、次の `clipboard` 以外すべて解決できることを確認済み。
-- Template の PCB には **`clipboard:…` フットプリント 6 個** がある。
-  - 中身はクリップボードから貼り付けた NPTH 取付穴で、参照するライブラリが存在しない。
-  - DRC で `lib_footprint_issues` の警告が出るのはこのため。
-  - NB2 化のときに、Hellen の取付穴 (6 個) に置き換える予定。
-- ライブラリの解決を確認するとき:
-  - `kicad-cli sch erc` は、シンボルライブラリが見つからなくても違反として報告しない。シンボル側の確認には使えない。
-  - フットプリント側は `kicad-cli pcb drc --severity-all` の `lib_footprint_issues` で確認できる。
-  - シンボル側は、各 `lib_id` が実在するかを直接照合する。
-  - `kicad-cli` を実行すると `.kicad_prl` (表示設定) が書き換わる。コミットしたくない場合は元に戻す。
-- 車両コネクタ `8-5353015-1` は `kicad6-libraries` には無い。Hellen NB2 リポジトリから取り込む。
+  - KiCad 標準ライブラリ (`Connector_Generic`、`power`、`Connector_Molex`、`MountingHole`) はグローバルテーブルから解決される。
+  - 回路図・PCB が参照するシンボルとフットプリントは、すべて解決できることを確認済み。
+- **NB2 ライブラリ (Hellen NB2 から取り込み、KiCad 10 形式に変換)**:
+  - `NB2.pretty/8-5353015-1.kicad_mod`: パッドは Hellen 基板上の配置品と完全に一致。3D モデルのパスは `${KIPRJMOD}/NB2.3dshapes/8-5353015-1.STEP`。
+  - `NB2.kicad_sym`: シンボル `8-5353015-1`。5 ユニット・122 ピンで、Hellen 回路図のキャッシュと一致。
+  - `NB2.3dshapes/8-5353015-1.STEP`
 - システムの Git 設定が `core.autocrlf=true` なので、作業ツリーのファイルは CRLF になる (リポジトリ内は LF)。
   - KiCad は CRLF でも問題なく扱える。
   - hellen-one の `*.sh` をローカルの bash で直接実行すると失敗する可能性がある。
+
+## 現在の基板の状態 (手順 1〜3 完了時点)
+
+### PCB
+
+- **外形**:
+  - Hellen NB2 の角丸長方形 (154 x 159 mm、角 R7) をそのまま移植した。
+  - 座標は x 122.2〜276.2、y 43.3〜202.3 で、Hellen 座標に (+101.10168, +31.59466) を足した位置。
+  - Hellen の Edge.Cuts にある余分な円 5 個は移植していない (NA6 と同じ扱い)。
+  - `aux_axis_origin` は左下角 (122.2, 202.3)。
+- **取付穴**:
+  - `H1`〜`H6`。`MountingHole:MountingHole_4.5mm_Pad` で、Hellen と同じ相対位置に置いた。
+  - 属性は board-only、BOM / 位置ファイル対象外。
+- **車両コネクタ `P1`** (`NB2:8-5353015-1`):
+  - (137.10168, 63.19466)、0°、表面、locked。
+  - 外形・取付穴に対する位置は Hellen と同一。
+- **uaEFI `M1`**:
+  - Template の位置 (149.2, 194.69) のまま。
+  - 外形に対する位置は NA6 と同じ (左下取付穴 + (22.0, −2.51))。
+- **GND ゾーン**: 新しい外形の外接矩形に変更した (未充填。CI が充填する)。
+- **削除したもの**:
+  - Template の `clipboard` 取付穴 6 個と旧外形
+  - J1 (PPS) / J2 (ETB・TPS) と、そのシルク表記
+  - コネクタ位置に残っていた裏シルク (FLEX / Rtrim / Vm / HTR+)
+  - ネットのない浮きトラック 1 本
+- **残したもの** (NA6 も同じ構成で残している):
+  - J3 (CAN、DNP)
+  - J4 (EGT)
+  - J5 (+12V / FLEX)
+  - プロトエリア G1 / G2
+  - DC 用テストパッド (P3 / P4 / P8 / P30 / P32)
+  - JP15
+- **暫定的に動かしたもの** (最終配置は手順 6 で決める):
+  - JP15 → (183.45, 82.0)
+  - P4 → (240.0, 89.0)
+  - J3 → (261.0, 150.0) (取付穴 H4 と重なっていたため)
+
+### 回路図
+
+- Template の「ETB Upgrade option」枠を削除した。
+  - 中身は J1 / J2、電源シンボル 5 個、ラベル・ワイヤ・バスエントリなど。
+  - M1 側のラベル (IN_TPS1/2、IN_PPS1/2、ETB_P/N) は残してある。IN_TPS1 は NB2 の TPS に使える。
+  - 枠があった位置に、バスの端が少し残っている (見た目だけで、接続には影響しない)。
+- **`P1` (`NB2:8-5353015-1`)** を左側の空き領域に置いた。
+  - ユニット A〜E を (50.8, 160.02〜261.62)、25.4 mm 間隔で配置。
+  - **まだどこにも接続していない** (手順 5 で行う)。
+
+### 検証結果と既知の指摘
+
+- DRC のスケマティック・パリティ: 新しい不一致はない。
+  - 残っている net_conflict 45 件と Description フィールド不一致 8 件は、Template 由来のもの。
+  - 原因は、M1 のパッドのネット名が別設計 (`/TACHO`、`/Wastegate_Control` など) のままになっていること。GUI の「回路図から PCB を更新」で解消できる。
+- ERC: 次の 2 つが新たに出るが、配線前なので想定どおり。
+  - P1 の未接続ピン 122 件
+  - M1 側の孤立ラベル 6 件
+- **Hellen 由来の DRC 指摘** (内容を確認したうえで、そのまま残している):
+  - **P1 の番号なし 3.5 mm 穴 3 個** (コネクタの位置決めピン用) がメッキ穴として定義されているが、銅のランドがない。
+    - 指摘は `annular_width` と `padstack` が各 3 件。
+    - NPTH にするかどうかは、製造前に判断する。
+  - **四隅の取付穴 (H1 / H3 / H5 / H6)** のパッドが、角 R7 の外形からわずかにはみ出す (`copper_edge_clearance` 4 件)。
+    - Hellen・NA6 も同じ穴と外形を使っている。
+- Template 由来の問題: J5 (+12V / FLEX / GND) の横のシルク表記が「5V / CRANK / GNDA / 5V / CAM / GNDA」になっていて、ピンの内容と合っていない。
 
 ## 参照元の要点
 
 ### uaefi-adapter-template (ベース)
 
-- ファイル: `uaefi-adapter.kicad_pro / .kicad_sch / .kicad_pcb`。KiCad 7 形式 (pcb `20221018`、sch `20230121`)
+- 元のファイル: `uaefi-adapter.kicad_pro / .kicad_sch / .kicad_pcb`。KiCad 7 形式 (pcb `20221018`、sch `20230121`)
 - uaEFI モジュール:
   - シンボル `hellen-one-uaefi-0.2:Module-uaefi-0.2`
   - フットプリント `hellen-one-uaefi-0.2:uaefi` (Ref `M1`)
   - スルーホールピンでアダプタに接続する
+  - モジュールの開口 (Edge.Cuts) はフットプリントに含まれている
 - uaEFI のピン群 (シンボルのピン番号):
   - `A*`: DC モータ出力、IN_VIGN、IN_V_MAIN、GND
   - `B*`: INJ1-6、IGN1-6、LS1-4、LS_HOT1-2
@@ -72,13 +142,8 @@
   - `E*`: +12V_RAW、WBO (Heater/Un/Ip/Vm/Rtrim)
   - `J*`: USB
   - `P*`: DC_DIR/PWM、LED、UART
-- 汎用の Molex Micro-Fit 3.0 コネクタ (J3/J4 など)、PAD-TH、PROTO_AREA が置かれている。NB2 化するときは車両コネクタに置き換える。
-- 外形は汎用の約 207 x 156 mm。NB2 の外形に置き換える。
-- `revision.txt`:
-  - `BOARD_PREFIX=uaefi-adapter-`
-  - `BOARD_SUFFIX=EDITMEREVISIONTXT` (要変更)
-  - `BOARD_REVISION=a`
-  - 「**内容を変更する前にリビジョンを上げる**」ルールがある。
+- 回路図では、M1 のピンから出たワイヤにローカルラベルを付けている。バスは見た目のためのもので、接続はラベル名で決まる。
+- Template の GND ゾーン (122.9〜275.9 x 45.7〜197.2) は、もともと NA/NB の枠に合わせた大きさになっていた。
 
 ### hellen-miata-NB2 (取り込み元)
 
@@ -86,15 +151,20 @@
 - 最新リビジョンは `revision.txt` で `BOARD_SUFFIX=72_NB2`、`BOARD_REVISION=f`。`boards/hellen72_NB2-f/` に製造データ一式がある。
 - **車両コネクタ**:
   - TE `8-5353015-1`
-  - フットプリント `NB2:8-5353015-1` (PCB 上の座標 (36, 31.6)、locked)
+  - Hellen 上の Ref は `P2`、座標 (36, 31.6)
   - 部品データはリポジトリ直下の `8-5353015-1.kicad_mod / .kicad_sym / .STEP`
-- **ピン対応表**: `connector-mapping.txt`
-  - Mazda のピン名 (1A..1X、2A..2R、3A..3Z、4A..4AH) とフットプリントのピン番号 1-94 の対応
-  - 3 列構成: 1-30 / 31-65 / 66-94
+- **ピン番号とピン名**:
+  - フットプリントのパッド番号とシンボルのピン番号は **1〜122** で、両者は一致している。
+  - **シンボルのピン名が Mazda のピン名** (1C、1F、…、4AF、5H など) になっている。
+  - 例: pin 1 = 1C、pin 31 = 4F、pin 40 = 1B、pin 122 = 4AF
+- **`connector-mapping.txt` はこのフットプリントと番号が合わない**。番号 1〜94 の別体系 (旧 Hellen72 フレーム用と思われる) なので、使わないこと。
+  - 例: txt では 31 = 1B だが、フットプリントでは 31 = 4F。
 - **機能割り当て**:
-  - 正は `hellen72_NB2.kicad_sch` (コネクタシンボルの各ユニットに接続されたネット名)
+  - 正は `hellen72_NB2.kicad_sch` (コネクタシンボル各ユニットのピンに接続されたネット名)
   - `boards/hellen72_NB2-f/board/hellen72_NB2-f-schematic.pdf` でも確認できる
-- **外形**: 約 154 x 159 mm。4.5 mm パッド付き取付穴が 6 個: (26.1/170.1, 16.8/98.8/165.6)。NB 純正ケース用の M4 x 10 mm ネジ。
+- **外形**: 角丸長方形 21.1〜175.1 x 11.7〜170.7 (154 x 159 mm、角 R7)。
+  - 4.5 mm パッド付き取付穴が 6 個: x 26.1 / 170.1、y 16.8 / 98.8 / 165.6。
+  - NB 純正ケース用の M4 x 10 mm ネジ。
 - `hellen72-frame-specs.txt`: Hellen72 フレームの仕様。ジャンパ抵抗の選択肢がある (3L = AFR/IGN7、3Z = GNDA/IGN5、4K = V5A/IGN6、4U = MAP2/IGN8、IN_VIGN = 4S/4T)。
 - `releaseNotes.md` に「2002 vign fix」など年式による差分の記述がある。
 - ユーザードキュメント:
@@ -102,24 +172,42 @@
   - https://github.com/rusefi/rusefi/wiki/Mazda-Miata-2001
   - https://github.com/rusefi/rusefi/wiki/Mazda-Miata-2003
 
-## 作業の進め方 (想定)
+## 作業の進め方
 
-1. ~~Template をこのフォルダに展開する (サブモジュール込み)~~ (完了)。~~`fp-lib-table` / `sym-lib-table` を作成~~ (完了)。続けて `revision.txt` の `BOARD_SUFFIX` を NB2 用に設定する。
-2. Hellen NB2 から外形と取付穴を移植する。KiCad 6 形式の PCB を KiCad 10 で開き、Edge.Cuts と取付穴をコピーする。
-3. 車両コネクタ `8-5353015-1` のフットプリント/シンボル/STEP をプロジェクトライブラリに取り込み、Hellen と同じ座標に配置する (ケースとの嵌合を保つため)。
-4. Hellen の回路図から車両コネクタのピンごとの機能を抽出し、uaEFI のピンへの割り当て表を作る。uaEFI にない機能 (例: Hellen の IGN7/8、INJ7/8、一部の LS 出力など) は扱いを決める。
-5. 回路図で車両コネクタと uaEFI のピンを接続し、必要な周辺部品 (ジャンパ、保護素子など) を追加する。
-6. uaEFI モジュールの配置を決め、ケース内の高さと干渉を確認してから配線する。DRC を通し、CI で Gerber / BOM / CPL を生成する。
+1. ~~Template をこのフォルダに展開 (サブモジュール込み)、ライブラリテーブル作成、`revision.txt` 設定とファイル名変更~~ (完了)
+2. ~~Hellen NB2 から外形と取付穴を移植~~ (完了)
+3. ~~車両コネクタ `8-5353015-1` をプロジェクトライブラリに取り込み、Hellen と同じ相対位置に配置~~ (完了)
+4. Hellen の回路図から車両コネクタのピンごとの機能を抽出し、uaEFI のピンへの割り当て表を作る。
+   - uaEFI にない機能 (例: Hellen の IGN7/8、INJ7/8、一部の LS 出力など) は扱いを決める。
+   - JDM の配線図と照合する。
+5. 回路図で P1 と uaEFI のピンを接続し、必要な周辺部品 (ジャンパ、保護素子など) を追加する。
+   - NA6 では、ネット名を Mazda のピン名 (`/1B` など) にしている。
+   - 最後に「回路図から PCB を更新」で、Template 由来のネット名の不一致も解消する。
+6. 部品の最終配置 (コネクタと uaEFI の間の領域、JP15 / P4 / J3 / J4 / J5 など) と配線を行う。
+   - ケース内の高さと干渉を確認する。
+   - DRC を通し、CI で Gerber / BOM / CPL を生成する。
 
 ## 未確定事項・要確認
 
 - **JDM と USDM の差異**: Hellen NB2 は主に USDM の 2001-2005 NB2 で検証されたもの。JDM NB2 (NB8C 後期、BP-VE) の ECU ピン配置や使用ピンの違い (O2 センサの数、イモビライザ、年式差など) は未確認。割り当て表を作るときに JDM の配線図で照合する。
 - uaEFI はチャンネル数 (INJ6 / IGN6 など) が Hellen72 (8ch) と違う。NB2 (4 気筒) に必要な出力を満たしているか、割り当て時に確認する。
+- 補助コネクタ J3 (CAN) / J4 (EGT) / J5 (FLEX) を最終的に残すかどうか (現在は NA6 に倣って残している)。
+- P1 の位置決めピン用の穴をメッキ穴のままにするか、NPTH にするか。
 - 公開先 (GitHub に fork するか、新規リポジトリにするか) は未決定。CI (create-board) を動かすには GitHub 上のリポジトリが必要。
 
 ## 作業上の注意
 
-- ファイルは KiCad 10 で編集・保存する。古い形式の Hellen ファイルは参照用として読むだけにし、直接書き換えない。
-- `revision.txt` のリビジョンは内容を変更する前に上げる (上流の規約)。
+- ファイルは KiCad 10 で編集・保存する。Hellen のファイルは参照用として読むだけにし、直接書き換えない。
+- `revision.txt` のリビジョンは内容を変更する前に上げる (上流の規約)。まだ一度も製造していないので、現在は `a` のまま。
 - closed source の hellen-one モジュールの中身を推測で再現しない。
 - ドキュメントとやり取りは日本語。KiCad のネット名・ピン名は上流 (英語) の表記に合わせる。
+- **KiCad 10.0.3 の Python (pcbnew) で `BOARD.Remove()` を使わない**。
+  - 削除したアイテムの Python オブジェクトが解放されると SWIG の型情報が壊れ、座標が `SwigPyObject` で返るようになる。
+  - その状態で処理を続けると、wx のアサートダイアログ (kimathLogOverflow) が出て止まる。
+  - 削除や移動は S 式のテキスト編集で行い、pcbnew API は追加だけに使う。
+- pcbnew をスクリプトで動かすと、GUI のダイアログが出て処理が止まることがある。`timeout` を付けて実行する。
+- ライブラリの解決を確認するとき:
+  - `kicad-cli sch erc` は、シンボルライブラリが見つからなくても違反として報告しない。シンボル側は各 `lib_id` が実在するかを直接照合する。
+  - フットプリント側は `kicad-cli pcb drc --severity-all` の `lib_footprint_issues` で確認できる。
+  - 回路図との整合は `kicad-cli pcb drc --schematic-parity` で確認できる。
+- `kicad-cli` で DRC / ERC / render を実行すると `.kicad_prl` (表示設定) が書き換わる。コミットしない場合は元に戻す。

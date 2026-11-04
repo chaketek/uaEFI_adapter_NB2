@@ -2,5 +2,6 @@
   (version 7)
   (lib (name "hellen-one-common")(type "KiCad")(uri "${KIPRJMOD}/hellen-one/kicad/footprints")(options "")(descr "Hellen-One common footprints"))
   (lib (name "hellen-one-uaefi-0.2")(type "KiCad")(uri "${KIPRJMOD}/hellen-one/modules/uaefi/0.2")(options "")(descr "uaEFI module 0.2"))
+  (lib (name "NB2")(type "KiCad")(uri "${KIPRJMOD}/NB2.pretty")(options "")(descr "Miata NB2 vehicle connector (from hellen-miata-NB2)"))
   (lib (name "kicad6-libraries")(type "KiCad")(uri "${KIPRJMOD}/kicad6-libraries")(options "")(descr "rusEFI kicad6-libraries"))
 )
