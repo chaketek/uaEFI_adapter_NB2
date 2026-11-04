@@ -20,7 +20,14 @@
 ## ツールチェーン
 
 - **KiCad 10.0** (ローカルは 10.0.3)。hellen-one の CI も KiCad 10 を使うので、同じバージョンに揃える。
-- Gerber / BOM / CPL は hellen-one の GitHub Actions ワークフロー (`andreika-git/hellen-one/.github/workflows/create-board.yaml@master`) で生成する。
+- **CI の状態 (2026-11-04)**:
+  - **Create Board は GitHub 上で無効化してある** (`gh workflow disable`)。
+    - PCBA をしない方針で、KiCad から直接出力した Gerber で足りるため。
+    - 必要になったら `gh workflow enable "Create Board"` で有効に戻すか、Actions 画面から手動で実行する。
+  - 毎日動く「Update hellen-one Reference」「Update kicad6-library Reference」は有効のまま。
+    - 上流が更新されると、bot がサブモジュールの参照を上げるコミットを `main` に入れる。
+    - 作業前に `git pull` すること。
+- Gerber / BOM / CPL は、有効にすれば hellen-one の GitHub Actions ワークフロー (`andreika-git/hellen-one/.github/workflows/create-board.yaml@master`) でも生成できる。
   - Template の `.github/workflows/create-board.yaml` はこれを呼ぶだけ。
   - CI が実行するのは、サブモジュールで固定されたコミットの `hellen-one/kicad/bin/export.sh`。
   - `export.sh` は `revision.txt` の `$BOARD_PREFIX$BOARD_SUFFIX` を名前に持つ `.kicad_sch` / `.kicad_pcb` を探す。そのため、プロジェクトのファイル名は **`uaefi-adapter-NB2.*`** でなければならない。
@@ -28,12 +35,22 @@
 - サブモジュール (Template 側):
   - `hellen-one`: https://github.com/andreika-git/hellen-one (モジュールのフットプリントとビルドスクリプト)
   - `kicad6-libraries`: https://github.com/rusefi/kicad6-libraries
-- uaEFI モジュール本体の中身は closed source。KiCad 上ではモジュールのフットプリント/シンボルとしてしか見えず、最終 Gerber は CI がマージして作る。
+- uaEFI を載せる部分は、hellen-one の `uaefi` モジュール (`modules/uaefi/0.2/`) で、KiCad 上は `M1` (`hellen-one-uaefi-0.2:uaefi`)。
+  - このモジュールが表すのは、アダプタ側の接続部品 90 点。2x2 / 1x3 の 2.54 mm ヘッダや Molex SPOX 5 ピンなどで、BOM / CPL は `uaefi-BOM.csv` / `uaefi-CPL.csv`。
+  - CI の合成工程 (Docker の step1〜3) は、このモジュールの Gerber と BOM / CPL をアダプタに重ねる。uaEFI 基板そのものは合成しない。
+  - **モジュールの穴 137 個は、M1 フットプリントの TH パッド 137 個と位置 (0.01 mm 以内)・穴径とも一致する**。2026-11-04 に確認済み。
+    - DRL では同じ穴が 2 回ずつ列挙されていて、計 274 個。
+    - 銅箔層もほぼパッドだけ。
+  - そのため、**部品実装 (PCBA) をしない基板単体の発注なら、KiCad から直接出力した Gerber で足りる**。合成が意味を持つのは、JLCPCB にヘッダ類まで実装させる場合 (BOM / CPL が必要になる) だけ。
+  - 部品実装しない場合、ヘッダ類 90 点は自分で用意してはんだ付けする。`uaefi-BOM.csv` がその部品リストになる。
+  - 参考: NA6 の合成済み Gerber は穴 764 個 (= アダプタ単体 490 + モジュール 274)。M1 の位置には穴が重複して入っている。
 
 ## リポジトリの現状
 
 - このフォルダは Template の `main` を git で取得したもの (2026-11-04、コミット `c3d9d11`)。
-- リモートは `template` (= rusefi/uaefi-adapter-template)。自分用の fork / リモートは未設定なので、作る場合は `origin` として追加する。
+- リモート:
+  - `origin` = https://github.com/chaketek/uaEFI_adapter_NB2 (公開リポジトリ、`main` を追跡)
+  - `template` = rusefi/uaefi-adapter-template (上流の更新取り込み用)
 - サブモジュールは Template が固定しているコミットのまま、`--recursive` で取得済み。
   - `hellen-one` は `a7f849a` (2025-08-21) で、上流 master より 57 コミット古い。
   - 上流の `update-hellen-one-reference` ワークフローでも更新できる。
@@ -185,7 +202,7 @@
    - 最後に「回路図から PCB を更新」で、Template 由来のネット名の不一致も解消する。
 6. 部品の最終配置 (コネクタと uaEFI の間の領域、JP15 / P4 / J3 / J4 / J5 など) と配線を行う。
    - ケース内の高さと干渉を確認する。
-   - DRC を通し、CI で Gerber / BOM / CPL を生成する。
+   - DRC を通し、KiCad から Gerber とドリルファイルを出力する (PCBA をする場合だけ CI を有効にして BOM / CPL も生成する)。
 
 ## 未確定事項・要確認
 
@@ -193,7 +210,6 @@
 - uaEFI はチャンネル数 (INJ6 / IGN6 など) が Hellen72 (8ch) と違う。NB2 (4 気筒) に必要な出力を満たしているか、割り当て時に確認する。
 - 補助コネクタ J3 (CAN) / J4 (EGT) / J5 (FLEX) を最終的に残すかどうか (現在は NA6 に倣って残している)。
 - P1 の位置決めピン用の穴をメッキ穴のままにするか、NPTH にするか。
-- 公開先 (GitHub に fork するか、新規リポジトリにするか) は未決定。CI (create-board) を動かすには GitHub 上のリポジトリが必要。
 
 ## 作業上の注意
 
