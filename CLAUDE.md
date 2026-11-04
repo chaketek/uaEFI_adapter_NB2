@@ -289,3 +289,16 @@
 - 回路図の接続を変えたら、PCB に反映する。GUI なら「回路図から PCB を更新」、スクリプトなら pcbnew でパッドのネットを同期する (`Remove()` は使わない)。
   - 反映後は `kicad-cli pcb drc --schematic-parity` で不一致 0 件を確認する。
 - `pcbnew` の `FOOTPRINT` に `AddField` はない。ユーザーフィールドは `SetField(name, value)` で追加する。DNP は `SetDNP(True)`。
+- **`kicad-cli pcb drc --schematic-parity` が 0 件でも、F8 が 0 件とは限らない**。
+  - パリティチェックは、フットプリントの `path` (シンボルとの対応) が無くても、リファレンスで照合して通ってしまう。
+  - 2026-11-04 に、P1 と追加部品 20 点の `path` が空のままだった。原因は、ネットリストの `(sheetpath (tstamps "/"))` をシンボルの UUID と取り違えたこと。
+    - 配線担当の F8 で「21 点を新規追加」と出て発覚し、修正済み。
+- スクリプトで PCB を回路図に合わせるときは、F8 (`pcbnew/netlist_reader/board_netlist_updater.cpp`) と同じ項目をすべてそろえる。そうしないと、F8 に変更が出る。
+  - フットプリント: `path` (= "/" + シンボル UUID)、`sheetname` / `sheetfile`、`ki_fp_filters`、`units` (ユニット情報)、フィールド
+  - パッド: ネット、`pinfunction`、`pintype`
+  - `units` は Python から扱えない (vector がラップされていない) ので、テキストで書く。書式は `(units (unit (name "A") (pins "1" "2")))`。
+- KiCad は、ノーコネクトのピンに同じ番号のパッドが複数あると、2 個目以降を `<ネット名>_1` などの別ネットに分ける。
+  - M1 の D3 / D4 / D9 / D11 / D12 / C16〜C18 がこれに当たり、正しい動作。
+  - F8 のプレビュー (ドライラン) は、基板に保存されている古い `pintype` で判定する。そのため、プレビューにだけ誤った分割が出ることがある (以前の E1 / E2 / E4 / E5)。
+- 最終確認は、KiCad の画面で F8 を開いて「変更 0 件」を見ること。`kicad-cli` には F8 に相当するコマンドがない。
+  - どうしても対応が崩れたときは、F8 の「リファレンス指定子に基づいてフットプリントをシンボルに再リンク」を使う手もある。
