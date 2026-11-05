@@ -10341,28 +10341,25 @@
 			(layer "F.SilkS")
 			(uuid "29421b4e-5eb2-4c61-af01-25f5dd444b10")
 		)
-		(pad "" thru_hole circle
+		(pad "" np_thru_hole circle
 			(at 5.3 -5.45)
 			(size 3.5 3.5)
 			(drill 3.5)
-			(layers "*.Cu" "*.Mask" "F.SilkS")
-			(remove_unused_layers no)
+			(layers "*.Cu" "*.Mask")
 			(uuid "f7270f8a-f46b-454f-b7aa-57d36baa12a7")
 		)
-		(pad "" thru_hole circle
+		(pad "" np_thru_hole circle
 			(at 59.6 -5.45)
 			(size 3.5 3.5)
 			(drill 3.5)
-			(layers "*.Cu" "*.Mask" "F.SilkS")
-			(remove_unused_layers no)
+			(layers "*.Cu" "*.Mask")
 			(uuid "70be21cc-8988-42af-91af-0a9c79fae790")
 		)
-		(pad "" thru_hole circle
+		(pad "" np_thru_hole circle
 			(at 116.4 -5.45)
 			(size 3.5 3.5)
 			(drill 3.5)
-			(layers "*.Cu" "*.Mask" "F.SilkS")
-			(remove_unused_layers no)
+			(layers "*.Cu" "*.Mask")
 			(uuid "13ea976a-adab-4e3a-adc4-2f6545cff7bb")
 		)
 		(pad "1" thru_hole circle

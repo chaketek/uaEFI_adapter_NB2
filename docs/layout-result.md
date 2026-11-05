@@ -59,6 +59,8 @@ KiCad 10.0.3でコミット `8922162` を開き、F8の変更候補が0件であ
 | `copper_edge_clearance` | 4 | H1、H3、H5、H6 |
 | `lib_footprint_mismatch` | 2 | J4、J5 |
 
+> 2026-11-05 追記: P1 の番号なし 3.5 mm 穴 3 個を NPTH に変えた。`annular_width` と `padstack` の 6 件は消え、残る指摘は `copper_edge_clearance` 4 件と `lib_footprint_mismatch` 2 件になった。保存済みのゾーン充填は、再充填した結果と一致している。
+
 ## KiCadの画面
 
 銅箔層の画面は配線を追えるよう、反対面の銅箔を隠し、ゾーンを外形表示にして撮影した。保存基板には両面の充填結果が入っている。[F.Cu](layout/F-Cu.jpg) ・ [B.Cu](layout/B-Cu.jpg)
