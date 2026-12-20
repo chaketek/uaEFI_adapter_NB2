@@ -17,6 +17,14 @@
   - NA6 も外形 154 x 159 mm、取付穴 6 個の配置が Hellen NB2 と完全に同じ (NA/NB 共通ケース)。
   - uaEFI の配置や、どの補助コネクタを残すかの参考にできる。
 
+## ドキュメントの入口
+
+- **[docs/circuits.md](docs/circuits.md)**: 直結以外の回路の一覧と設計根拠 (Hellen / NA6 / NA8 / JDM 配線図 / Link / ユーザー決定のどれに基づくか)。まずここを見る。
+- [docs/jdm-pin-review.md](docs/jdm-pin-review.md): JDM BP-VE の配線図・Link の資料との照合と、ピン割り付け v3。
+- [docs/power-hold.md](docs/power-hold.md): 自己電源保持回路。
+- [docs/pin-assignment.md](docs/pin-assignment.md): ネット名・ネットクラス・追加した部品の表 (v3)。前半のピン表は v2 (USDM ベース) のまま。
+- [docs/layout-brief.md](docs/layout-brief.md) / [docs/layout-result.md](docs/layout-result.md): 配置・配線の指示書と、1 回目の結果。
+
 ## 設計の前提条件
 
 - **O2 センサは LSU 4.9 (ワイドバンド) を使う**。
