@@ -23,7 +23,7 @@
 - [docs/jdm-pin-review.md](docs/jdm-pin-review.md): JDM BP-VE の配線図・Link の資料との照合と、ピン割り付け v3。
 - [docs/power-hold.md](docs/power-hold.md): 自己電源保持回路。
 - [docs/pin-assignment.md](docs/pin-assignment.md): ネット名・ネットクラス・追加した部品の表 (v3)。前半のピン表は v2 (USDM ベース) のまま。
-- **[docs/handover-astra.md](docs/handover-astra.md)**: 配線担当 (GPT-Astra) への引き継ぎ。回路図の整理 (作業 A) と、基板の再配置・再配線 (作業 B)。
+- **[docs/handover-astra.md](docs/handover-astra.md)**: 配線担当 (GPT-Astra) への引き継ぎ。Hellen NB2 とのクロスレビュー (作業 R)、回路図の整理 (作業 A)、基板の再配置・再配線 (作業 B)。
 - [docs/layout-brief.md](docs/layout-brief.md) / [docs/layout-result.md](docs/layout-result.md): 1 回目の配置・配線の指示書と結果。
 
 ## 設計の前提条件
@@ -313,6 +313,9 @@
      - 確認: パリティ 0、F8 相当 0、DRC は既知の 6 件だけ、ERC に新しい指摘なし。**未配線 34 件**。
    - **次: 回路図の整理と、部品の再配置・再配線** (v3 の 5 件 + 電源保持回路 + +12V_RAW / KEY_12V)。
      - **引き継ぎ文書: [docs/handover-astra.md](docs/handover-astra.md)** (2026-12-20)。配線担当 (GPT-Astra) に渡す。
+     - 作業 R (2026-12-20 にユーザーの指示で追加): 動作実績のある Hellen NB2 の回路と突き合わせるクロスレビュー。結果は `docs/review-hellen.md` にまとめさせる。回路は直させず、報告だけ。
+       - 重大度「高」の指摘が出たら、作業 A までで止めて、ユーザーの判断を待つ (回路が変わると配線がやり直しになるため)。
+       - 端子の有無とピンの機能は JDM の配線図を優先し、回路の作り (駆動方式、保護、プルアップなど) は Hellen を実績のある例として見る、という前提にしてある。
      - 作業 A: 回路図を回路ブロックごとに読みやすく描き直す (接続・ネット名・部品番号は変えない。シンボルは移動だけ、置き直さない)。
      - 作業 B: 仮置きの 14 点を配置し、未配線 34 か所を配線する。自己電源保持回路は基板の右上 (4AG / 4AF の近く) にまとめる。G1 / G2 は動かしてよい。
      - 受け取ったら、`tools/check_netlist.py` で接続が変わっていないことを確かめる (下の「作業上の注意」)。
