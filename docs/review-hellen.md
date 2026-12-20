@@ -1,12 +1,13 @@
 # NB2 BP-VE アダプタと Hellen NB2 rev F の比較
 
-2026-12-20 ／ 対象 aac223a ／ **高 2 件、中 5 件。回路の変更と基板の再配線は保留。**
+2026-12-20 ／ 対象 aac223a ／ **高 3 件（うち条件付き 1 件）、中 5 件。回路の変更と基板の再配線は保留。**
 高は故障を実測した件数ではない。車両を制御する出力に、意図した動作を保証できない具体的な経路がある。製作前に下の条件を解決したい。
 
 | 番号 | 対象 | 判断を要すること |
 |---|---|---|
 | 高 H1 | 3M 発電制御 | A5 の片側出力で停止時と PWM の極性を保証できるか |
 | 高 H2 | 2P/2Q・4D/4R と 4AG | キー側からコイルと還流ダイオードを通る保持側への給電を許容できるか |
+| 高 H3 | M1 の物理接続 | 2×2 ヘッダだけでは使用中の 7 極が開放。単極接点などの実装を確認する |
 | 中 M1 | 3Y・3T・3F・3I ほか | クランク、車速、点火順、転用出力を実機の設定と合わせる |
 | 中 M2 | 4B・4F | キー OFF 時のブレーキ入力と A/C 要求の電位を調べる |
 | 中 M3 | 3O・4X・2B | タコ、MAF の負荷条件とファンリレーの遮断波形を確認する |
@@ -16,7 +17,7 @@
 ## 比較条件と出典
 
 - **H** は [hellen72_NB2-f-schematic.pdf](https://github.com/rusefi/hellen-miata-NB2/blob/df5ec4d98d6994c9d71157fa669119bb8b1fc9a1/boards/hellen72_NB2-f/board/hellen72_NB2-f-schematic.pdf)。[同じ版のソース](https://github.com/rusefi/hellen-miata-NB2/tree/df5ec4d98d6994c9d71157fa669119bb8b1fc9a1) の hellen72_NB2.kicad_sch、同 .kicad_pcb、board の BOM と bom_replace_hellen72_NB2-f.csv も使用。p.1 のフレームから p.2 input 0.1、3 ign8 0.2、4 mcu 0.6、6 output 0.3、7 dinput4 0.1、9 can 0.1、10 knock 0.1、11 power12 0.2、12 power5 0.2、13 wbo 0.3 を参照。独立 VR モジュールは当該フレームにない。
-- **U** は [uaefi-f3-schematic.pdf](https://github.com/rusefi/uaefi/blob/9fc98028122e8b602046d5617a0fecc4cb88122d/boards/uaefi-f3/board/uaefi-f3-schematic.pdf)。[同版](https://github.com/rusefi/uaefi/tree/9fc98028122e8b602046d5617a0fecc4cb88122d) の uaefi.kicad_sch と子シート、uaefi-f3-BOM-JLC.csv、bom_replace_uaefi-f3.csv、bom_pullups_uaefi-f3.csv を併用。M1 のライブラリ名 uaefi/0.2 だけでは手持ちの実装版を特定できず、F3 を比較モデルとした。図中の名称と量産 BOM が異なる箇所を区別した。ページは PDF の先頭を 1 とする。モジュール単体図は hellen-one の 5076e80。
+- **U** は [uaefi-f3-schematic.pdf](https://github.com/rusefi/uaefi/blob/9fc98028122e8b602046d5617a0fecc4cb88122d/boards/uaefi-f3/board/uaefi-f3-schematic.pdf)。[同版](https://github.com/rusefi/uaefi/tree/9fc98028122e8b602046d5617a0fecc4cb88122d) の uaefi.kicad_sch と子シート、uaefi-f3-BOM-JLC.csv、bom_replace_uaefi-f3.csv、bom_pullups_uaefi-f3.csv を併用。M1 のライブラリ名 uaefi/0.2 だけでは手持ちの実装版を特定できず、F3 を比較モデルとした。図中の名称と公開 BOM が異なる箇所を区別した。ページは PDF の先頭を 1 とする。モジュール単体図は hellen-one の 5076e80。
 - **FW** は [rusEFI 5813725](https://github.com/rusefi/rusefi/tree/5813725a21ef9f7b27b6fb38fbbd2bf3e24a4fe3/firmware)。config/boards/hellen 以下の hellenMiataNB2/connectors/main.yaml、uaefi/connectors 各 YAML、両 board_configuration.cpp と下記コードを参照。定義と出荷時の実装、個々の車両に書いた設定は区別する。
 - KiCad 10.0.3 で両フレームのネットリストを抽出。P2 と P1 の pinfunction から Mazda 端子名を取り出して照合し、パッド番号も突合。実車の端子有無・機能は [JDM 照合記録](jdm-pin-review.md) の B-1a〜d と Link 照合を優先した。原整備書・車両・個別の tune は未確認。4AG は v3 後の [保持案](power-hold.md) と [基準ネットリスト](handover/netlist-baseline.txt) に従う。
 
@@ -40,6 +41,24 @@
 | 4AF → F1 → F3 → 4D → OCV → 4R / OUT_VVT → B7 → U.D2 | 同上 |
 
 **判定と提案**　Q5 オフの起動時、JP7 開放時や 4AG 側の断線時に、キー側電圧が内部 RAW よりダイオード順電圧以上高ければ、コイル経由でコンデンサ充電や負荷給電が起こり得る。コイル電流、ヒータ負荷や弁の動作量は不明。Q5 の遮断だけで A8 が無電圧になる前提は置けない。B17/D4、B16/D5 も車両側の負荷電源次第。電流制限付きのベンチで独立した模擬電源と負荷を使い、始動前後・保持中・片側欠電時の A8 電圧と各枝電流を確認する。給電元と還流先を合わせる案を、ROOM 側の電流予算と一緒に判断する。
+
+### H3　M1 の 2×2 ヘッダだけを使う場合に開放となる 7 極
+
+**出典**　H p.1 P2.110/R23、P2.61/M5.S12、P2.21/M5.W3、P2.57/99 と M12、p.13 wbo はフレーム内で接続する。H に uaEFI 積層境界はない。比較対象は U p.1 J2〜J5、J22、J24 と [F3 の PCB](https://github.com/rusefi/uaefi/blob/9fc98028122e8b602046d5617a0fecc4cb88122d/uaefi.kicad_pcb)、本基板 M1、[モジュール BOM](../hellen-one/modules/uaefi/0.2/uaefi-BOM.csv)。追加資料 D:/NA8_m600_to_rusEFI/docs/plugin-adapter-guide.md §5 と同 references.md の着眼点を NB2 の実データで再検証した。
+
+**実データ**　部品面を同じ向きにして F3 の J4.5 を M1.A5 に合わせ、全端子を (+99.225, +34.690) mm 平行移動した。Mini-Fit 位置 68 極は中心が一致。2×2 の 56 極は中心差 0.04 mm 以内。J22.1 は A8、J22.3 は A7。差の 12 極中 A1/A2/A6/C9/C19 は NC。残りは次のとおり。座標は本基板のページ座標 mm。
+
+| M1 | F3 | X, Y | ヘッダだけの場合の影響 |
+|---|---|---|---|
+| A5 | J4.5 | 164.000, 168.890 | 3M に ALT_DRV が届かない |
+| B1 | J5.1 | 158.500, 149.490 | 2K の A/C リレーを引けない |
+| B10 | J5.10 | 164.000, 149.490 | 2R の MIL 用 Q2 に IGN6 が届かない |
+| C10 | J2.10 | 197.625, 103.965 | J4 EGT+ が開放 |
+| C20 | J2.20 | 197.625, 109.465 | J4 EGT− が開放 |
+| E3 | J3.3 | 239.950, 123.890 | J6.3 ヒータ負極が開放 |
+| E6 | J3.6 | 234.450, 123.890 | J6.6 セル基準 Vm が開放 |
+
+**条件付き判定**　この 7 極にはアダプタ上の穴径 1.2 mm パッドだけがある。全極を 1.0 mm 穴に接続できるという引き継ぎの前提を修正する。BOM には RT-01T-1.0B が 68 個あり、対応接点を正しく実装できる場合にはこの開放条件は該当しない。端子の相性、接触長、保持力、LSU の電流容量は未確認。F3 の H1〜H4 に対応する固定穴は標準 M1 にない。2×2 のみとする場合は別の接続経路が必要。まず支持方法、端子、樹脂と裏面の干渉を実物で合わせ、特に上記 7 極はモジュールを載せた状態で端から端まで導通を測る。
 
 ### 中の指摘
 
@@ -67,13 +86,13 @@
 | 2H | 60 | P9 | NC | EGR省略 | 意図した違い |
 | 2I | 19 | P8 | NC | EGR省略 | 意図した違い |
 | 2J | 104 | INJ4/Q310 | OUT_INJ4 / B3 | 噴射4 LS | 同じ |
-| 2K | 61 | LOW8/U301 | OUT_AC_RELAY / B1 | A/Cリレー LS、INJ6使用 | 意図した違い |
+| 2K | 61 | LOW8/U301 | OUT_AC_RELAY / B1 | A/Cリレー LS、INJ6使用 H3 | 意図した違い |
 | 2M | 105 | LOW9/U301 | NC | 端子なし、ポンプは2O | 意図した違い |
 | 2N | 62 | R26/INJ6 | NC | 端子なし | 意図した違い |
 | 2O | 20 | IGN3/M2 | OUT_PUMP / B16 | JDMポンプリレー LS（B-1b） | 意図した違い |
 | 2P | 106 | RAW/F1 | 2P | F2からISCへ供給 H2 | 誤りの疑い |
 | 2Q | 63 | Q2/D36 | OUT_IAC / B18 | ISC LS H2 | 誤りの疑い |
-| 2R | 21 | LOW6/U304 | OUT_MIL | B10→Q2 MIL LS | 意図した違い |
+| 2R | 21 | LOW6/U304 | OUT_MIL | B10→Q2 MIL LS H3 | 意図した違い |
 | 3A | 107 | GND | GND | 電力帰路 | 同じ |
 | 3B | 64 | GND | GND | 電力帰路 | 同じ |
 | 3C | 22 | R47/INJ7 | OUT_PURGE / B17 | パージ LS、還流先 H2 | 要確認 |
@@ -85,7 +104,7 @@
 | 3J | 109 | R24/O2H | NC | 純正ヒータ省略 | 意図した違い |
 | 3K | 67 | SENS2 | NC | 端子なし | 意図した違い |
 | 3L | 25 | AFR | NC | 端子なし | 意図した違い |
-| 3M | 110 | PP1/R23 | OUT_ALT | A5→R6 発電PWM H1 | 誤りの疑い |
+| 3M | 110 | PP1/R23 | OUT_ALT | A5→R6 発電PWM H1/H3 | 誤りの疑い |
 | 3N | 68 | IGN4 | NC | 端子なし | 意図した違い |
 | 3O | 26 | PP2/U302 | OUT_TACH | B13→Q1 タコ LS M3 | 要確認 |
 | 3P | 111 | R18/O2H2 | NC | 端子なし | 意図した違い |
@@ -163,9 +182,9 @@ H の 2O は IGN3（FW も点火）、4AE は R32 の先の EGR Boost 入力、4
 | A/C 要求 | AUX1、R22 下向き | D10 は FW 上 12 V 許容。R5 DNP、R36 10 kΩ と内部 680 kΩ 上向きだけなら開放約 0.07 V | 要確認 M2 |
 | ニュートラル | p.7 M6、R490 680 kΩ、R491 10 kΩ | D5 FLEX R219 10 kΩ 上向き、R218/1 nF。4H の並列スイッチを個別識別できない | 意図した違い |
 | センサ電源・接地 | 4L +5VA、4O→M3.S32、p.4 MCU 内で GND と合流 | U pp.10,26 U411 TLS115→C1/C2→+5VP、C11〜13→M6.W1。mega-mcu100 電源図下部で GNDA と GND 接続。3A/3B/4A→A3/A4/C8、アダプタに短絡なし。基板内部の物理的な合流面積は未確認 | 意図した違い |
-| LSU 4.9 | p.13 WBO 0.3、主にグループ5 | J6.1〜6 は U.J3 と同順でヒータ＋、Rtrim、ヒータ−、Vs、Ip、Vm。U p.14 Q600 がヒータ駆動 | 意図した違い |
+| LSU 4.9 | p.13 WBO 0.3、主にグループ5 | J6.1〜6 は U.J3 と同順でヒータ＋、Rtrim、ヒータ−、Vs、Ip、Vm。U p.14 Q600 がヒータ駆動。接点は H3 | 意図した違い |
 | CAN | R17/R12、M8/M13 | J3.3/6=D7/D8。U は M6.W11/W12、独立 CAN2 部品は置換表で省略。J3 は文書では未実装だが基準の KiCad DNP は no。実装指示を別途照合 | 要確認（低） |
-| EGT | H フレームに同等の専用 J4 は見当たらない | C10/C20→J4。U p.5 MAX31855 U4 は F3 置換表で削除。実装品での有無を確認 | 要確認（低） |
+| EGT | H フレームに同等の専用 J4 は見当たらない | C10/C20→J4。U p.5 MAX31855 U4 は F3 置換表で削除。実装品での有無と H3 の接点を確認 | 要確認（低） |
 | 補助電源 | H J19 は +12V | J5.2/3 GND・保持側、1/4 NC。外部給電で保持を迂回しないこと | 意図した違い |
 | プロト・試験用 | G4 ほか、テストパッド群 | G1 電源、G2 汎用、P4/P8 DIR、P30/P32 PWM、P3/JP15 開放を維持 | 意図した違い |
 | 3H メイン、4S IG、4I クラッチ | R48、R9、M6 | JDM は前二者の端子なし、4I は MT 固定。B9 は保持用 | 意図した違い |
