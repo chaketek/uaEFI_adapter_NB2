@@ -23,7 +23,8 @@
 - [docs/jdm-pin-review.md](docs/jdm-pin-review.md): JDM BP-VE の配線図・Link の資料との照合と、ピン割り付け v3。
 - [docs/power-hold.md](docs/power-hold.md): 自己電源保持回路。
 - [docs/pin-assignment.md](docs/pin-assignment.md): ネット名・ネットクラス・追加した部品の表 (v3)。前半のピン表は v2 (USDM ベース) のまま。
-- [docs/layout-brief.md](docs/layout-brief.md) / [docs/layout-result.md](docs/layout-result.md): 配置・配線の指示書と、1 回目の結果。
+- **[docs/handover-astra.md](docs/handover-astra.md)**: 配線担当 (GPT-Astra) への引き継ぎ。回路図の整理 (作業 A) と、基板の再配置・再配線 (作業 B)。
+- [docs/layout-brief.md](docs/layout-brief.md) / [docs/layout-result.md](docs/layout-result.md): 1 回目の配置・配線の指示書と結果。
 
 ## 設計の前提条件
 
@@ -310,7 +311,11 @@
      - +12V_RAW は接続先が変わるので既存の配線をすべて削除した。
      - ネットクラス POWER に `/KEY_12V`、`/4AG`、`/BATT_FUSED`、`/BATT_PROT` を追加。
      - 確認: パリティ 0、F8 相当 0、DRC は既知の 6 件だけ、ERC に新しい指摘なし。**未配線 34 件**。
-   - **次: 部品の配置と配線をやり直す** (v3 の 5 件 + 電源保持回路 + +12V_RAW / KEY_12V)。配線担当向けの指示書 (docs/layout-brief.md) を更新してから渡す。
+   - **次: 回路図の整理と、部品の再配置・再配線** (v3 の 5 件 + 電源保持回路 + +12V_RAW / KEY_12V)。
+     - **引き継ぎ文書: [docs/handover-astra.md](docs/handover-astra.md)** (2026-12-20)。配線担当 (GPT-Astra) に渡す。
+     - 作業 A: 回路図を回路ブロックごとに読みやすく描き直す (接続・ネット名・部品番号は変えない。シンボルは移動だけ、置き直さない)。
+     - 作業 B: 仮置きの 14 点を配置し、未配線 34 か所を配線する。自己電源保持回路は基板の右上 (4AG / 4AF の近く) にまとめる。G1 / G2 は動かしてよい。
+     - 受け取ったら、`tools/check_netlist.py` で接続が変わっていないことを確かめる (下の「作業上の注意」)。
    - 整備書の画像はリポジトリに入れない (著作物、公開リポジトリのため)。
 5. ~~回路図で P1 と uaEFI のピンを接続し、周辺部品を追加する。PCB に反映し、ネットクラスを設定する~~ (完了、2026-11-04)。
    - 未確定項目は DNP や値 `TBD` にしてある。確定したら実装 / 値を変える。
@@ -375,5 +380,10 @@
 - KiCad は、ノーコネクトのピンに同じ番号のパッドが複数あると、2 個目以降を `<ネット名>_1` などの別ネットに分ける。
   - M1 の D3 / D4 / D9 / D11 / D12 / C16〜C18 がこれに当たり、正しい動作。
   - F8 のプレビュー (ドライラン) は、基板に保存されている古い `pintype` で判定する。そのため、プレビューにだけ誤った分割が出ることがある (以前の E1 / E2 / E4 / E5)。
+- **回路図の接続が変わっていないことの確認**: `tools/check_netlist.py` (2026-12-20 追加)。
+  - `kicad-cli sch export netlist --format kicadsexpr -o build/sch.net uaefi-adapter-NB2.kicad_sch` のあと、`python tools/check_netlist.py compare docs/handover/netlist-baseline.txt build/sch.net`。
+  - 部品 (番号・値・フットプリント・DNP などのフラグ) と、ピンごとのネット名を基準と比べる。電源シンボルの増減は無視する。
+  - 回路を意図して変えたときは、`python tools/check_netlist.py dump build/sch.net > docs/handover/netlist-baseline.txt` で基準を更新する。
+  - `build/` と `.history/` は `.gitignore` に入れてある。
 - 最終確認は、KiCad の画面で F8 を開いて「変更 0 件」を見ること。`kicad-cli` には F8 に相当するコマンドがない。
   - どうしても対応が崩れたときは、F8 の「リファレンス指定子に基づいてフットプリントをシンボルに再リンク」を使う手もある。

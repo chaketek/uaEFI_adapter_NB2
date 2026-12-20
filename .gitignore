@@ -3,3 +3,5 @@
 *.bak
 *.lck
 fp-info-cache
+/build/
+.history/
