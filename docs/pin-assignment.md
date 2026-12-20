@@ -4,7 +4,11 @@
 >
 > 2026-11-05: JDM はピンアサインが USDM (Hellen) と違う可能性が高い。ユーザーが JDM の整備書からアサインを決めて渡す予定。受け取ったらこの表と突き合わせて v3 を作り、回路図と配線を直す。
 >
-> 2026-11-05: JDM の配線図 (BP-VE) との照合結果と v3 案は [jdm-pin-review.md](jdm-pin-review.md)。この表 (v2) は、v3 を回路図に反映するまで現行の回路図の内容として残す。
+> 2026-11-05: JDM の配線図 (BP-VE) との照合結果と v3 案は [jdm-pin-review.md](jdm-pin-review.md)。
+>
+> **2026-12-20: v3 を回路図と PCB に反映した**。
+> - 「ネット名とネットクラス」の表 (P1 のネット、追加した部品) は v3 に更新済み。
+> - それより前の節 (配線するピン、uaEFI ピンの使用状況、全ピン一覧など) は v2 (USDM / Hellen ベース) のまま残している。v3 での違いは jdm-pin-review.md の「v3 案での回路図・PCB の変更」を見ること。
 
 ## 前提
 
@@ -223,7 +227,7 @@
 - グループ 1 の用途は分かっていない。AT 車用 (TCM) の可能性がある (推測)。
 - 実車の確認方法: ECU のカプラを外して、どの区画に配線 (端子) が入っているかを見る。JDM の配線図でピン名がグループ 1〜4 しか出てこないかを見る方法もある。
 
-## ネット名とネットクラス (手順 5 で回路図に反映済み)
+## ネット名とネットクラス (v3、2026-12-20 に回路図と PCB に反映済み)
 
 - 回路図ではネットラベルで接続している。ネット名は KiCad 上では先頭に `/` が付く (例: `/OUT_INJ1`)。
 - ネットクラスは `uaefi-adapter-NB2.kicad_pro` にネット名のパターンで割り当てている。
@@ -231,12 +235,12 @@
 
 | クラス | 配線幅 | 最小幅 (DRC) | クリアランス | ビア (径/穴) | ネット |
 |---|---|---|---|---|---|
-| POWER | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `+12V_RAW`, `/4AF`, `/2P`, `/4D` |
+| POWER | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `+12V_RAW`, `/4AF`, `/2P`, `/4D`, `/KEY_12V`, `/4AG`, `/BATT_FUSED`, `/BATT_PROT` |
 | GND | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `GND` |
 | WBO_HTR | 1.00 mm | 0.80 mm | 0.20 mm | 0.8 / 0.4 mm | `/WBO_HTR+`, `/WBO_HTR-` |
 | INJ | 0.60 mm | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_INJ1`, `/OUT_INJ2`, `/OUT_INJ3`, `/OUT_INJ4` |
 | SOLENOID | 0.60 mm | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_IAC`, `/OUT_VVT`, `/OUT_PURGE` |
-| LOAD | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_MAIN_RELAY`, `/3H`, `/OUT_PUMP`, `/OUT_RAD_FAN`, `/OUT_AC_FAN`, `/2C`, `/OUT_AC_RELAY`, `/OUT_MIL`, `/OUT_CHARGE`, `/OUT_TACH`, `/4S`, `/IN_VIGN` |
+| LOAD | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_PUMP`, `/OUT_RAD_FAN`, `/OUT_AC_FAN`, `/2C`, `/OUT_AC_RELAY`, `/OUT_MIL`, `/OUT_CHARGE`, `/OUT_TACH`, `/IN_VIGN` |
 | SENSOR_PWR | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `+5VP`, `GNDA` |
 | Default | 0.25 mm | 0.20 mm | 0.15 mm | 0.8 / 0.4 mm | 上記以外 (センサ、スイッチ、IGN ロジック、CAN、LSU 信号線、オルタネータ制御など) |
 
@@ -251,7 +255,7 @@
 | 2G | `/OUT_INJ3` | INJ |
 | 2J | `/OUT_INJ4` | INJ |
 | 2K | `/OUT_AC_RELAY` | LOAD |
-| 2M | `/OUT_PUMP` | LOAD |
+| 2O | `/OUT_PUMP` | LOAD |
 | 2P | `/2P` | POWER |
 | 2Q | `/OUT_IAC` | SOLENOID |
 | 2R | `/OUT_MIL` | LOAD |
@@ -259,15 +263,12 @@
 | 3B | `GND` | GND |
 | 3C | `/OUT_PURGE` | SOLENOID |
 | 3F | `/OUT_IGN1` | Default |
-| 3H | `/3H` | LOAD |
 | 3I | `/OUT_IGN2` | Default |
 | 3M | `/OUT_ALT` | Default |
 | 3O | `/OUT_TACH` | LOAD |
 | 3T | `/IN_VSS` | Default |
 | 3U | `/OUT_CHARGE` | LOAD |
 | 3V | `/IN_CAM` | Default |
-| 3W | `/3W` | Default |
-| 3X | `/3X` | Default |
 | 3Y | `/IN_CRANK` | Default |
 | 4A | `GND` | GND |
 | 4B | `/IN_BRAKE` | Default |
@@ -275,47 +276,55 @@
 | 4D | `/4D` | POWER |
 | 4F | `/IN_AC_REQ` | Default |
 | 4H | `/IN_NEUTRAL` | Default |
-| 4I | `/IN_CLUTCH` | Default |
 | 4L | `+5VP` | SENSOR_PWR |
 | 4M | `/IN_KNOCK` | Default |
 | 4N | `/IN_IAT` | Default |
 | 4O | `GNDA` | SENSOR_PWR |
 | 4P | `/IN_CLT` | Default |
 | 4R | `/OUT_VVT` | SOLENOID |
-| 4S | `/4S` | LOAD |
 | 4V | `/IN_TPS1` | Default |
 | 4X | `/IN_MAF` | Default |
-| 4AD | `/4AD` | Default |
+| 4AE | `/IN_MAP` | Default |
 | 4AF | `/4AF` | POWER |
+| 4AG | `/4AG` | POWER (自己電源保持回路の入力、2026-12-20) |
 
 上記以外の P1 のピンには、回路図でノーコネクトフラグを付けている。
 
 ### 追加した部品
 
-PCB 上では、基板の右側 (x 290 mm 付近) に仮置きしている。最終配置は手順 6 で決める。
+手順 6 で P1 と M1 の間に配置した (位置は docs/layout-result.md)。v3 で追加した R7 と、自己電源保持回路の 13 点 (F4〜R12) は、基板の右外側に仮置きしている。
 
 | Ref | 部品 | 値 | フットプリント | 実装 | 接続 | 用途 |
 |---|---|---|---|---|---|---|
-| F1 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AF`, 2=`+12V_RAW` | ECU supply from main relay (4AF) |
-| F2 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 未実装 (DNP) | 1=`/2P`, 2=`+12V_RAW` | 2P to 12V (fit after harness check) |
-| F3 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 未実装 (DNP) | 1=`/4D`, 2=`+12V_RAW` | 4D to 12V (fit after harness check) |
-| JP1 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 実装 | 1=`/4S`, 2=`/IN_VIGN` | Ignition 4S to uaEFI A7 |
-| JP2 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 実装 | 1=`/3H`, 2=`/OUT_MAIN_RELAY` | Main relay control |
+| F1 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AF`, 2=`/KEY_12V` | メインリレー出力 (4AF、キー ON 中) → KEY_12V |
+| F2 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 実装 (v3) | 1=`/2P`, 2=`/KEY_12V` | 2P (ISC の片側) へ 12V |
+| F3 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 実装 (v3) | 1=`/4D`, 2=`/KEY_12V` | 4D (OCV の片側) へ 12V |
+| JP1 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 実装 | 1=`/KEY_12V`, 2=`/IN_VIGN` | IN_VIGN をキー連動の KEY_12V (4AF → F1) から取る。保持側の +12V_RAW から取ってはいけない (docs/power-hold.md) |
 | JP3 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 実装 | 1=`/2C`, 2=`/OUT_AC_FAN` | A/C fan relay |
-| JP4 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 未実装 (DNP) | 1=`/4AD`, 2=`/IN_FUEL_LEVEL` | Fuel level (optional) |
-| JP5 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 未実装 (DNP) | 1=`/3W`, 2=`/CANH` | CAN H on 3W (optional) |
-| JP6 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 未実装 (DNP) | 1=`/3X`, 2=`/CANL` | CAN L on 3X (optional) |
 | R6 | Device:R | 0R | `hellen-one-common:R0805` | 実装 | 1=`/ALT_DRV`, 2=`/OUT_ALT` | Alternator control series |
 | C1 | Device:C | 100nF | `hellen-one-common:C0805` | 実装 | 1=`/OUT_ALT`, 2=`GND` | Alternator control filter |
-| R1 | Device:R | TBD | `hellen-one-common:R0805` | 実装 | 1=`/IN_VIGN`, 2=`/OUT_TACH` | Tach pull-up to ignition |
+| R1 | Device:R | TBD | `hellen-one-common:R0805` | 実装 | 1=`/IN_VIGN`, 2=`/OUT_TACH` | タコのプルアップ (v3 では IN_VIGN = 4AF の 12V) |
 | Q1 | Power_Management:AUIPS2041L | ZXMS6005SGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/OUT_IGN5`, 2=`/OUT_TACH`, 3=`GND` | Tach low-side driver |
 | Q2 | Power_Management:AUIPS2041L | ZXMS6005SGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/OUT_IGN6`, 2=`/OUT_MIL`, 3=`GND` | MIL low-side driver |
 | Q3 | Power_Management:AUIPS2041L | ZXMS6005SGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/OUT_IGN3`, 2=`/OUT_CHARGE`, 3=`GND` | Charge warning lamp low-side driver |
 | J6 | Connector_Generic:Conn_02x03_Top_Bottom | 5569-06A2 | `Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal` | 実装 | 1=`/WBO_HTR+`, 2=`/WBO_Rtrim`, 3=`/WBO_HTR-`, 4=`/WBO_Vs`, 5=`/WBO_Ip`, 6=`/WBO_Vm` | LSU 4.9 (same pinout as uaEFI J3) |
-| R2 | Device:R | 1k | `hellen-one-common:R0805` | 実装 | 1=`+5VP`, 2=`/IN_CLUTCH` | Clutch switch pull-up |
 | R3 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`+5VP`, 2=`/IN_PS` | Power steering switch pull-up |
 | R4 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BRAKE` | Brake switch pull-up (fit if switch-to-GND) |
 | R5 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_AC_REQ` | A/C request pull-up (fit if switch-to-GND) |
+| R7 | Device:R | TBD | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_MAF`, 2=`GNDA` | MAF 入力のプルダウン (v3。値は実機で MAF の出力を見て決める) |
+| F4 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AG`, 2=`/BATT_FUSED` | 自己電源保持回路の入力ヒューズ (docs/power-hold.md、以下同じ) |
+| D1 | Device:D_TVS | SMBJ22CA | `Diode_SMD:D_SMB` | 実装 | 1=`/BATT_FUSED`, 2=`GND` | 入力の双方向 TVS |
+| Q4 | misc:MOSFET-P | TJ60S04M3L | `NB2:TO-252-2_TabExtension1.8mm` | 実装 | G=`/Q4_GATE`, D=`/BATT_FUSED`, S=`/BATT_PROT` | 逆接保護 |
+| Q5 | misc:MOSFET-P | TJ60S04M3L | `NB2:TO-252-2_TabExtension1.8mm` | 実装 | G=`/Q5_GATE`, D=`+12V_RAW`, S=`/BATT_PROT` | 電源スイッチ (4AG → uaEFI A8) |
+| ZD1 | Device:D_Zener | BZT52C16 | `Diode_SMD:D_SOD-123` | 実装 | K=`/BATT_PROT`, A=`/Q4_GATE` | Q4 のゲート保護 |
+| ZD2 | Device:D_Zener | BZT52C16 | `Diode_SMD:D_SOD-123` | 実装 | K=`/BATT_PROT`, A=`/Q5_GATE` | Q5 のゲート保護 |
+| R8 | Device:R | 100k | `hellen-one-common:R0805` | 実装 | 1=`/Q4_GATE`, 2=`GND` | Q4 のゲートを GND へ |
+| R9 | Device:R | 10k | `hellen-one-common:R0805` | 実装 | 1=`/BATT_PROT`, 2=`/Q5_GATE` | Q5 のゲートをソースへ (PWR_CTRL が浮くと OFF) |
+| R10 | Device:R | 1k | `hellen-one-common:R0805` | 実装 | 1=`/Q5_GATE`, 2=`/PWR_CTRL` | Q5 のゲート直列抵抗 |
+| JP7 | Jumper:SolderJumper_2_Bridged | SolderJumper_2_Bridged | `Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm` | 実装 (標準で短絡、BOM 対象外) | 1=`/PWR_CTRL`, 2=`/OUT_MAIN_RELAY` | uaEFI B9 で保持。切るとキー連動だけ |
+| Q6 | Transistor_FET:2N7002 | 2N7002 | `Package_TO_SOT_SMD:SOT-23` | 未実装 (DNP) | G=`/Q6_GATE`, S=`GND`, D=`/PWR_CTRL` | キー ON で直接 Q5 を ON にする (オプション) |
+| R11 | Device:R | 100k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/KEY_12V`, 2=`/Q6_GATE` | Q6 のゲート分圧 (上) |
+| R12 | Device:R | 100k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/Q6_GATE`, 2=`GND` | Q6 のゲート分圧 (下) |
 
 ### テンプレートから変えた箇所
 

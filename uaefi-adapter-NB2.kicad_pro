@@ -717,6 +717,22 @@
         "pattern": "/4D"
       },
       {
+        "netclass": "POWER",
+        "pattern": "/KEY_12V"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/4AG"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/BATT_FUSED"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/BATT_PROT"
+      },
+      {
         "netclass": "GND",
         "pattern": "GND"
       },
@@ -758,14 +774,6 @@
       },
       {
         "netclass": "LOAD",
-        "pattern": "/OUT_MAIN_RELAY"
-      },
-      {
-        "netclass": "LOAD",
-        "pattern": "/3H"
-      },
-      {
-        "netclass": "LOAD",
         "pattern": "/OUT_PUMP"
       },
       {
@@ -795,10 +803,6 @@
       {
         "netclass": "LOAD",
         "pattern": "/OUT_TACH"
-      },
-      {
-        "netclass": "LOAD",
-        "pattern": "/4S"
       },
       {
         "netclass": "LOAD",
