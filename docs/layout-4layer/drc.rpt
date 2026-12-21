@@ -1,0 +1,43 @@
+** Drc report for uaefi-adapter-NB2.kicad_pcb **
+** Created on 2026-12-21T18:33:06 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 6 DRC violations **
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.2000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(129.2000 mm, 195.3000 mm): Arc on Edge.Cuts
+    @(127.2000 mm, 197.2000 mm): PTH pad 1 [<no net>] of H3
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.2000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(269.2000 mm, 195.3000 mm): Arc on Edge.Cuts
+    @(271.2000 mm, 197.2000 mm): PTH pad 1 [<no net>] of H6
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.2000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(269.2000 mm, 50.3000 mm): Arc on Edge.Cuts
+    @(271.2000 mm, 48.4000 mm): PTH pad 1 [<no net>] of H5
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.2000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(129.2000 mm, 50.3000 mm): Arc on Edge.Cuts
+    @(127.2000 mm, 48.4000 mm): PTH pad 1 [<no net>] of H1
+[lib_footprint_mismatch]: フットプリント 'Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical' が、ライブラリ 'Connector_Molex' のコピーと一致しません
+    Local override; warning
+    @(136.4250 mm, 121.0000 mm): Footprint J4
+[lib_footprint_mismatch]: フットプリント 'Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical' が、ライブラリ 'Connector_Molex' のコピーと一致しません
+    Local override; warning
+    @(136.4250 mm, 168.8542 mm): Footprint J5
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Thermal relief connection to zone incomplete
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
