@@ -32,8 +32,8 @@ C P30 | Pad | kicad6-libraries:PAD-TH |
 C P32 | Pad | kicad6-libraries:PAD-TH | 
 C P4 | Pad | kicad6-libraries:PAD-TH | 
 C P8 | Pad | kicad6-libraries:PAD-TH | 
-C Q2 | ZXMS6005SGTA | Package_TO_SOT_SMD:SOT-223-3_TabPin2 | 
-C Q3 | ZXMS6005SGTA | Package_TO_SOT_SMD:SOT-223-3_TabPin2 | 
+C Q2 | ZXMS6005DGTA | Package_TO_SOT_SMD:SOT-223-3_TabPin2 | 
+C Q3 | ZXMS6005DGTA | Package_TO_SOT_SMD:SOT-223-3_TabPin2 | 
 C R13 | 1k | hellen-one-common:R0805 | 
 C R14 | 1k | hellen-one-common:R0805 | 
 C R15 | 10k | hellen-one-common:R0805 | 

@@ -38,8 +38,8 @@
 | 機能 | 車両ピン | uaEFI | 回路 (部品) | 根拠 | 詳細 |
 |---|---|---|---|---|---|
 | タコメータ | 3O | B10 (IGN6) | U1 B、R14 / R16、R18 100Ω、C3 10nF | Hellen PP2。Q1 とプルアップ R1 は撤去 | [変更点](#tc4427) |
-| MIL (チェックエンジン) | 2R | P15 (DC1_DIR、PC8) | Q2 ZXMS6005SG、R21 47kΩ プルダウン | F3 のロジック信号。DC1 無効化が前提 | [変更点](#tc4427) |
-| チャージ警告灯 | 3U | P17 (DC1_PWM、PC7) | Q3 ZXMS6005SG、R22 47kΩ プルダウン | 同上 | [変更点](#tc4427) |
+| MIL (チェックエンジン) | 2R | P15 (DC1_DIR、PC8) | Q2 ZXMS6005DG (タブ = ドレイン)、R21 47kΩ プルダウン | F3 のロジック信号。DC1 無効化が前提 | [変更点](#tc4427) |
+| チャージ警告灯 | 3U | P17 (DC1_PWM、PC7) | Q3 ZXMS6005DG (タブ = ドレイン)、R22 47kΩ プルダウン | 同上 | [変更点](#tc4427) |
 | オルタネータ発電制御 | 3M | B13 (IGN5) | U1 A、R13 / R15、R17 100Ω、C2 10nF、R6 0Ω、C1 100nF | Hellen PP1 とフレーム側の RC | [変更点](#tc4427) |
 | コンデンサ (A/C) ファンリレー | 2C | B2 (INJ5) | JP3 (ジャンパ、実装) | **Hellen** (INJ5 をジャンパ経由で割り当て) | [pin-assignment.md](pin-assignment.md) の「配線するピン」の 2C |
 
@@ -76,13 +76,18 @@
   - この基板の +12V_RAW には保護がないので、同じ役目を U2 に持たせる。Hellen と違うのは、VDRV が約 12 V で頭打ちになる点。
   - 比べた案: Hellen と同じ遮断回路 (6 点、部品は減らない)、抵抗 + ツェナー (2 点、実績なし)。
 - C6 は入力用 1µF / 50V、C7 は出力用 10µF / 25V 以上を候補とする。直流バイアスと温度を含め C7 の実効容量を 2.2µF 以上確保する。C4 (10µF) と C5 (100nF) は U1 の 6 番と 3 番の直近に置く。入力過渡・逆流・短絡時の抵抗発熱は要評価。
+- **Q2 / Q3 は ZXMS6005DGTA (タブ = ドレイン) を使う** (2026-12-22 に ZXMS6005SGTA から変更。LCSC C174045)。
+  - フットプリント `SOT-223-3_TabPin2` は、タブを 2 番 (ドレイン = 出力の `/OUT_MIL`・`/OUT_CHARGE`) につなぐ。タブがソースの SG を載せると、出力が GND に短絡したままになる。**SG で代用しない**。
+  - ピンの並び (1 = IN、2 = D、3 = S) と主な定格 (60 V、2 A、オン抵抗、入力 High 3 V 以上) は、SG と DG で同じ (データシート DS32249 と DS46242 の数値で比べた)。タブの接続先は Diodes の製品ページでも確かめた (DG は TAB = Drain)。
+  - 見たデータシート DS46242 の注文型番は ZXMS6005DG-13 (13 インチリール)。ZXMS6005DGTA は同じ ZXMS6005DG の 7 インチリール品として扱っている。
+  - NA6 アダプタは SG を、タブを未接続にしたフットプリント (`SOT-223`) で使っている。v2 でこの回路を足したときに、フットプリントだけ取り違えていた。
 - H2 の回り込みは、保持回路をリレー方式に変えて解消した ([power-hold.md](power-hold.md))。キー OFF、片側欠電、起動・リセットを含め、電流制限付き模擬負荷で VDRV、3M、3O、2R、3U を測る。3M は停止要求と PWM 0 / 50 / 100% の電位・極性を照合する。
 
 ### uaEFI F3 とファーム設定
 
 - 点火は IGN1 / 2 の車両配線を維持。IGN3 (B12) は TP1、IGN4 (B11) は TP2 に取り出す。いずれもロジック信号。独立点火には追加ハーネスと気筒割り当てが必要。2O は燃料ポンプのまま。
 - [uaEFI の初期設定](https://github.com/rusefi/rusefi/blob/5813725a21ef9f7b27b6fb38fbbd2bf3e24a4fe3/firmware/config/boards/hellen/uaefi121/mega-uaefi.cpp) では IGN5 / 6 も点火出力。両方を点火から外し、PE2 をオルタ、PB8 をタコに割り当てる。オルタに 2×2 接点のある B13 を優先。タコ用 B10 は単極接点などでの接続が必要。
-- [F3 回路図](https://github.com/rusefi/uaefi/blob/9fc98028122e8b602046d5617a0fecc4cb88122d/boards/uaefi-f3/board/uaefi-f3-schematic.pdf) の P15 / P17 は TLE9201 の DIR / PWM 入力と共用。M1 の同名パッドに接点を実装し、P4 / P30 まで導通を確認する。DC1 の ETB・ステッパ等の割り当てを解除し、DIS (PB14) を High に保持する。A1 / A5 は開放。PC8 / PC7 を MIL / チャージ警告灯の GPIO に割り当て、[ZXMS6005SG](https://www.diodes.com/datasheet/download/ZXMS6005SG.pdf) の入力が High 時に 3 V 以上になるか確認する。使用する FW での選択可否や起動挙動は未検証。
+- [F3 回路図](https://github.com/rusefi/uaefi/blob/9fc98028122e8b602046d5617a0fecc4cb88122d/boards/uaefi-f3/board/uaefi-f3-schematic.pdf) の P15 / P17 は TLE9201 の DIR / PWM 入力と共用。M1 の同名パッドに接点を実装し、P4 / P30 まで導通を確認する。DC1 の ETB・ステッパ等の割り当てを解除し、DIS (PB14) を High に保持する。A1 / A5 は開放。PC8 / PC7 を MIL / チャージ警告灯の GPIO に割り当て、[ZXMS6005DG](https://www.diodes.com/datasheet/download/ZXMS6005DG-13.pdf) の入力が High 時に 3 V 以上になるか確認する。使用する FW での選択可否や起動挙動は未検証。
 
 ## オプションポートと USB-C
 

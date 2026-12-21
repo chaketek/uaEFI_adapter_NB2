@@ -7789,7 +7789,7 @@
 				)
 			)
 		)
-		(property "Value" "ZXMS6005SGTA"
+		(property "Value" "ZXMS6005DGTA"
 			(at 0 4.5 90)
 			(layer "F.Fab")
 			(uuid "173f6c33-b1bd-41cc-91b5-5bc6c9a4773e")
@@ -7800,7 +7800,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005SG.pdf"
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005DG-13.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7826,7 +7826,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C174042"
+		(property "LCSC" "C174045"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16045,7 +16045,7 @@
 				)
 			)
 		)
-		(property "Value" "ZXMS6005SGTA"
+		(property "Value" "ZXMS6005DGTA"
 			(at 0 4.5 90)
 			(layer "F.Fab")
 			(uuid "031278c0-6403-4475-b8ba-79bbe8be0907")
@@ -16056,7 +16056,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005SG.pdf"
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005DG-13.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16082,7 +16082,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C174042"
+		(property "LCSC" "C174045"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)

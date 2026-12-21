@@ -25,9 +25,10 @@
 - [docs/pin-assignment.md](docs/pin-assignment.md): ネット名・ネットクラス・追加した部品の表 (v3)。前半のピン表は v2 (USDM ベース) のまま。
 - **[docs/handover-astra.md](docs/handover-astra.md)**: 配線担当 (GPT-Astra) への引き継ぎ。Hellen NB2 とのクロスレビュー (作業 R)、回路図の整理 (作業 A)、基板の再配置・再配線 (作業 B)。作業 R と A は完了し、残りは作業 B (2026-12-21 に作業 B 用へ書き直した)。
 - **[docs/handover-astra-c.md](docs/handover-astra-c.md)**: 作業 C (USB-C とオプションポートの配置・配線) の引き継ぎ。2026-12-21 作成。
-- **[docs/handover-astra-d.md](docs/handover-astra-d.md)**: 作業 D (配線を整える引き直し。CAN と EGT を対にする、など) の引き継ぎ。2026-12-21 作成。
+- **[docs/handover-astra-d.md](docs/handover-astra-d.md)**: 作業 D (配線を整える引き直し。CAN と EGT を対にする、など) の引き継ぎ。2026-12-21 作成。作業 D は完了した (2026-12-21)。
+- [docs/pcba-jlcpcb.md](docs/pcba-jlcpcb.md): JLCPCB で部品実装 (PCBA) する場合の調査 (2026-12-21、別セッションで作成)。条件、部品ごとの LCSC 候補、BOM / CPL の作り方、設計側で直す点。
 - [docs/astra-result.md](docs/astra-result.md) / [docs/review-hellen.md](docs/review-hellen.md): Astra による作業 R と A の結果。
-- **[docs/layout-result-4layer.md](docs/layout-result-4layer.md)**: 4 層での配置・配線 (作業 B) の結果。各層の画像と検査結果は `docs/layout-4layer/`。
+- **[docs/layout-result-4layer.md](docs/layout-result-4layer.md)**: 4 層での配置・配線 (作業 B) の結果。作業 C / D / E と配線の整理の結果も、この文書の後ろにある。各層の画像と検査結果は `docs/layout-4layer/`。
 - [docs/layout-brief.md](docs/layout-brief.md) / [docs/layout-result.md](docs/layout-result.md): 1 回目の配置・配線の指示書と結果。
 
 ## 設計の前提条件
@@ -102,7 +103,7 @@
   - `origin` = https://github.com/chaketek/uaEFI_adapter_NB2 (公開リポジトリ、`main` を追跡)
   - `template` = rusefi/uaefi-adapter-template (上流の更新取り込み用)
 - サブモジュールは Template が固定しているコミットのまま、`--recursive` で取得済み。
-  - `hellen-one` は `a7f849a` (2025-08-21) で、上流 master より 57 コミット古い。
+  - `hellen-one` は、取得したときは `a7f849a` (2025-08-21) だった。毎日の更新ワークフローが参照を進めていて、2026-12-21 時点では `5076e80` (2026-10-30)。
   - 上流の `update-hellen-one-reference` ワークフローでも更新できる。
 - **プロジェクトファイル**: `uaefi-adapter-NB2.kicad_pro / .kicad_sch / .kicad_pcb / .kicad_prl`
   - Template の `uaefi-adapter.*` から名前を変更した。
@@ -160,8 +161,18 @@
 - **配線を機械的に整えた** (2026-12-21。配線の座標を直接編集。結果は [docs/layout-result-4layer.md](docs/layout-result-4layer.md) の「配線の整理」)。
   - 行き止まりの枝 (CAN の v2 の名残 2 本、`/OUT_IAC` の切れ端)、同じ線の重なり、半端な角度、ビアのずれを直し、小径ビアを 0.65 / 0.3 mm にそろえた。
   - 今は 1000 セグメント、ビア 213 個。全配線が 0 / 45 / 90 / 135°。ネットリスト一致、DRC は警告 2 件、未配線 0、パリティ 0、F8 相当 0。
-  - 引き直しが要るので残したもの: CAN と EGT が対になっていない、`/OUT_IGN2` の遠回り、インジェクタと DC2 の束のすき間の不ぞろい。Astra に頼む ([docs/handover-astra-d.md](docs/handover-astra-d.md))。
+  - 引き直しが要るので残したもの (CAN と EGT が対になっていない、`/OUT_IGN2` の遠回り、インジェクタと DC2 の束のすき間の不ぞろい) は、作業 D で Astra が直した。
   - ユーザーは、見た目の整然さ (曲げの規則性、束のそろい方) まで仕上げたいと考えている (2026-12-21)。
+- **作業 D (Astra、コミット `77c0a2b`、`5c2198e`) で、指示した 5 項目をすべて直した** (2026-12-21)。結果は [docs/layout-result-4layer.md](docs/layout-result-4layer.md) の「作業 D」。
+  - CAN は並走 80%・すき間 0.30 mm・長さの差 3.2 mm、EGT は並走 90%・すき間 0.30 mm。`/OUT_IGN2` は 176 → 127 mm。インジェクタの束は 0.46 mm、DC2 は 0.30 mm にそろった。
+- **作業 E (Astra、コミット `9530bdb`、2026-12-22) は、ユーザーが Astra に直接出した指示**。指示書はなく、内容は [docs/layout-result-4layer.md](docs/layout-result-4layer.md) の「作業 E」にだけある。
+  - 表裏とも 0.10 mm グリッドを基本にし、機能の近い線を並べた: IGN1・2、IGN3・4、IGN5・6、CAM・CRANK、ファン、LSU の信号 4 本、J3 の予備線。
+  - CAN、EGT、USB、DC2、INJ1〜4 の経路は作業 D のまま。
+  - 今は 1005 セグメント、ビア 219 個 (0.65 / 0.3 mm が 48 個、0.8 / 0.4 mm が 104 個、1.0 / 0.5 mm が 67 個)、配線長 5699 mm。
+- **作業 D・E の受け取り後の確認 (2026-12-22)**: ネットリストは基準と一致、ERC は既知の 3 件、DRC は J4 / J5 の警告 2 件だけ、未配線 0、パリティ 0、F8 相当 0、`tools/check_tracks.py` は `RESULT: OK`。
+  - 作業 D の前 (`ca941b5`) と比べて、65 個のフットプリント、外形、シルク、ゾーンの定義、基板の設定はテキストが一致した。変わったのは配線、ビア、ゾーンの充填だけ。
+  - 配線は F.Cu / B.Cu だけ。In1.Cu の GND と In2.Cu の `+12V_RAW` は 1 ポリゴンずつ。保存されている充填は、充填し直した結果と一致した。
+  - センサ線とノイズ源の並走は、作業 D の前とほぼ同じ。増えたのは `/EGT-` と `/OUT_IAC` の 12 mm (B.Cu、すき間 0.53 mm) で、`/IN_CAM` と `/OUT_IGN6` の並走はなくなった。
 
 ### PCB
 
@@ -372,8 +383,8 @@
      - ネットクラスの定義・割り当てと DRC の重大度は変わっていない。`.kicad_pro` の差分は KiCad が書く既定値だけ。
      - K1 の 3D モデル (`NB2.3dshapes/ACJ1112.step`) も Astra が追加した。
    - **作業 C (USB-C とオプションポートの配置・配線) は Astra が完了した** (2026-12-21、コミット `a534ee9`、`77638ea`、`3eebba3`)。引き継ぎ文書は [docs/handover-astra-c.md](docs/handover-astra-c.md)。
-   - **次: 作業 D (配線を整える引き直し)**。引き継ぎ文書は [docs/handover-astra-d.md](docs/handover-astra-d.md) (2026-12-21)。戻ったら `tools/check_tracks.py` でも確かめる。
-   - **そのあと: 手順 7 (Gerber とドリルの出力)**。その前に、製造条件 (発注先、板厚、内層の銅厚、最小穴径 0.3 mm) を決め、現物での確認 (K1、J7、ケース、uaEFI との接点) を進める。
+   - **作業 D (配線を整える引き直し) と作業 E (グリッドの統一と機能別の並走) は Astra が完了した** (2026-12-21、2026-12-22)。引き継ぎ文書は [docs/handover-astra-d.md](docs/handover-astra-d.md)。作業 E は、ユーザーが Astra に直接指示した。
+   - **次: 手順 7 (Gerber とドリルの出力)**。その前に、製造条件 (発注先、板厚、内層の銅厚、最小穴径 0.3 mm) を決め、現物での確認 (K1、J7、ケース、uaEFI との接点) を進める。
    - 以下は作業 B を依頼したときの記録。作業 R と A は Astra が完了した (2026-12-20、コミット `d3fd390`、`6e61e31`、`494526e`)。
      - **引き継ぎ文書: [docs/handover-astra.md](docs/handover-astra.md)** (2026-12-20 作成、2026-12-21 に作業 B 用へ書き直し)。配線担当 (GPT-Astra) に渡す。
      - 作業 R (2026-12-20 にユーザーの指示で追加): 動作実績のある Hellen NB2 の回路と突き合わせるクロスレビュー。結果は `docs/review-hellen.md` にまとめさせる。回路は直させず、報告だけ。
@@ -417,6 +428,14 @@
   - rusEFI の `mainRelayDisableTime` の値 (既定の 1 秒では、回転停止の検出と書き込みに足りない可能性がある)。
   - リレー K1 (ACJ1112) の現物でフットプリントを確かめる (端子の位置と穴径)。ケース内の高さ (13.5 mm) も確かめる。
   - NA8 のリポジトリはローカルの `D:\NA8_m600_to_rusEFI` (GitHub は非公開の `chaketek/NA8_m600_to_rusEFI`)。設計メモは `docs/power-switch.md`。
+- **Q2 / Q3 (MIL とチャージ警告灯のドライバ) は ZXMS6005DGTA** (2026-12-22 に ZXMS6005**SG**TA から変更。ユーザーの決定)。
+  - SG はタブがソース、DG はタブがドレイン。ピンは、どちらも 1 = IN、2 = D、3 = S。フットプリント `SOT-223-3_TabPin2` はタブを 2 番 (`/OUT_MIL`、`/OUT_CHARGE`) につなぐので、SG を載せると出力が GND に落ちたままになる。**SG で代用しない**。
+  - 変えたのは、回路図と基板の値・データシート・LCSC 番号 (C174045) のフィールドだけ。配線とフットプリントは変わっていない。基準のネットリストも更新した。
+  - 2026-12-21 に PCBA の調査で見つかった。NA6 アダプタは SG を `SOT-223` (タブは 4 番で未接続) で使っていて、v2 でこの回路を足したときにフットプリントだけ取り違えていた。
+  - 残り: 実機での動作確認 (入力 High 時に 3 V 以上あるか、ランプの突入電流)。
+- **JLCPCB での PCBA を検討中** (2026-12-21、ユーザー)。大物のコネクタとリレーは手はんだの前提。
+  - 調査結果は [docs/pcba-jlcpcb.md](docs/pcba-jlcpcb.md)。Economic PCBA で SMD 35 点 (21 種類) を実装できる見込み。LCSC 番号の追加、ツーリング穴、ヒューズの値の決定などが要る。
+  - PCBA にするかどうかは未決定。決まったら、「設計の前提条件」の「部品実装 (PCBA) はしない」を直す。
 - オプションポートと USB-C (2026-12-21 に追加) で残っていること:
   - グループ 5 の相手側プラグ (TE 353030-1 とみている) と端子が、このヘッダに嵌合するか。
   - M1 の A2 / A6 / C9 は、uaEFI 側に 2×2 ヘッダの相手がない極 (docs/review-hellen.md の H3)。DC2 と BUTTON3 を使うには、単極接点がつながっている必要がある。
@@ -426,6 +445,8 @@
 
 ## 作業上の注意
 
+- **タブ付きの部品 (SOT-223 など) は、型番ごとのタブの接続先と、フットプリントのタブのパッド番号を突き合わせる**。
+  - 同じシリーズでも、型番の 1 文字でタブの接続先が変わる (ZXMS6005SG はソース、DG はドレイン)。ERC、DRC、パリティでは見つからない (2026-12-21 の Q2 / Q3)。
 - **部品やネットを外したら、行き止まりの枝が残っていないかを確かめる**。
   - v3 で CAN のジャンパを外したとき、M1 の D7 / D8 から伸びる枝 (計 40 mm、ビア 3 個) が残り、2026-12-21 のレビューまで気づかなかった。
   - 両端がつながった枝は、DRC の未配線にも「ぶら下がり」にも出ない。ネットごとに、パッドで終わらない端から順にたどって調べる。

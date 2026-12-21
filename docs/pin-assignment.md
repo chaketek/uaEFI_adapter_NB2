@@ -200,7 +200,7 @@
 | 部品 | 用途 | 接続 | メモ |
 |---|---|---|---|
 | J_LSU: Molex Mini-Fit Jr 5569-06A2 (2x3) | LSU 4.9 | M1 E1〜E6 | ピン順は uaEFI 単体版の J3 に合わせる (uaEFI の回路図で確認する)。ケースから配線を出す方法は手順 6 で検討 |
-| ローサイドドライバ x3 (例: ZXMS6005SG、SOT-223、NA6 と同じ) | タコ / MIL / チャージ警告灯 | 入力 = B13 / B10 / B12 (IGN5 / IGN6 / IGN3)、出力 = 3O / 2R / 3U | 保護機能付きのローサイドスイッチ |
+| ローサイドドライバ x3 (例: ZXMS6005SG、SOT-223、NA6 と同じ。この基板の Q2 / Q3 は、タブがドレインの ZXMS6005DGTA にした) | タコ / MIL / チャージ警告灯 | 入力 = B13 / B10 / B12 (IGN5 / IGN6 / IGN3)、出力 = 3O / 2R / 3U | 保護機能付きのローサイドスイッチ |
 | タコのプルアップ抵抗 | タコ出力の 12V プルアップ | 3O ↔ IG (4S) | 値は別途検討。参考は下の「タコ出力の参考回路」 |
 | プルアップ抵抗 x2〜4 (+5VP へ) | GND に落とすスイッチ入力 | C9 (クラッチ)、D1 (パワステ)、D2 (ブレーキ)、D10 (A/C) | クラッチとパワステは必須。ブレーキと A/C は方式を確認してから実装する (パッドは用意しておく) |
 | 0Ω + 100nF | オルタネータ出力の RC | A5 → 3M | Hellen と同じ |
@@ -339,8 +339,8 @@
 | C7 | Device:C | 10uF | `Capacitor_SMD:C_1210_3225Metric` | 実装 | 1=`/VDRV`, 2=`GND` | U2 出力 |
 | TP1 | misc:Pad | IGN3 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN3` | 点火 3 |
 | TP2 | misc:Pad | IGN4 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN4` | 点火 4 |
-| Q2 | Power_Management:AUIPS2041L | ZXMS6005SGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/MIL_CMD`, 2=`/OUT_MIL`, 3=`GND` | MIL low-side driver |
-| Q3 | Power_Management:AUIPS2041L | ZXMS6005SGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/CHG_CMD`, 2=`/OUT_CHARGE`, 3=`GND` | Charge warning lamp low-side driver |
+| Q2 | Power_Management:AUIPS2041L | ZXMS6005DGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/MIL_CMD`, 2=`/OUT_MIL`, 3=`GND` | MIL low-side driver |
+| Q3 | Power_Management:AUIPS2041L | ZXMS6005DGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/CHG_CMD`, 2=`/OUT_CHARGE`, 3=`GND` | Charge warning lamp low-side driver |
 | J6 | Connector_Generic:Conn_02x03_Top_Bottom | 5569-06A2 | `Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal` | 実装 | 1=`/WBO_HTR+`, 2=`/WBO_Rtrim`, 3=`/WBO_HTR-`, 4=`/WBO_Vs`, 5=`/WBO_Ip`, 6=`/WBO_Vm` | LSU 4.9 (same pinout as uaEFI J3) |
 | R3 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`+5VP`, 2=`/IN_PS` | Power steering switch pull-up |
 | R4 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BRAKE` | Brake switch pull-up (fit if switch-to-GND) |

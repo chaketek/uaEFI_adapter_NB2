@@ -21993,7 +21993,7 @@
 				)
 			)
 		)
-		(property "Value" "ZXMS6005SGTA"
+		(property "Value" "ZXMS6005DGTA"
 			(at 511.81 341.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22014,7 +22014,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005SG.pdf"
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005DG-13.pdf"
 			(at 497.84 339.09 0)
 			(hide yes)
 			(show_name no)
@@ -22036,7 +22036,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C174042"
+		(property "LCSC" "C174045"
 			(at 497.84 339.09 0)
 			(hide yes)
 			(show_name no)
@@ -22435,7 +22435,7 @@
 				)
 			)
 		)
-		(property "Value" "ZXMS6005SGTA"
+		(property "Value" "ZXMS6005DGTA"
 			(at 563.88 341.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22456,7 +22456,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005SG.pdf"
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005DG-13.pdf"
 			(at 549.91 339.09 0)
 			(hide yes)
 			(show_name no)
@@ -22478,7 +22478,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C174042"
+		(property "LCSC" "C174045"
 			(at 549.91 339.09 0)
 			(hide yes)
 			(show_name no)
