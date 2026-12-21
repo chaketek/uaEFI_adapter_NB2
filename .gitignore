@@ -5,3 +5,5 @@
 fp-info-cache
 /build/
 .history/
+# Panasonic drawing used to build NB2.3dshapes/ACJ1112.step (manufacturer data, kept out of the repository)
+/NB2.3dshapes/acj1112.dxf
