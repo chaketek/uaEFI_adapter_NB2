@@ -1,6 +1,6 @@
 # NB2アダプタ 4層基板の配置・配線結果
 
-最新の配線結果と前後比較は末尾の[作業D](#task-d)を参照。これまでの経緯は[作業C](#task-c)と[配線の整理](#tidy)に記載。
+最新の配線結果と前後比較は末尾の[作業E](#task-e)を参照。これまでの経緯は[作業C](#task-c)、[配線の整理](#tidy)、[作業D](#task-d)に記載。
 
 2026-12-21、KiCad 10.0.3。対象は [引き継ぎ資料](handover-astra.md) の作業B。基板のコミットは `cd8ac0b`。作業Rは `d3fd390`、作業Aは `6e61e31`、確認記録は `494526e`。今回の出発点は `049fee8` にユーザーが保存した4層化を加えたもの。
 
@@ -285,3 +285,56 @@ KiCadの出力を表面から透視した向きにそろえた。裏面の文字
 ![EGTの配線を上の作業前と下の保存後で比較](layout-4layer/task-d/EGT.png)
 
 ![インジェクタ4本の折れ点と間隔を左の作業前と右の保存後で比較](layout-4layer/task-d/INJ.png)
+
+<a id="task-e"></a>
+
+## 作業E　表裏のグリッド統一と機能別の並走
+
+2026-12-22、KiCad 10.0.3。作業前は `5c2198e`。部品配置を維持し、P1の接続位置が近い点火出力を2本ずつまとめた。IGN5・6は[回路資料](circuits.md)の割り当てに従って、U1に向かうオルタ制御とタコの信号として別にまとめた。
+
+![IGN系統の配線比較。左が作業前、右が修正後](layout-4layer/task-e/IGN.png)
+
+### 並走区間
+
+数値は `tools/check_tracks.py` の `side_by_side` を各組に適用した同一層の並走長。すき間3 mm未満、重なり長1 mm以上の区間を合算するため、パッド付近で間隔が広がる部分も含む。リンク先の比較図はF.Cuが橙、B.Cuが水色。パッド形状は簡略化し、周辺配線を暗く表示した。
+
+| 組み合わせ | 作業前 | 修正後 | 主な変更 |
+|---|---:|---:|---|
+| [IGN1・2](layout-4layer/task-e/IGN1-2.png) | 11.3 mm | 87.5 mm | P1からB.Cuを左に通し、F.Cuで斜めに進む。インジェクタの束はB.Cuで横切る |
+| [IGN3・4](layout-4layer/task-e/IGN3-4.png) | 14.1 mm | 102.8 mm | P1の同じパッド間を抜け、左辺でTP1・TP2まで並走。M1への戻りもB.Cuでそろえた |
+| [IGN5・6](layout-4layer/task-e/IGN5-6.png) | 4.6 mm | 64.7 mm | R13・R14からB.Cuで並走し、F.CuでEGTを横切り、再びB.CuでM1へ向かう |
+| [CAM・CRANK](layout-4layer/task-e/CAM-CRANK.png) | 13.2 mm | 26.6 mm | CAMの途中の水平区間をなくし、B.Cuで斜めに並走 |
+| [RAD_FAN・AC_FAN](layout-4layer/task-e/FAN.png) | 26.6 mm | 27.2 mm | AC_RELAYも含む左側の縦区間を0.80 mmピッチ、すき間0.40 mmに統一 |
+| [LSUのIp・Vm](layout-4layer/task-e/WBO.png) | 7.0 mm | 16.9 mm | Vs、Rtrim、Ip、Vmの4本の折れ点をX 247.34 mmにそろえ、J6へ向かう水平区間を1.90 mmピッチに統一 |
+| [LSUのRtrim・Vs](layout-4layer/task-e/WBO.png) | 8.9 mm | 17.2 mm | ヒータ2本はB.Cu、信号4本はF.Cuを維持 |
+| [J3の1・4番](layout-4layer/task-e/J3.png) | 0 mm | 50.9 mm | 両方をF.Cuに集約 |
+| [J3の2・5番](layout-4layer/task-e/J3.png) | 10.0 mm | 30.2 mm | 両方をB.Cuに集約。CANは変更なし |
+
+IGN4はTP2までIGN3と並走させるため、115.7 mmから139.0 mmに延びた。IGN2は127.1 mmから121.6 mm、IGN5は89.1 mmから78.0 mmに短縮した。全体では5693 mmから5699 mm、993本から1005本。ビアは217個から219個で、IGN4とIGN5に各1個追加した。GNDは88個を維持した。
+
+### 表裏共通の配線規則
+
+- F.CuとB.Cuともページ座標の0.10 mmグリッドを基本にした。位置合わせは固定パッドの中心、45°の折れ、クリアランスを維持し、長い直線とビアを優先した。IGN系のビア15個はすべてX・Yとも0.10 mm刻み。
+- IGNの主な並走区間は線幅0.25 mm、水平・垂直は中心間隔0.60 mm、斜めはX＋YまたはX−Yの差を0.90 mmとした。銅箔間のすき間はそれぞれ0.35 mmと約0.39 mm。端子の引き出し、ビア周辺、狭い通路では間隔を調整した。
+- グリッド外の端子に直接つながる線、くり抜きとGNDAに挟まれるメインリレー線、作業Dの等間隔配線などには例外がある。CAN、EGT、USB、DC2、INJ1〜4の経路は変更していない。
+- IN_MAPとIN_AC_REQの短い折り返しを整理。IN_VIGN、CHG_CMD、IN_BRAKE、IN_PS、IN_NEUTRAL、IN_TPS1なども共通グリッドに合わせた。
+
+基板全体で長さ2 mm超の直線を集計した。水平・垂直ではYまたはX、斜めではX＋YまたはX−Yが0.10 mm刻みになる中心線をグリッド上と判定した。端子に接続する線や作業Dの配線も集計に含む。
+
+| 対象 | 作業前 | 修正後 |
+|---|---:|---:|
+| F.Cuでグリッド上にある配線長の割合 | 56.1% | 75.2% |
+| B.Cuでグリッド上にある配線長の割合 | 59.6% | 71.7% |
+| X・Yともグリッド上のビア | 146 / 217 | 184 / 219 |
+
+### 全体図と検査
+
+| 層 | 作業前 | 修正後 |
+|---|---|---|
+| F.Cu | [作業Dの表面](layout-4layer/task-d/after/F.Cu.png) | [作業Eの表面](layout-4layer/task-e/after/F.Cu.png) |
+| B.Cu | [作業Dの裏面](layout-4layer/task-d/after/B.Cu.png) | [作業Eの裏面](layout-4layer/task-e/after/B.Cu.png) |
+
+- 全層を再充填して保存。In1.CuのGNDとIn2.Cuの `+12V_RAW` は各1ポリゴン。信号配線は表裏のみ。65個のフットプリント、配置、基板外形、シルク、設定は作業前と一致した。
+- [配線検査の作業前](layout-4layer/task-e/before.txt)と[保存後](layout-4layer/task-e/check.txt)はともに `RESULT: OK`。変更した線の終端はパッドまたはビア中心に一致。ビア径は既存の3種類を維持した。
+- [DRC](layout-4layer/task-e/drc.rpt)はエラー0件、未配線0件、回路図との不一致0件。既知の警告はJ4・J5の `lib_footprint_mismatch` の2件。基準ネットリストと一致（59部品、375ピン）。保存後にKiCadのF8で変更候補0件を確認し、更新せずに閉じた。
+- [ERC](layout-4layer/task-e/erc.rpt)は従来どおりP3.1、JP15.1、JP15.2の未接続3件、警告0件。並走長は基板データ上の幾何的な測定値で、実機でのノイズ評価は行っていない。

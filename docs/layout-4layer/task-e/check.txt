@@ -1,0 +1,36 @@
+uaefi-adapter-NB2.kicad_pcb: 1005 segments, 219 vias, 5699 mm of track
+
+1. tracks not at 0/45/90/135 degrees: 0
+
+2. overlapping tracks of the same net: 0
+
+3. nets with dead-end branches: 0   (zone nets are not checked: +12V_RAW, GND)
+
+4. bends in open copper that are not 45 degrees: 0   (inside a pad, not counted: 1)
+      90.0 deg  +12V_RAW       F.Cu (177.460, 87.350)  inside a pad
+
+5. via sizes: 3 kinds (limit 3)
+     0.65 / 0.30 mm: 48
+     0.80 / 0.40 mm: 104
+     1.00 / 0.50 mm: 67
+
+6. pairs
+     /USB_D+      51.3 mm / /USB_D-      48.1 mm   side by side  38.3 mm (80% of the shorter)   gaps: 0.25 mm x 1.2  0.35 mm x 32.2  1.25 mm x 2.6  1.77 mm x 1.2  2.25 mm x 1.1
+     /CANH        61.2 mm / /CANL        64.4 mm   side by side  48.7 mm (80% of the shorter)   gaps: 0.30 mm x 48.7
+     /EGT+        71.7 mm / /EGT-        66.2 mm   side by side  59.8 mm (90% of the shorter)   gaps: 0.30 mm x 59.8
+     /OUT_DC2+   118.8 mm / /OUT_DC2-   119.7 mm   side by side 100.3 mm (84% of the shorter)   gaps: 0.30 mm x 100.3
+
+7. bundles (gap between neighbours: length)
+     /OUT_INJ1  / /OUT_INJ2  0.46 mm x 72.3
+     /OUT_INJ2  / /OUT_INJ3  0.46 mm x 79.1
+     /OUT_INJ3  / /OUT_INJ4  0.46 mm x 80.1
+
+8. roundabout routes (two-part nets, routed length over 1.5 times the shortest 45-degree path)
+     x1.71  /OUT_CHARGE    24 mm routed / 14 mm shortest  (P1 - Q3)
+     x1.65  /IN_VIGN       192 mm routed / 116 mm shortest  (JP1 - M1)
+     x1.53  /OUT_IAC       99 mm routed / 65 mm shortest  (M1 - P1)
+     x1.53  /OPT_12V       13 mm routed / 8 mm shortest  (F5 - P1)
+     x1.51  /OUT_AC_FAN    112 mm routed / 74 mm shortest  (JP3 - M1)
+     median x1.16 over 59 nets
+
+RESULT: OK  (items 1 to 5: 0 / 0 / 0 / 0 / 3 kinds)
