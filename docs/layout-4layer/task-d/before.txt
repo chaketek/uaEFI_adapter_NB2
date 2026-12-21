@@ -1,0 +1,37 @@
+uaefi-adapter-NB2.kicad_pcb: 1000 segments, 213 vias, 5746 mm of track
+
+1. tracks not at 0/45/90/135 degrees: 0
+
+2. overlapping tracks of the same net: 0
+
+3. nets with dead-end branches: 0   (zone nets are not checked: +12V_RAW, GND)
+
+4. bends in open copper that are not 45 degrees: 0   (inside a pad, not counted: 1)
+      90.0 deg  +12V_RAW       F.Cu (177.460, 87.350)  inside a pad
+
+5. via sizes: 3 kinds (limit 3)
+     0.65 / 0.30 mm: 35
+     0.80 / 0.40 mm: 111
+     1.00 / 0.50 mm: 67
+
+6. pairs
+     /USB_D+      51.3 mm / /USB_D-      48.1 mm   side by side  38.3 mm (80% of the shorter)   gaps: 0.25 mm x 1.2  0.35 mm x 32.2  1.25 mm x 2.6  1.77 mm x 1.2  2.25 mm x 1.1
+     /CANH        54.2 mm / /CANL        65.0 mm   side by side   0.0 mm (0% of the shorter)   gaps: -
+     /EGT+        75.3 mm / /EGT-        67.1 mm   side by side  24.2 mm (36% of the shorter)   gaps: 0.39 mm x 15.4  0.45 mm x 7.6  2.75 mm x 1.2
+     /OUT_DC2+   119.0 mm / /OUT_DC2-   120.1 mm   side by side 102.4 mm (86% of the shorter)   gaps: 0.26 mm x 5.4  0.27 mm x 49.5  0.30 mm x 9.0  0.34 mm x 21.3  0.40 mm x 1.7  0.56 mm x 14.0  1.19 mm x 1.5
+
+7. bundles (gap between neighbours: length)
+     /OUT_INJ1  / /OUT_INJ2  0.46 mm x 39.2  0.60 mm x 9.8  0.80 mm x 23.9  1.90 mm x 1.4
+     /OUT_INJ2  / /OUT_INJ3  0.46 mm x 37.6  0.60 mm x 12.0  0.80 mm x 28.0  1.90 mm x 2.6
+     /OUT_INJ3  / /OUT_INJ4  0.46 mm x 36.1  0.60 mm x 14.2  0.80 mm x 32.1  1.90 mm x 3.8
+
+8. roundabout routes (two-part nets, routed length over 1.5 times the shortest 45-degree path)
+     x1.96  /OUT_IGN2      176 mm routed / 90 mm shortest  (M1 - P1)
+     x1.73  /OUT_CHARGE    25 mm routed / 14 mm shortest  (P1 - Q3)
+     x1.64  /IN_VIGN       191 mm routed / 116 mm shortest  (JP1 - M1)
+     x1.53  /OPT_12V       13 mm routed / 8 mm shortest  (F5 - P1)
+     x1.52  /OUT_IAC       98 mm routed / 65 mm shortest  (M1 - P1)
+     x1.50  /OUT_AC_FAN    112 mm routed / 74 mm shortest  (JP3 - M1)
+     median x1.16 over 59 nets
+
+RESULT: OK  (items 1 to 5: 0 / 0 / 0 / 0 / 3 kinds)
