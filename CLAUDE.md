@@ -25,6 +25,7 @@
 - [docs/pin-assignment.md](docs/pin-assignment.md): ネット名・ネットクラス・追加した部品の表 (v3)。前半のピン表は v2 (USDM ベース) のまま。
 - **[docs/handover-astra.md](docs/handover-astra.md)**: 配線担当 (GPT-Astra) への引き継ぎ。Hellen NB2 とのクロスレビュー (作業 R)、回路図の整理 (作業 A)、基板の再配置・再配線 (作業 B)。作業 R と A は完了し、残りは作業 B (2026-12-21 に作業 B 用へ書き直した)。
 - **[docs/handover-astra-c.md](docs/handover-astra-c.md)**: 作業 C (USB-C とオプションポートの配置・配線) の引き継ぎ。2026-12-21 作成。
+- **[docs/handover-astra-d.md](docs/handover-astra-d.md)**: 作業 D (配線を整える引き直し。CAN と EGT を対にする、など) の引き継ぎ。2026-12-21 作成。
 - [docs/astra-result.md](docs/astra-result.md) / [docs/review-hellen.md](docs/review-hellen.md): Astra による作業 R と A の結果。
 - **[docs/layout-result-4layer.md](docs/layout-result-4layer.md)**: 4 層での配置・配線 (作業 B) の結果。各層の画像と検査結果は `docs/layout-4layer/`。
 - [docs/layout-brief.md](docs/layout-brief.md) / [docs/layout-result.md](docs/layout-result.md): 1 回目の配置・配線の指示書と結果。
@@ -146,10 +147,21 @@
 
 **2026-12-21: 4 層での配置・配線 (作業 B) が終わり、そのあとで USB-C とオプションポートを回路図と基板に入れた**。
 
-- 追加した部品は 6 点: J7 (右辺に固定)、R23 / R24、F5 / R25 / R26 (未実装)。J7 以外の 5 点は、基板の右外側 (X 290〜320、Y 170〜182) に仮置きしている。
-- **未配線 31 か所 (19 ネット)**。既存の配線 (793 セグメント、ビア 166 個) は変えていない。
-- 確認: ネットリストの基準は 59 部品・375 ピン。ERC は既知の 3 件だけ。DRC は J4 / J5 の警告 2 件だけ。パリティ 0、F8 相当 0。
-- 配置と配線は Astra に頼む ([docs/handover-astra-c.md](docs/handover-astra-c.md))。
+- 追加した部品は 6 点: J7 (右辺に固定)、R23 / R24、F5 / R25 / R26 (未実装)。R23 / R24 は J7 の左、F5 / R25 / R26 はグループ 5 の下 (Y 79 付近) にある。
+- **作業 C (Astra、コミット `a534ee9`、`77638ea`、`3eebba3`) で 5 点を配置し、31 か所を配線した。未配線 0**。1013 セグメント、ビア 216 個。結果は [docs/layout-result-4layer.md](docs/layout-result-4layer.md) の「作業 C」。
+- 受け取り後の確認 (2026-12-21): ネットリストは基準 (59 部品・375 ピン) と一致。ERC は既知の 3 件だけ。DRC は J4 / J5 の警告 2 件だけ。パリティ 0、F8 相当 0。
+  - 動いた部品は仮置きの 5 点だけで、固定部品 (P1、M1、H1〜H6、J6、J7) と外形は変わっていない。
+  - 配線は F.Cu / B.Cu だけ。In1.Cu の GND と In2.Cu の `+12V_RAW` は、充填後も 1 ポリゴンずつ。
+  - USB の D+ / D− は 0.25 mm 幅で並走し、長さはどちらも約 51.3 mm。D+ はコネクタ本体の下 (表面) で折り返している。uaEFI 本体も USB の配線を本体の下に通しているので、同じ作り。
+- **作業 C で穴径 0.3 mm のビアが 35 個入った** (グループ 5 まわりの信号と GNDA、USB の D−。パッド径は、整理のときに 0.65 mm にそろえた)。
+  - それまでのビアは、すべて穴径 0.4 mm 以上だった。DRC は通る (基板の最小値は穴 0.3 mm)。
+  - 発注先を決めるときは、最小穴径 0.3 mm、ランド幅 0.175 mm で作れることを確かめる。
+- 配置と配線の指示は [docs/handover-astra-c.md](docs/handover-astra-c.md)。
+- **配線を機械的に整えた** (2026-12-21。配線の座標を直接編集。結果は [docs/layout-result-4layer.md](docs/layout-result-4layer.md) の「配線の整理」)。
+  - 行き止まりの枝 (CAN の v2 の名残 2 本、`/OUT_IAC` の切れ端)、同じ線の重なり、半端な角度、ビアのずれを直し、小径ビアを 0.65 / 0.3 mm にそろえた。
+  - 今は 1000 セグメント、ビア 213 個。全配線が 0 / 45 / 90 / 135°。ネットリスト一致、DRC は警告 2 件、未配線 0、パリティ 0、F8 相当 0。
+  - 引き直しが要るので残したもの: CAN と EGT が対になっていない、`/OUT_IGN2` の遠回り、インジェクタと DC2 の束のすき間の不ぞろい。Astra に頼む ([docs/handover-astra-d.md](docs/handover-astra-d.md))。
+  - ユーザーは、見た目の整然さ (曲げの規則性、束のそろい方) まで仕上げたいと考えている (2026-12-21)。
 
 ### PCB
 
@@ -359,7 +371,9 @@
      - 受け取り後の確認 (2026-12-21): ネットリストは基準と一致 (53 部品、348 ピン)。ERC は既知の 3 件と孤立ラベル 3 件。未配線 0、パリティ 0、F8 相当 0。DRC は J4 / J5 の `lib_footprint_mismatch` 2 件だけ。793 セグメント、ビア 166 個。
      - ネットクラスの定義・割り当てと DRC の重大度は変わっていない。`.kicad_pro` の差分は KiCad が書く既定値だけ。
      - K1 の 3D モデル (`NB2.3dshapes/ACJ1112.step`) も Astra が追加した。
-   - **次: 作業 C (USB-C とオプションポートの配置・配線)**。引き継ぎ文書は [docs/handover-astra-c.md](docs/handover-astra-c.md) (2026-12-21)。
+   - **作業 C (USB-C とオプションポートの配置・配線) は Astra が完了した** (2026-12-21、コミット `a534ee9`、`77638ea`、`3eebba3`)。引き継ぎ文書は [docs/handover-astra-c.md](docs/handover-astra-c.md)。
+   - **次: 作業 D (配線を整える引き直し)**。引き継ぎ文書は [docs/handover-astra-d.md](docs/handover-astra-d.md) (2026-12-21)。戻ったら `tools/check_tracks.py` でも確かめる。
+   - **そのあと: 手順 7 (Gerber とドリルの出力)**。その前に、製造条件 (発注先、板厚、内層の銅厚、最小穴径 0.3 mm) を決め、現物での確認 (K1、J7、ケース、uaEFI との接点) を進める。
    - 以下は作業 B を依頼したときの記録。作業 R と A は Astra が完了した (2026-12-20、コミット `d3fd390`、`6e61e31`、`494526e`)。
      - **引き継ぎ文書: [docs/handover-astra.md](docs/handover-astra.md)** (2026-12-20 作成、2026-12-21 に作業 B 用へ書き直し)。配線担当 (GPT-Astra) に渡す。
      - 作業 R (2026-12-20 にユーザーの指示で追加): 動作実績のある Hellen NB2 の回路と突き合わせるクロスレビュー。結果は `docs/review-hellen.md` にまとめさせる。回路は直させず、報告だけ。
@@ -412,6 +426,9 @@
 
 ## 作業上の注意
 
+- **部品やネットを外したら、行き止まりの枝が残っていないかを確かめる**。
+  - v3 で CAN のジャンパを外したとき、M1 の D7 / D8 から伸びる枝 (計 40 mm、ビア 3 個) が残り、2026-12-21 のレビューまで気づかなかった。
+  - 両端がつながった枝は、DRC の未配線にも「ぶら下がり」にも出ない。ネットごとに、パッドで終わらない端から順にたどって調べる。
 - **KiCad が開いているあいだは、回路図・基板・`.kicad_pro` を書き換えない**。ロックファイル (`~*.lck`) と `tasklist` で確かめる。
   - 作業コピー (`build/opt/` など) で変更と検証を済ませ、KiCad を閉じてもらってから実ファイルに反映する。
   - 作業コピーにライブラリのジャンクションを張ったときは、`rm -rf` で消さない (リンク先のサブモジュールまで消える)。PowerShell の `(Get-Item <path>).Delete()` でジャンクションだけ外す。
@@ -445,6 +462,12 @@
 - KiCad は、ノーコネクトのピンに同じ番号のパッドが複数あると、2 個目以降を `<ネット名>_1` などの別ネットに分ける。
   - M1 の D3 / D4 / D9 / D11 / D12 / C16〜C18 がこれに当たり、正しい動作。
   - F8 のプレビュー (ドライラン) は、基板に保存されている古い `pintype` で判定する。そのため、プレビューにだけ誤った分割が出ることがある (以前の E1 / E2 / E4 / E5)。
+- **配線の規則性の確認**: `tools/check_tracks.py` (2026-12-21 追加)。`python tools/check_tracks.py uaefi-adapter-NB2.kicad_pcb`。
+  - DRC では見えない乱れを数える: 0 / 45 / 90 / 135° 以外の線、同じネットの重なり、行き止まりの枝、空き地の 45° 以外の曲げ、ビアの種類。この 5 項目で `RESULT: OK / NG` を出す。
+  - 対 (USB、CAN、EGT、DC2) の並走の割合とすき間、インジェクタの束のすき間、遠回りの度合いも出す。対と束の一覧は、スクリプトの先頭にある。
+  - 基板ファイルを読むだけ。保存済みのファイルを調べるので、KiCad で編集中の内容は保存してから実行する。
+- **配線を直接書き換えるとき** (2026-12-21 に実施): セグメントとビアは、基板ファイルのテキストを編集する。編集したら `kicad-cli pcb drc --refill-zones --save-board` で全層を充填し直し、DRC・パリティ・F8 相当・`check_tracks.py` で確かめる。
+  - 向いているのは、規則がはっきりした直し (重なりの削除、半端な角度、面取り、ビアの寸法)。経路を通し直す配線は、画面の配線ツールを使う Astra のほうが向いている。
 - **回路図の接続が変わっていないことの確認**: `tools/check_netlist.py` (2026-12-20 追加)。
   - `kicad-cli sch export netlist --format kicadsexpr -o build/sch.net uaefi-adapter-NB2.kicad_sch` のあと、`python tools/check_netlist.py compare docs/handover/netlist-baseline.txt build/sch.net`。
   - 部品 (番号・値・フットプリント・DNP などのフラグ) と、ピンごとのネット名を基準と比べる。電源シンボルの増減は無視する。
