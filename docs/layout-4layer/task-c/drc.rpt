@@ -1,0 +1,27 @@
+** Drc report for uaefi-adapter-NB2.kicad_pcb **
+** Created on 2026-12-21T21:25:13 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 2 DRC violations **
+[lib_footprint_mismatch]: フットプリント 'Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical' が、ライブラリ 'Connector_Molex' のコピーと一致しません
+    Local override; warning
+    @(136.4250 mm, 121.0000 mm): Footprint J4
+[lib_footprint_mismatch]: フットプリント 'Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical' が、ライブラリ 'Connector_Molex' のコピーと一致しません
+    Local override; warning
+    @(136.4250 mm, 168.8542 mm): Footprint J5
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Thermal relief connection to zone incomplete
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
