@@ -1,9 +1,17 @@
 C C1 | 100nF | hellen-one-common:C0805 | 
+C C2 | 10nF | hellen-one-common:C0805 | 
+C C3 | 10nF | hellen-one-common:C0805 | 
+C C4 | 10uF | Capacitor_SMD:C_1210_3225Metric | 
+C C5 | 100nF | hellen-one-common:C0805 | 
+C C6 | 1uF | Capacitor_SMD:C_1206_3216Metric | 
+C C7 | 10uF | Capacitor_SMD:C_1210_3225Metric | 
 C D1 | SMBJ22CA | Diode_SMD:D_SMB | 
+C D2 | B5819W | Diode_SMD:D_SOD-123 | 
+C D3 | B5819W | Diode_SMD:D_SOD-123 | 
 C F1 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | 
 C F2 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | 
 C F3 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | 
-C F4 | 5A | hellen-one-common:PAD-1206-PAD | 
+C F4 | 7.5A | hellen-one-common:PAD-1206-PAD | 
 C G1 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
 C G2 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
 C J3 | 43045-0612 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical | 
@@ -14,6 +22,7 @@ C JP1 | Jumper | kicad6-libraries:PAD-0805-PAD |
 C JP15 | Jumper-Pad-Pad | kicad6-libraries:PAD-0805-PAD | 
 C JP3 | Jumper | kicad6-libraries:PAD-0805-PAD | 
 C JP7 | SolderJumper_2_Bridged | Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm | exclude_from_bom exclude_from_pos_files
+C K1 | ACJ1112 | NB2:Relay_SPDT_Panasonic_ACJ1 | 
 C M1 | Module:uaefi/0.2 | hellen-one-uaefi-0.2:uaefi | 
 C P1 | 8-5353015-1 | NB2:8-5353015-1 | 
 C P3 | Pad | kicad6-libraries:PAD-TH | 
@@ -21,35 +30,53 @@ C P30 | Pad | kicad6-libraries:PAD-TH |
 C P32 | Pad | kicad6-libraries:PAD-TH | 
 C P4 | Pad | kicad6-libraries:PAD-TH | 
 C P8 | Pad | kicad6-libraries:PAD-TH | 
-C Q1 | ZXMS6005SGTA | Package_TO_SOT_SMD:SOT-223-3_TabPin2 | 
 C Q2 | ZXMS6005SGTA | Package_TO_SOT_SMD:SOT-223-3_TabPin2 | 
 C Q3 | ZXMS6005SGTA | Package_TO_SOT_SMD:SOT-223-3_TabPin2 | 
-C Q4 | TJ60S04M3L | NB2:TO-252-2_TabExtension1.8mm | 
-C Q5 | TJ60S04M3L | NB2:TO-252-2_TabExtension1.8mm | 
-C Q6 | 2N7002 | Package_TO_SOT_SMD:SOT-23 | dnp
-C R1 | TBD | hellen-one-common:R0805 | 
-C R10 | 1k | hellen-one-common:R0805 | 
-C R11 | 100k | hellen-one-common:R0805 | dnp
-C R12 | 100k | hellen-one-common:R0805 | dnp
+C R13 | 1k | hellen-one-common:R0805 | 
+C R14 | 1k | hellen-one-common:R0805 | 
+C R15 | 10k | hellen-one-common:R0805 | 
+C R16 | 10k | hellen-one-common:R0805 | 
+C R17 | 100R | hellen-one-common:R0805 | 
+C R18 | 100R | hellen-one-common:R0805 | 
+C R19 | 174k | hellen-one-common:R0805 | 
+C R20 | 10k | hellen-one-common:R0805 | 
+C R21 | 47k | hellen-one-common:R0805 | 
+C R22 | 47k | hellen-one-common:R0805 | 
 C R3 | 4.7k | hellen-one-common:R0805 | 
 C R4 | 1k | hellen-one-common:R0805 | dnp
 C R5 | 1k | hellen-one-common:R0805 | dnp
 C R6 | 0R | hellen-one-common:R0805 | 
 C R7 | TBD | hellen-one-common:R0805 | dnp
-C R8 | 100k | hellen-one-common:R0805 | 
-C R9 | 10k | hellen-one-common:R0805 | 
-C ZD1 | BZT52C16 | Diode_SMD:D_SOD-123 | 
-C ZD2 | BZT52C16 | Diode_SMD:D_SOD-123 | 
+C TP1 | IGN3 | TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm | exclude_from_bom exclude_from_pos_files
+C TP2 | IGN4 | TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm | exclude_from_bom exclude_from_pos_files
+C U1 | TC4427VOA | Package_SO:SOIC-8_3.9x4.9mm_P1.27mm | 
+C U2 | TPS7B8601QKVURQ1 | Package_TO_SOT_SMD:TO-252-5_TabPin3 | 
 P C1.1 | /OUT_ALT
 P C1.2 | GND
+P C2.1 | GND
+P C2.2 | /ALT_DRV
+P C3.1 | /OUT_TACH
+P C3.2 | GND
+P C4.1 | /VDRV
+P C4.2 | GND
+P C5.1 | /VDRV
+P C5.2 | GND
+P C6.1 | +12V_RAW
+P C6.2 | GND
+P C7.1 | /VDRV
+P C7.2 | GND
 P D1.1 | /BATT_FUSED
 P D1.2 | GND
+P D2.1 | /RELAY_COIL
+P D2.2 | /BATT_FUSED
+P D3.1 | /RELAY_COIL
+P D3.2 | /PWR_CTRL
 P F1.1 | /4AF
 P F1.2 | /KEY_12V
 P F2.1 | /2P
-P F2.2 | /KEY_12V
+P F2.2 | +12V_RAW
 P F3.1 | /4D
-P F3.2 | /KEY_12V
+P F3.2 | +12V_RAW
 P F4.1 | /4AG
 P F4.2 | /BATT_FUSED
 P G1.1 | Net-(G1-Pad1)
@@ -108,11 +135,16 @@ P JP3.1 | /2C
 P JP3.2 | /OUT_AC_FAN
 P JP7.1 | /PWR_CTRL
 P JP7.2 | /OUT_MAIN_RELAY
+P K1.11 | +12V_RAW
+P K1.12 | /KEY_12V
+P K1.14 | /BATT_FUSED
+P K1.A1 | /RELAY_COIL
+P K1.A2 | /PWR_CTRL
 P M1.A1 | unconnected-(M1-OUT_DC1--PadA1)
 P M1.A2 | unconnected-(M1-OUT_DC2--PadA2)
 P M1.A3 | GND
 P M1.A4 | GND
-P M1.A5 | /ALT_DRV
+P M1.A5 | unconnected-(M1-OUT_DC1+-PadA5)
 P M1.A6 | unconnected-(M1-OUT_DC2+-PadA6)
 P M1.A7 | /IN_VIGN
 P M1.A8 | +12V_RAW
@@ -181,9 +213,9 @@ P M1.J2 | unconnected-(M1-USB--PadJ2)
 P M1.J3 | unconnected-(M1-USB+-PadJ3)
 P M1.J4 | GND
 P M1.J5 | GND
-P M1.P15 | Net-(M1-DC1_DIR)
+P M1.P15 | /MIL_CMD
 P M1.P16 | Net-(M1-DC2_DIR)
-P M1.P17 | Net-(M1-DC1_PWM)
+P M1.P17 | /CHG_CMD
 P M1.P18 | Net-(M1-DC2_PWM)
 P M1.P3 | Net-(J3-Pin_4)
 P M1.P4 | Net-(J3-Pin_1)
@@ -312,36 +344,36 @@ P P1.97 | unconnected-(P1E-5P-Pad97)
 P P1.98 | unconnected-(P1E-5V-Pad98)
 P P1.99 | unconnected-(P1E-5Z-Pad99)
 P P3.1 | unconnected-(P3-Pin_1-Pad1)
-P P30.1 | Net-(M1-DC1_PWM)
+P P30.1 | /CHG_CMD
 P P32.1 | Net-(M1-DC2_PWM)
-P P4.1 | Net-(M1-DC1_DIR)
+P P4.1 | /MIL_CMD
 P P8.1 | Net-(M1-DC2_DIR)
-P Q1.1 | /OUT_IGN5
-P Q1.2 | /OUT_TACH
-P Q1.3 | GND
-P Q2.1 | /OUT_IGN6
+P Q2.1 | /MIL_CMD
 P Q2.2 | /OUT_MIL
 P Q2.3 | GND
-P Q3.1 | /OUT_IGN3
+P Q3.1 | /CHG_CMD
 P Q3.2 | /OUT_CHARGE
 P Q3.3 | GND
-P Q4.1 | /Q4_GATE
-P Q4.2 | /BATT_FUSED
-P Q4.3 | /BATT_PROT
-P Q5.1 | /Q5_GATE
-P Q5.2 | +12V_RAW
-P Q5.3 | /BATT_PROT
-P Q6.1 | /Q6_GATE
-P Q6.2 | GND
-P Q6.3 | /PWR_CTRL
-P R1.1 | /IN_VIGN
-P R1.2 | /OUT_TACH
-P R10.1 | /Q5_GATE
-P R10.2 | /PWR_CTRL
-P R11.1 | /KEY_12V
-P R11.2 | /Q6_GATE
-P R12.1 | /Q6_GATE
-P R12.2 | GND
+P R13.1 | Net-(U1-IN_A)
+P R13.2 | /OUT_IGN5
+P R14.1 | Net-(U1-IN_B)
+P R14.2 | /OUT_IGN6
+P R15.1 | Net-(U1-IN_A)
+P R15.2 | GND
+P R16.1 | Net-(U1-IN_B)
+P R16.2 | GND
+P R17.1 | /ALT_DRV
+P R17.2 | Net-(U1-OUT_A)
+P R18.1 | /OUT_TACH
+P R18.2 | Net-(U1-OUT_B)
+P R19.1 | /VDRV
+P R19.2 | Net-(U2-FB)
+P R20.1 | Net-(U2-FB)
+P R20.2 | GND
+P R21.1 | /MIL_CMD
+P R21.2 | GND
+P R22.1 | /CHG_CMD
+P R22.2 | GND
 P R3.1 | +5VP
 P R3.2 | /IN_PS
 P R4.1 | +5VP
@@ -352,11 +384,18 @@ P R6.1 | /ALT_DRV
 P R6.2 | /OUT_ALT
 P R7.1 | /IN_MAF
 P R7.2 | GNDA
-P R8.1 | /Q4_GATE
-P R8.2 | GND
-P R9.1 | /BATT_PROT
-P R9.2 | /Q5_GATE
-P ZD1.1 | /BATT_PROT
-P ZD1.2 | /Q4_GATE
-P ZD2.1 | /BATT_PROT
-P ZD2.2 | /Q5_GATE
+P TP1.1 | /OUT_IGN3
+P TP2.1 | /OUT_IGN4
+P U1.1 | unconnected-(U1-NC-Pad1)
+P U1.2 | Net-(U1-IN_A)
+P U1.3 | GND
+P U1.4 | Net-(U1-IN_B)
+P U1.5 | Net-(U1-OUT_B)
+P U1.6 | /VDRV
+P U1.7 | Net-(U1-OUT_A)
+P U1.8 | unconnected-(U1-NC-Pad8)
+P U2.1 | +12V_RAW
+P U2.2 | +12V_RAW
+P U2.3 | GND
+P U2.4 | Net-(U2-FB)
+P U2.5 | /VDRV

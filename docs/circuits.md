@@ -1,5 +1,7 @@
 # 回路一覧と設計根拠
 
+> 現行の点火・オルタ・タコ・警告灯の接続と設定条件は [TC4427](#tc4427) を参照。
+
 > 2026-12-20 作成。アダプタ基板に載っている「直結以外の回路」を機能ごとに並べ、どの設計から持ってきたか (根拠) をまとめた索引。
 > - 部品の値と接続は、同日の回路図のネットリストと照合してある。
 > - 詳しい説明は既存の文書にある。この文書は入口で、各行から該当の文書へリンクしている。
@@ -11,7 +13,7 @@
 |---|---|---|
 | Hellen | rusefi/hellen-miata-NB2 rev f の回路図 (`hellen72_NB2.kicad_sch`) | NB2 用の一体型基板。車両ピンごとの回路の実例 (主に USDM) |
 | NA6 | rusefi/uaefi-NA6-adapter の回路図 | uaEFI アダプタの完成例。uaEFI のどのピンで何を駆動するかの実例 |
-| NA8 | `chaketek/NA8_m600_to_rusEFI` の `docs/power-switch.md` | 自己電源保持回路 (Pch FET) |
+| NA8 | `chaketek/NA8_m600_to_rusEFI` の `docs/power-switch.md` | 自己電源保持回路の最初の案 (Pch FET。リレー方式に変更した) |
 | uaEFI | rusEFI ファームの uaEFI ピン定義 (`connectors/*.yaml`、`board_configuration.cpp`) | 各ピンの入出力の種類、プルアップ / プルダウン、初期割り当て |
 | JDM | 整備書の配線図 B-1a〜B-1d (BP-VE) | 対象車の実際の配線。[jdm-pin-review.md](jdm-pin-review.md) |
 | Link | Link G4X MX5 NB2 プラグイン ECU のマニュアル (1.9 Pinouts) | 市販のプラグイン ECU での扱い。[jdm-pin-review.md](jdm-pin-review.md) の「Link G4X MX5 NB2 との照合」 |
@@ -23,11 +25,10 @@
 
 | 機能 | 車両ピン | uaEFI | 回路 (部品) | 根拠 | 詳細 |
 |---|---|---|---|---|---|
-| 自己電源保持 (キー OFF 後も Burn が終わるまで給電) | 4AG (常時 12V、10A ROOM) | A8 (IN_V_MAIN)、B9 (メインリレー出力) | F4 (5A) → D1 (TVS、SMBJ22CA) → Q4 (逆接保護) → Q5 (電源スイッチ) → +12V_RAW。ゲートまわりは ZD1 / ZD2 (BZT52C16)、R8 (100k)、R9 (10k)、R10 (1k)。B9 は JP7 経由で Q5 を ON にする | **NA8** の採用案をそのまま使用 (入力だけ 4AG に変更)。必要になった理由は **JDM**: メインリレーが IG1 で直接励磁され、PCM から保持できない | [power-hold.md](power-hold.md) |
-| キー連動の起動 (オプション、未実装) | 4AF | - | Q6 (2N7002)、R11 / R12 (100k)。KEY_12V で直接 Q5 を ON にする | **NA8** (Key Start)。標準は B9 だけで起動するので未実装 | [power-hold.md](power-hold.md) |
-| キー連動電源 KEY_12V | 4AF (メインリレー出力) | A7 (IN_VIGN) | F1 (ヒューズパッド) → KEY_12V → JP1 → IN_VIGN | F1 は **Hellen** (4AF を F1 ヒューズパッドで受ける)。JP1 は **Hellen** の IN_VIGN 選択ジャンパの名残。入力元が 4S でなく 4AF なのは **JDM** (4S に端子がない) | [jdm-pin-review.md](jdm-pin-review.md)、[power-hold.md](power-hold.md) |
-| ISC バルブの 12V | 2P | - | F2 (ヒューズパッド)。KEY_12V → 2P | **Hellen** (2P を +12V_RAW に直結)、**JDM** (ISC の片側が 2P、もう片側が 2Q)、**Link** (2P = +14V) | [jdm-pin-review.md](jdm-pin-review.md) |
-| OCV (VVT) の 12V | 4D | - | F3 (ヒューズパッド)。KEY_12V → 4D | **Hellen** (F6 ヒューズパッド経由で 4AF へ)、**JDM** (OCV は 4D と 4R の間)。**Link** は 4D をハイサイド駆動・4R を GND にしており方式が違うが、OCV にかかる電圧は同じ | [jdm-pin-review.md](jdm-pin-review.md) の「違いがあったもの」 |
+| 自己電源保持 (キー OFF 後も書き込みが終わるまで給電) | 4AG (常時 12V、10A ROOM)、4AF | A8 (IN_V_MAIN)、B9 (メインリレー出力) | K1 (ACJ1112、1c リレー) で `+12V_RAW` の給電元を切り替える。NC = KEY_12V (4AF)、NO = F4 (7.5A) → D1 (TVS、SMBJ22CA) の先の 4AG。コイルは D2 (B5819W、逆接止め) → K1 → JP7 → B9、D3 (B5819W) が還流 | 方式は **Hellen** / **uaEFI** (ECU がメインリレーを引いて電源を保つ)。**JDM** は車両のリレーを握れないので、基板に載せた。切り替え接点のリレーにしたのは **ユーザー** (2026-12-20 夜) | [power-hold.md](power-hold.md) |
+| キー連動電源 KEY_12V | 4AF (メインリレー出力) | A7 (IN_VIGN) | F1 (ヒューズパッド) → KEY_12V → JP1 → IN_VIGN。KEY_12V は K1 の NC にもつながる | F1 は **Hellen** (4AF を F1 ヒューズパッドで受ける)。JP1 は **Hellen** の IN_VIGN 選択ジャンパの名残。入力元が 4S でなく 4AF なのは **JDM** (4S に端子がない) | [jdm-pin-review.md](jdm-pin-review.md)、[power-hold.md](power-hold.md) |
+| ISC バルブの 12V | 2P | - | F2 (ヒューズパッド)。+12V_RAW → 2P (uaEFI 内の還流ダイオードの戻り先と同じレール) | **Hellen** (2P を +12V_RAW に直結)、**JDM** (ISC の片側が 2P、もう片側が 2Q)、**Link** (2P = +14V) | [jdm-pin-review.md](jdm-pin-review.md) |
+| OCV (VVT) の 12V | 4D | - | F3 (ヒューズパッド)。+12V_RAW → 4D (同上) | **Hellen** (F6 ヒューズパッド経由で 4AF へ)、**JDM** (OCV は 4D と 4R の間)。**Link** は 4D をハイサイド駆動・4R を GND にしており方式が違うが、OCV にかかる電圧は同じ | [jdm-pin-review.md](jdm-pin-review.md) の「違いがあったもの」 |
 
 - **IN_VIGN は必ず KEY_12V から取る**。保持される +12V_RAW から取ると、rusEFI がキー OFF を検出できず電源が切れない。
 - ISC / OCV の 12V をキー連動側に置いているのは、キー OFF 後に動かす必要がなく、保持側 (ROOM ヒューズ) の電流を増やさないため。
@@ -36,10 +37,10 @@
 
 | 機能 | 車両ピン | uaEFI | 回路 (部品) | 根拠 | 詳細 |
 |---|---|---|---|---|---|
-| タコメータ | 3O | B13 (IGN5、ロジックレベル) | Q1 (ZXMS6005SG、ローサイド) + R1 (IN_VIGN へのプルアップ、値 TBD) | 方式は **ユーザー** (ローサイド駆動 + 12V プルアップ)。部品は **NA6** (IGN5 → ZXMS6005SG + プルアップ)。**Hellen** は TC4427 のプッシュプル + 直列 100Ω / 10nF で、方式が違う | [pin-assignment.md](pin-assignment.md) の「タコ出力の参考回路」 |
-| MIL (チェックエンジン) | 2R | B10 (IGN6、ロジックレベル) | Q2 (ZXMS6005SG、ローサイド) | **uaEFI** (ローサイド出力を使い切ったので IGN 出力を使う。IGN 出力はランプを直接引けない)。部品は **NA6** のタコ用と同じ。2R = MIL の確認は **Link** | [pin-assignment.md](pin-assignment.md) の「配線するピン」、[jdm-pin-review.md](jdm-pin-review.md) |
-| チャージ警告灯 | 3U | B12 (IGN3、ロジックレベル) | Q3 (ZXMS6005SG、ローサイド) | MIL と同じ。**Hellen** は駆動回路なし (未接続)。3U = チャージ警告灯の確認は **Link** | 同上 |
-| オルタネータ発電制御 | 3M | A5 (DC1+、12V プッシュプル) | R6 (0Ω) + C1 (100nF) | **Hellen** (TC4427 の 12V プッシュプル出力に 0Ω / 100nF を通す)。A5 も 12V プッシュプルなので同じ形にした | [pin-assignment.md](pin-assignment.md) の「配線するピン」の 3M |
+| タコメータ | 3O | B10 (IGN6) | U1 B、R14 / R16、R18 100Ω、C3 10nF | Hellen PP2。Q1 とプルアップ R1 は撤去 | [変更点](#tc4427) |
+| MIL (チェックエンジン) | 2R | P15 (DC1_DIR、PC8) | Q2 ZXMS6005SG、R21 47kΩ プルダウン | F3 のロジック信号。DC1 無効化が前提 | [変更点](#tc4427) |
+| チャージ警告灯 | 3U | P17 (DC1_PWM、PC7) | Q3 ZXMS6005SG、R22 47kΩ プルダウン | 同上 | [変更点](#tc4427) |
+| オルタネータ発電制御 | 3M | B13 (IGN5) | U1 A、R13 / R15、R17 100Ω、C2 10nF、R6 0Ω、C1 100nF | Hellen PP1 とフレーム側の RC | [変更点](#tc4427) |
 | コンデンサ (A/C) ファンリレー | 2C | B2 (INJ5) | JP3 (ジャンパ、実装) | **Hellen** (INJ5 をジャンパ経由で割り当て) | [pin-assignment.md](pin-assignment.md) の「配線するピン」の 2C |
 
 ### 入力
@@ -61,6 +62,26 @@
 | 補助の +12V / GND | A8 と同じ +12V_RAW | J5 (Molex Micro-Fit 2x2)。1 番と 4 番は未接続 | Template のまま。FLEX 端子は、D5 をニュートラル入力に使うので切り離した。+12V は保持側 (**ユーザー**) | [pin-assignment.md](pin-assignment.md) の「テンプレートから変えた箇所」 |
 | プロトエリア、DC 用テストパッド、予備ジャンパ | - | G1 / G2、P3 / P4 / P8 / P30 / P32、JP15 | Template のまま。**NA6** も残している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
 
+## TC4427
+
+**回路図と PCB に反映済み (2026-12-20 夜)。PCB は仮置き・未配線。** [Hellen NB2 rev F](https://github.com/rusefi/hellen-miata-NB2/blob/df5ec4d98d6994c9d71157fa669119bb8b1fc9a1/boards/hellen72_NB2-f/board/hellen72_NB2-f-schematic.pdf) の p.1 と p.6 を参照。A5 は NC とし、IGN5 / 6 を [U1 TC4427VOA](https://ww1.microchip.com/downloads/en/devicedoc/20001422g.pdf) に入力する。各入力に 1kΩ 直列と 10kΩ プルダウンを置く。出力は両方とも非反転。タコの旧ローサイド回路とは極性が変わる。
+
+### 電源と部品選定
+
+- 保持側 +12V_RAW から [U2 TPS7B8601QKVURQ1](https://www.ti.com/lit/ds/symlink/tps7b86-q1.pdf) の IN と EN へ給電する。U1 の動作上限は 18 V のため専用の LDO を追加した。KVU のタブは 3 番 GND。R19 / R20 は 0.1% とし、VDRV の公称値は 0.65 × (1 + 174k / 10k) = 11.96 V。入力が低いときは電圧も下がる。
+- **U2 は残す (2026-12-21、ユーザーの決定)**。Hellen NB2 に LDO はない。Hellen は TC4427 を 12V 系から、出力モジュール 0.3 の過電圧遮断回路を通して給電する ([output-schematic.pdf](../hellen-one/modules/output/0.3/output-schematic.pdf))。
+  - Hellen の経路: V12P → F300 → Q313 (PJM2319PSA) → V12PROT → R310 (0Ω) → VCC_PP1 → U302 の VDD。入力が上がりすぎると、D304 (PSM712-LF) と Q314 が Q313 を切る。
+  - この基板の +12V_RAW には保護がないので、同じ役目を U2 に持たせる。Hellen と違うのは、VDRV が約 12 V で頭打ちになる点。
+  - 比べた案: Hellen と同じ遮断回路 (6 点、部品は減らない)、抵抗 + ツェナー (2 点、実績なし)。
+- C6 は入力用 1µF / 50V、C7 は出力用 10µF / 25V 以上を候補とする。直流バイアスと温度を含め C7 の実効容量を 2.2µF 以上確保する。C4 (10µF) と C5 (100nF) は U1 の 6 番と 3 番の直近に置く。入力過渡・逆流・短絡時の抵抗発熱は要評価。
+- H2 の回り込みは、保持回路をリレー方式に変えて解消した ([power-hold.md](power-hold.md))。キー OFF、片側欠電、起動・リセットを含め、電流制限付き模擬負荷で VDRV、3M、3O、2R、3U を測る。3M は停止要求と PWM 0 / 50 / 100% の電位・極性を照合する。
+
+### uaEFI F3 とファーム設定
+
+- 点火は IGN1 / 2 の車両配線を維持。IGN3 (B12) は TP1、IGN4 (B11) は TP2 に取り出す。いずれもロジック信号。独立点火には追加ハーネスと気筒割り当てが必要。2O は燃料ポンプのまま。
+- [uaEFI の初期設定](https://github.com/rusefi/rusefi/blob/5813725a21ef9f7b27b6fb38fbbd2bf3e24a4fe3/firmware/config/boards/hellen/uaefi121/mega-uaefi.cpp) では IGN5 / 6 も点火出力。両方を点火から外し、PE2 をオルタ、PB8 をタコに割り当てる。オルタに 2×2 接点のある B13 を優先。タコ用 B10 は単極接点などでの接続が必要。
+- [F3 回路図](https://github.com/rusefi/uaefi/blob/9fc98028122e8b602046d5617a0fecc4cb88122d/boards/uaefi-f3/board/uaefi-f3-schematic.pdf) の P15 / P17 は TLE9201 の DIR / PWM 入力と共用。M1 の同名パッドに接点を実装し、P4 / P30 まで導通を確認する。DC1 の ETB・ステッパ等の割り当てを解除し、DIS (PB14) を High に保持する。A1 / A5 は開放。PC8 / PC7 を MIL / チャージ警告灯の GPIO に割り当て、[ZXMS6005SG](https://www.diodes.com/datasheet/download/ZXMS6005SG.pdf) の入力が High 時に 3 V 以上になるか確認する。使用する FW での選択可否や起動挙動は未検証。
+
 ## 検討して、入れなかった・外した回路
 
 | 回路 | 以前の扱い (v2) | 外した理由 | 詳細 |
@@ -78,11 +99,11 @@
 
 | 対象 | 残っていること |
 |---|---|
-| R1 (タコのプルアップ) | 値。メータ側にプルアップがあるかを確認する |
+| タコ | B10 の接触、3O の負荷、非反転出力の極性・パルス数を確認する |
 | R5 (A/C 要求のプルアップ) | 実装するか。4F の方式を G-2 システムの図で確認する |
 | R7 (MAF のプルダウン) | 値。実機で MAF の出力を見て決める |
 | 自己電源保持 | ROOM ヒューズのほかの負荷、起動順序・Burn 中の保持・待機電流の実機確認 |
-| オルタネータ出力 | rusEFI で A5 をオルタネータ出力に設定できるか |
+| オルタネータ出力 | 3M の停止電位、入力負荷、PWM 周波数・極性と VDRV の過渡応答を確認する |
 | 点火 | コイル No.1 (3I) / No.2 (3F) と気筒の対応 (rusEFI の設定) |
 
 ## 部品ごとの値と接続
