@@ -248,12 +248,13 @@
 
 | クラス | 配線幅 | 最小幅 (DRC) | クリアランス | ビア (径/穴) | ネット |
 |---|---|---|---|---|---|
-| POWER | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `+12V_RAW`, `/4AF`, `/2P`, `/4D`, `/KEY_12V`, `/4AG`, `/BATT_FUSED` |
+| POWER | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `+12V_RAW`, `/4AF`, `/2P`, `/4D`, `/KEY_12V`, `/4AG`, `/BATT_FUSED`, `/OPT_12V` |
 | GND | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `GND` |
 | WBO_HTR | 1.00 mm | 0.80 mm | 0.20 mm | 0.8 / 0.4 mm | `/WBO_HTR+`, `/WBO_HTR-` |
+| DC_OUT | 1.00 mm | 0.80 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_DC2+`, `/OUT_DC2-` (2026-12-21 に追加) |
 | INJ | 0.60 mm | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_INJ1`, `/OUT_INJ2`, `/OUT_INJ3`, `/OUT_INJ4` |
 | SOLENOID | 0.60 mm | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_IAC`, `/OUT_VVT`, `/OUT_PURGE` |
-| LOAD | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_PUMP`, `/OUT_RAD_FAN`, `/OUT_AC_FAN`, `/2C`, `/OUT_AC_RELAY`, `/OUT_MIL`, `/OUT_CHARGE`, `/OUT_TACH`, `/IN_VIGN` |
+| LOAD | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_PUMP`, `/OUT_RAD_FAN`, `/OUT_AC_FAN`, `/2C`, `/OUT_AC_RELAY`, `/OUT_MIL`, `/OUT_CHARGE`, `/OUT_TACH`, `/IN_VIGN`, `/VDRV`, `/USB_VBUS` |
 | SENSOR_PWR | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `+5VP`, `GNDA` |
 | Default | 0.25 mm | 0.20 mm | 0.15 mm | 0.8 / 0.4 mm | 上記以外 (センサ、スイッチ、IGN ロジック、CAN、LSU 信号線、オルタネータ制御など) |
 
@@ -303,6 +304,8 @@
 
 上記以外の P1 のピンには、回路図でノーコネクトフラグを付けている。
 
+**グループ 5 (オプションポート) の 18 極は、2026-12-21 に追加した**。端子ごとのネットは [circuits.md](circuits.md#オプションポートと-usb-c) の表にある。
+
 ### 追加した部品
 
 手順 6 で P1 と M1 の間に配置した (位置は docs/layout-result.md)。v3 で追加した R7 と、自己電源保持回路 (リレー方式) と TC4427 まわりの部品 (あわせて 27 点) は、基板の右外側に仮置きしている。
@@ -348,6 +351,12 @@
 | K1 | Relay:Relay_SPDT | ACJ1112 | `NB2:Relay_SPDT_Panasonic_ACJ1` | 実装 | 11=`+12V_RAW`, 12=`/KEY_12V`, 14=`/BATT_FUSED`, A1=`/RELAY_COIL`, A2=`/PWR_CTRL` | 給電元の切り替え (NC = 4AF 側、NO = 4AG 側、COM = +12V_RAW) |
 | D2 | Device:D_Schottky | B5819W | `Diode_SMD:D_SOD-123` | 実装 | K=`/RELAY_COIL`, A=`/BATT_FUSED` | K1 のコイルの直列ダイオード (逆接でリレーが引かれないようにする) |
 | D3 | Device:D_Schottky | B5819W | `Diode_SMD:D_SOD-123` | 実装 | K=`/RELAY_COIL`, A=`/PWR_CTRL` | K1 のコイルの還流ダイオード |
+| J7 | misc:USB_C | USB_C | `kicad6-libraries:USB_C` | 実装 | A4/A9/B4/B9=`/USB_VBUS`, A6/B6=`/USB_D+`, A7/B7=`/USB_D-`, A5=`Net-(J7-CC1)`, B5=`Net-(J7-CC2)`, A1/A12/B1/B12/S1=`GND`, A8/B8=未接続 | USB-C (2026-12-21。uaEFI の J9 と同じ部品。右辺に固定) |
+| R23 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC1)`, 2=`GND` | USB-C の CC1 プルダウン |
+| R24 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC2)`, 2=`GND` | USB-C の CC2 プルダウン |
+| F5 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 未実装 (DNP) | 1=`+12V_RAW`, 2=`/OPT_12V` | オプションポートの 12V (5V / 5W)。使うときにヒューズかリンクを付ける |
+| R25 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BUTTON3` | 5C のプルアップ (GND に落とすスイッチをつなぐとき) |
+| R26 | Device:R | 2.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_PPS2` | 5M のプルアップ (温度センサや GND に落とすスイッチをつなぐとき) |
 | JP7 | Jumper:SolderJumper_2_Bridged | SolderJumper_2_Bridged | `Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm` | 実装 (標準で短絡、BOM 対象外) | 1=`/PWR_CTRL`, 2=`/OUT_MAIN_RELAY` | uaEFI B9 で保持。切るとキー連動だけ |
 
 ### テンプレートから変えた箇所
@@ -355,7 +364,7 @@
 - M1 A1 と A5 は NC。現在の `ALT_DRV` は R17 と R6 の間。
 - M1 D5 のラベル `IN_FLEX` を `IN_NEUTRAL` に変更した。J5 の FLEX 端子 (pin 1) は D5 から切り離してノーコネクトにした。
 - M1 B16 のラベル `OUT_FUEL_PUMP` を `OUT_PUMP` に変更した (P1 側のラベルを短くするため)。
-- M1 の空きピン (A2、A6、C16〜C19、D9) にノーコネクトを付けた。
+- M1 の空きピン (A1、A5、C16〜C19 など) にノーコネクトを付けた。A2 / A6 / C9 / C15 と J1〜J3 は、2026-12-21 にオプションポートと USB-C へつないだ。
 - WBO の 6 本のラベル (`WBO_*`) にあったノーコネクトを外し、J6 につないだ。
 - PCB の M1 のパッドに残っていた別設計のネット名 (`/TACHO`、`/Wastegate_Control` など) を、回路図に合わせて更新した。
 

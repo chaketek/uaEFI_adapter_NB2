@@ -23,3 +23,6 @@
 (rule "SENSOR_PWR min width"
   (condition "A.NetClass == 'SENSOR_PWR'")
   (constraint track_width (min 0.3mm)))
+(rule "DC_OUT min width"
+  (condition "A.NetClass == 'DC_OUT'")
+  (constraint track_width (min 0.8mm)))

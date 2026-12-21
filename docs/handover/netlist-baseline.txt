@@ -12,12 +12,14 @@ C F1 | Fuse-Pad | hellen-one-common:PAD-1206-PAD |
 C F2 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | 
 C F3 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | 
 C F4 | 7.5A | hellen-one-common:PAD-1206-PAD | 
+C F5 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | dnp
 C G1 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
 C G2 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
 C J3 | 43045-0612 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical | 
 C J4 | 43045-0212 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical | 
 C J5 | 43045-0412 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical | 
 C J6 | 5569-06A2 | Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal | 
+C J7 | USB_C | kicad6-libraries:USB_C | 
 C JP1 | Jumper | kicad6-libraries:PAD-0805-PAD | 
 C JP15 | Jumper-Pad-Pad | kicad6-libraries:PAD-0805-PAD | 
 C JP3 | Jumper | kicad6-libraries:PAD-0805-PAD | 
@@ -42,6 +44,10 @@ C R19 | 174k | hellen-one-common:R0805 |
 C R20 | 10k | hellen-one-common:R0805 | 
 C R21 | 47k | hellen-one-common:R0805 | 
 C R22 | 47k | hellen-one-common:R0805 | 
+C R23 | 5.1k | hellen-one-common:R0805 | 
+C R24 | 5.1k | hellen-one-common:R0805 | 
+C R25 | 1k | hellen-one-common:R0805 | dnp
+C R26 | 2.7k | hellen-one-common:R0805 | dnp
 C R3 | 4.7k | hellen-one-common:R0805 | 
 C R4 | 1k | hellen-one-common:R0805 | dnp
 C R5 | 1k | hellen-one-common:R0805 | dnp
@@ -79,6 +85,8 @@ P F3.1 | /4D
 P F3.2 | +12V_RAW
 P F4.1 | /4AG
 P F4.2 | /BATT_FUSED
+P F5.1 | +12V_RAW
+P F5.2 | /OPT_12V
 P G1.1 | Net-(G1-Pad1)
 P G1.10 | +12V_RAW
 P G1.11 | Net-(G1-Pad1)
@@ -127,6 +135,23 @@ P J6.3 | /WBO_HTR-
 P J6.4 | /WBO_Vs
 P J6.5 | /WBO_Ip
 P J6.6 | /WBO_Vm
+P J7.A1 | GND
+P J7.A12 | GND
+P J7.A4 | /USB_VBUS
+P J7.A5 | Net-(J7-CC1)
+P J7.A6 | /USB_D+
+P J7.A7 | /USB_D-
+P J7.A8 | unconnected-(J7-SBU1-PadA8)
+P J7.A9 | /USB_VBUS
+P J7.B1 | GND
+P J7.B12 | GND
+P J7.B4 | /USB_VBUS
+P J7.B5 | Net-(J7-CC2)
+P J7.B6 | /USB_D+
+P J7.B7 | /USB_D-
+P J7.B8 | unconnected-(J7-SBU2-PadB8)
+P J7.B9 | /USB_VBUS
+P J7.S1 | GND
 P JP1.1 | /KEY_12V
 P JP1.2 | /IN_VIGN
 P JP15.1 | unconnected-(JP15-Pad1)
@@ -141,11 +166,11 @@ P K1.14 | /BATT_FUSED
 P K1.A1 | /RELAY_COIL
 P K1.A2 | /PWR_CTRL
 P M1.A1 | unconnected-(M1-OUT_DC1--PadA1)
-P M1.A2 | unconnected-(M1-OUT_DC2--PadA2)
+P M1.A2 | /OUT_DC2-
 P M1.A3 | GND
 P M1.A4 | GND
 P M1.A5 | unconnected-(M1-OUT_DC1+-PadA5)
-P M1.A6 | unconnected-(M1-OUT_DC2+-PadA6)
+P M1.A6 | /OUT_DC2+
 P M1.A7 | /IN_VIGN
 P M1.A8 | +12V_RAW
 P M1.B1 | /OUT_AC_RELAY
@@ -172,7 +197,7 @@ P M1.C11 | GNDA
 P M1.C12 | GNDA
 P M1.C13 | GNDA
 P M1.C14 | /IN_TPS2
-P M1.C15 | unconnected-(M1-IN_AUX3-PadC15)
+P M1.C15 | /IN_AUX3
 P M1.C16 | unconnected-(M1-VR_MAX9924+-PadC16)
 P M1.C17 | unconnected-(M1-VR_MAX9924--PadC17)
 P M1.C18 | unconnected-(M1-VR_DISCRETE+-PadC18)
@@ -185,7 +210,7 @@ P M1.C5 | /IN_CAM
 P M1.C6 | /IN_VSS
 P M1.C7 | /IN_CRANK
 P M1.C8 | GND
-P M1.C9 | unconnected-(M1-IN_BUTTON3-PadC9)
+P M1.C9 | /IN_BUTTON3
 P M1.D1 | /IN_PS
 P M1.D10 | /IN_AC_REQ
 P M1.D11 | unconnected-(M1-GNDA-PadD11)
@@ -208,9 +233,9 @@ P M1.E3 | /WBO_HTR-
 P M1.E4 | /WBO_Vs
 P M1.E5 | /WBO_Ip
 P M1.E6 | /WBO_Vm
-P M1.J1 | unconnected-(M1-VBUS-PadJ1)
-P M1.J2 | unconnected-(M1-USB--PadJ2)
-P M1.J3 | unconnected-(M1-USB+-PadJ3)
+P M1.J1 | /USB_VBUS
+P M1.J2 | /USB_D-
+P M1.J3 | /USB_D+
 P M1.J4 | GND
 P M1.J5 | GND
 P M1.P15 | /MIL_CMD
@@ -222,7 +247,7 @@ P M1.P4 | Net-(J3-Pin_1)
 P M1.P7 | Net-(J3-Pin_2)
 P M1.P8 | Net-(J3-Pin_5)
 P P1.1 | unconnected-(P1A-1C-Pad1)
-P P1.10 | unconnected-(P1E-5J-Pad10)
+P P1.10 | /OUT_IGN3
 P P1.100 | unconnected-(P1E-5AC-Pad100)
 P P1.101 | /OUT_INJ1
 P P1.102 | /OUT_INJ2
@@ -244,12 +269,12 @@ P P1.116 | +5VP
 P P1.117 | GNDA
 P P1.118 | /OUT_VVT
 P P1.119 | unconnected-(P1D-4U-Pad119)
-P P1.12 | unconnected-(P1E-5S-Pad12)
+P P1.12 | +5VP
 P P1.120 | unconnected-(P1D-4Z-Pad120)
 P P1.121 | unconnected-(P1D-4AC-Pad121)
 P P1.122 | /4AF
-P P1.13 | unconnected-(P1E-5U-Pad13)
-P P1.14 | unconnected-(P1E-5X-Pad14)
+P P1.13 | GNDA
+P P1.14 | GND
 P P1.15 | unconnected-(P1E-5AB-Pad15)
 P P1.16 | unconnected-(P1E-5AE-Pad16)
 P P1.17 | /2C
@@ -287,14 +312,14 @@ P P1.45 | unconnected-(P1A-1Q-Pad45)
 P P1.46 | unconnected-(P1A-1T-Pad46)
 P P1.47 | unconnected-(P1A-1W-Pad47)
 P P1.48 | unconnected-(P1E-5B-Pad48)
-P P1.49 | unconnected-(P1E-5E-Pad49)
+P P1.49 | /OUT_DC2+
 P P1.5 | unconnected-(P1A-1R-Pad5)
 P P1.50 | unconnected-(P1E-5I-Pad50)
-P P1.51 | unconnected-(P1E-5L-Pad51)
-P P1.52 | unconnected-(P1E-5N-Pad52)
-P P1.53 | unconnected-(P1E-5R-Pad53)
-P P1.54 | unconnected-(P1E-5T-Pad54)
-P P1.55 | unconnected-(P1E-5W-Pad55)
+P P1.51 | +5VP
+P P1.52 | /IN_TPS2
+P P1.53 | +5VP
+P P1.54 | GNDA
+P P1.55 | /OPT_12V
 P P1.56 | unconnected-(P1E-5AA-Pad56)
 P P1.57 | unconnected-(P1E-5AD-Pad57)
 P P1.58 | /OUT_RAD_FAN
@@ -321,7 +346,7 @@ P P1.76 | unconnected-(P1D-4J-Pad76)
 P P1.77 | /IN_KNOCK
 P P1.78 | /IN_CLT
 P P1.79 | unconnected-(P1D-4S-Pad79)
-P P1.8 | unconnected-(P1E-5C-Pad8)
+P P1.8 | /IN_BUTTON3
 P P1.80 | /IN_TPS1
 P P1.81 | /IN_MAF
 P P1.82 | unconnected-(P1D-4AA-Pad82)
@@ -332,16 +357,16 @@ P P1.86 | unconnected-(P1A-1D-Pad86)
 P P1.87 | unconnected-(P1A-1G-Pad87)
 P P1.88 | unconnected-(P1A-1J-Pad88)
 P P1.89 | unconnected-(P1A-1M-Pad89)
-P P1.9 | unconnected-(P1E-5F-Pad9)
+P P1.9 | /OUT_DC2-
 P P1.90 | unconnected-(P1A-1S-Pad90)
 P P1.91 | unconnected-(P1A-1V-Pad91)
-P P1.92 | unconnected-(P1E-5A-Pad92)
+P P1.92 | /IN_AUX3
 P P1.93 | unconnected-(P1E-5D-Pad93)
-P P1.94 | unconnected-(P1E-5H-Pad94)
-P P1.95 | unconnected-(P1E-5K-Pad95)
-P P1.96 | unconnected-(P1E-5M-Pad96)
-P P1.97 | unconnected-(P1E-5P-Pad97)
-P P1.98 | unconnected-(P1E-5V-Pad98)
+P P1.94 | GND
+P P1.95 | /OUT_IGN4
+P P1.96 | /IN_PPS2
+P P1.97 | /IN_PPS1
+P P1.98 | /OPT_12V
 P P1.99 | unconnected-(P1E-5Z-Pad99)
 P P3.1 | unconnected-(P3-Pin_1-Pad1)
 P P30.1 | /CHG_CMD
@@ -374,6 +399,14 @@ P R21.1 | /MIL_CMD
 P R21.2 | GND
 P R22.1 | /CHG_CMD
 P R22.2 | GND
+P R23.1 | Net-(J7-CC1)
+P R23.2 | GND
+P R24.1 | Net-(J7-CC2)
+P R24.2 | GND
+P R25.1 | +5VP
+P R25.2 | /IN_BUTTON3
+P R26.1 | +5VP
+P R26.2 | /IN_PPS2
 P R3.1 | +5VP
 P R3.2 | /IN_PS
 P R4.1 | +5VP
