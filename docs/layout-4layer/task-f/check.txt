@@ -1,4 +1,4 @@
-uaefi-adapter-NB2.kicad_pcb: 788 segments, 170 vias, 5834 mm of track
+uaefi-adapter-NB2.kicad_pcb: 791 segments, 170 vias, 5829 mm of track
 
 1. tracks not at 0/45/90/135 degrees: 0
 
@@ -10,8 +10,8 @@ uaefi-adapter-NB2.kicad_pcb: 788 segments, 170 vias, 5834 mm of track
       90.0 deg  +12V_RAW       F.Cu (177.460, 87.350)  inside a pad
 
 5. via sizes: 3 kinds (limit 3)
-     0.65 / 0.30 mm: 38
-     0.80 / 0.40 mm: 69
+     0.65 / 0.30 mm: 37
+     0.80 / 0.40 mm: 70
      1.00 / 0.50 mm: 63
 
 6. pairs
@@ -21,19 +21,18 @@ uaefi-adapter-NB2.kicad_pcb: 788 segments, 170 vias, 5834 mm of track
      /OUT_DC2+   119.8 mm / /OUT_DC2-   121.4 mm   side by side 107.3 mm (90% of the shorter)   gaps: 0.50 mm x 88.8  1.12 mm x 14.8  2.08 mm x 2.0  2.29 mm x 1.7
 
 7. bundles (gap between neighbours: length)
-     /OUT_INJ1  / /OUT_INJ2  0.40 mm x 58.2  2.19 mm x 1.8
-     /OUT_INJ2  / /OUT_INJ3  0.40 mm x 52.9  1.87 mm x 3.9  1.90 mm x 13.8  2.40 mm x 19.5
-     /OUT_INJ3  / /OUT_INJ4  0.40 mm x 84.6  1.87 mm x 3.9  1.90 mm x 14.8
+     /OUT_INJ1  / /OUT_INJ2  0.40 mm x 80.5  0.81 mm x 4.9
+     /OUT_INJ2  / /OUT_INJ3  0.40 mm x 86.7  0.81 mm x 4.9
+     /OUT_INJ3  / /OUT_INJ4  0.40 mm x 91.4  0.81 mm x 4.9  1.17 mm x 2.1
 
 8. roundabout routes (two-part nets, routed length over 1.5 times the shortest 45-degree path)
-     x1.95  /OUT_PURGE     146 mm routed / 75 mm shortest  (M1 - P1)
+     x1.89  /OUT_PURGE     141 mm routed / 75 mm shortest  (M1 - P1)
      x1.59  /CANH          78 mm routed / 49 mm shortest  (J3 - M1)
      x1.58  /IN_VSS        93 mm routed / 59 mm shortest  (M1 - P1)
-     x1.56  /OUT_VVT       173 mm routed / 111 mm shortest  (M1 - P1)
-     x1.55  /OUT_IAC       100 mm routed / 65 mm shortest  (M1 - P1)
+     x1.56  /OUT_PUMP      118 mm routed / 76 mm shortest  (M1 - P1)
+     x1.55  /OUT_VVT       172 mm routed / 111 mm shortest  (M1 - P1)
      x1.53  /OPT_12V       13 mm routed / 8 mm shortest  (F5 - P1)
-     x1.52  /OUT_PUMP      115 mm routed / 76 mm shortest  (M1 - P1)
-     x1.51  /OUT_AC_FAN    112 mm routed / 74 mm shortest  (JP3 - M1)
-     median x1.27 over 59 nets
+     x1.51  /OUT_IAC       98 mm routed / 65 mm shortest  (M1 - P1)
+     median x1.28 over 59 nets
 
 RESULT: OK  (items 1 to 5: 0 / 0 / 0 / 0 / 3 kinds)
