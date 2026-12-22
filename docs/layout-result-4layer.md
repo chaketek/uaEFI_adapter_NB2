@@ -1,6 +1,6 @@
 # NB2アダプタ 4層基板の配置・配線結果
 
-最新の配線結果と前後比較は末尾の[作業F](#task-f)を参照。これまでの経緯は[作業C](#task-c)、[配線の整理](#tidy)、[作業D](#task-d)、[作業E](#task-e)に記載。
+最新の配線結果と前後比較は末尾の[作業F](#task-f)、JLCPCB の設計ルールの適用は[作業G](#task-g)を参照。これまでの経緯は[作業C](#task-c)、[配線の整理](#tidy)、[作業D](#task-d)、[作業E](#task-e)に記載。
 
 2026-12-21、KiCad 10.0.3。対象は [引き継ぎ資料](handover-astra.md) の作業B。基板のコミットは `cd8ac0b`。作業Rは `d3fd390`、作業Aは `6e61e31`、確認記録は `494526e`。今回の出発点は `049fee8` にユーザーが保存した4層化を加えたもの。
 
@@ -409,3 +409,22 @@ P1 から M1 までの拡大は [compare-upper.png](layout-4layer/task-f/compare
 - [DRC](layout-4layer/task-f/drc.rpt): エラー 0、未配線 0、回路図との不一致 0。警告は J4・J5 の `lib_footprint_mismatch` 2 件だけ。
 - 基準ネットリストと一致 (59 部品、375 ピン)。F8 相当の確認 (スクリプト) は変更 0 件。KiCad の画面での F8 は未確認。
 - [`check_tracks.py`](layout-4layer/task-f/check.txt) は `RESULT: OK`。In1.Cu の GND と In2.Cu の `+12V_RAW` は 1 ポリゴンずつ。
+
+<a id="task-g"></a>
+
+## 作業G　JLCPCB の設計ルールの適用
+
+2026-12-22。作業前は `315064a`。AFM コンバータの基板と同じ公開ルール [Cimos/kicad-druid](https://github.com/Cimos/kicad-druid) の 4 層 1 oz 用を `uaefi-adapter-NB2.kicad_dru` に入れ、出た指摘をすべて直した。**DRC は 0 件になった** (前からあった J4 / J5 の警告 2 件も解消)。
+
+| 指摘 | 適用時 | 今 | 直し方 |
+|---|---:|---:|---|
+| スルーホールのパッドと別ネットの線の間隔 0.2 mm 未満 | 14 | 0 | 線を 0.05 mm ずつ平行にずらした |
+| シルク文字の線の太さ 0.15 mm 未満 | 145 | 0 | 0.15 mm にした |
+| シルク文字の高さ 1.0 mm 未満 | 62 | 0 | 1.0 mm にした |
+| シルク文字とパッドの間隔 0.15 mm 未満 | 39 | 0 | 文字を 0.9 mm 以内で移動。M1 の `+12V` と `DC2+` は文字幅を 0.9 倍にした |
+| 部品の外形線とパッドの間隔 0.15 mm 未満 | 143 | - | ライブラリの図形なので動かさず、出力時にレジストの開口で切り取る設定にした。ルールでは対象から外した |
+| J4 / J5 がライブラリと違う | 2 | 0 | KiCad 10 のライブラリの版に更新 (穴 1.00 → 1.02 mm、外形線が片側 0.25 mm 広い) |
+
+- J7 の GND 端子 (A1 / B12、A12 / B1) は、シェルの GND と 1.0 mm 幅でつないだ。作業 F で、GND の面とのつながりが 2 本から 1 本に減っていたため。面とのつながりの本数そのものは 1 本のまま。
+- 部品の位置、パッドの位置とネットは変わっていない。基準ネットリストと一致、F8 相当 0 件、[`check_tracks.py`](layout-4layer/task-g/check.txt) は `RESULT: OK`。[DRC](layout-4layer/task-g/drc.rpt)。
+- 印刷イメージ: [表](layout-4layer/task-g/silk-front.png)、[裏](layout-4layer/task-g/silk-back.png) (裏は裏面から見た向き)。
