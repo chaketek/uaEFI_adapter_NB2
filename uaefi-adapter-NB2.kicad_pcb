@@ -5116,9 +5116,9 @@
 			(uuid "b73e47fd-d7eb-4fb8-a047-6375bf33c79f")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 cap.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
-				(xyz 0 -0.65 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -5232,15 +5232,15 @@
 			(uuid "74c27418-e036-4d18-bd4e-7d4fb0dbdedf")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -5348,15 +5348,15 @@
 			(uuid "0e63750d-ad92-4db7-8118-623c9a66ad9b")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -5621,15 +5621,15 @@
 			(uuid "a316b6fd-1326-4f8d-a377-a5a29dd4d36d")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -5737,15 +5737,15 @@
 			(uuid "a34d7680-815c-4f09-991d-e5c0d62f1489")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -5962,15 +5962,15 @@
 			(uuid "f843fbe5-e361-4460-a8f3-7b235a87ba69")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -6451,15 +6451,15 @@
 			(uuid "2ea34713-b545-45a9-9efd-d1b56c9646a1")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -6663,15 +6663,15 @@
 			(uuid "5ce47881-7d18-438b-ba3e-2b1820db6c4a")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:1206 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
-				(xyz 0 0.8 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -6915,15 +6915,15 @@
 			(uuid "a0c9a3a7-bf17-4b74-8e98-c0be25df3032")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0 0.6 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -7340,7 +7340,7 @@
 			(uuid "66210bac-eaf5-49db-a3b6-a88a2e9cb304")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical.wrl"
+		(model "${KIPRJMOD}/NB2.3dshapes/Molex_Micro-Fit_43045-0212_approx.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7552,15 +7552,15 @@
 			(uuid "2bdd91a8-fb03-4a46-8fa8-2e2d6ed07e38")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:1206 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
-				(xyz 0 0.8 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -7764,15 +7764,15 @@
 			(uuid "4eab0761-4f22-47f7-9005-2d7a9c7b4772")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:1206 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
-				(xyz 0 0.8 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -7976,15 +7976,15 @@
 			(uuid "db2c7a93-a404-4215-b4f5-71a9de9fd66c")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:1206 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
-				(xyz 0 0.8 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -8761,7 +8761,7 @@
 			(uuid "1d91710a-d5e0-408f-b69c-f53121fc9eeb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal.step"
+		(model "${KIPRJMOD}/NB2.3dshapes/Molex_Mini-Fit_Jr_5569-06A2_approx.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8973,15 +8973,15 @@
 			(uuid "fdaf921f-ae44-42c2-aa7d-ea947432817e")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:1206 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
-				(xyz 0 0.8 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -9088,15 +9088,15 @@
 			(uuid "40dd8bdd-75e9-4b88-84bd-0649efa52cbd")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -9192,9 +9192,9 @@
 			(uuid "47ffbe83-d147-4fa6-9987-4702828c986e")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 cap.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
-				(xyz 0 -0.65 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -10176,15 +10176,15 @@
 			(uuid "07dc4444-1a75-461f-bd27-36d842ee3c78")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -10593,15 +10593,15 @@
 			(uuid "879e259e-0693-4a2c-be21-ff14aace8090")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -10857,15 +10857,15 @@
 			(uuid "b374411d-3961-4601-82f8-5c398ba8344b")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0 0.6 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -11522,15 +11522,15 @@
 			(uuid "7d073ea4-30d6-409b-adda-8a11dedaf95f")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -13073,7 +13073,7 @@
 			(uuid "0ad45bdb-8b13-49e5-bbc8-0c6bc668fb96")
 		)
 		(embedded_fonts no)
-		(model "${KICAD7_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical.wrl"
+		(model "${KIPRJMOD}/NB2.3dshapes/Molex_Micro-Fit_43045-0612_approx.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13188,15 +13188,15 @@
 			(uuid "10f93b67-47c1-47f5-90eb-8ab806a85765")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -13303,15 +13303,15 @@
 			(uuid "010f0770-2bdb-4349-888d-879a67b1e94a")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -13418,15 +13418,15 @@
 			(uuid "1bd7e5c0-0644-4e02-bc65-fcc511a1fbd4")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -15456,15 +15456,15 @@
 			(uuid "061d09e8-31d7-4450-8e75-99dab76a44eb")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -15560,9 +15560,9 @@
 			(uuid "58980ae1-c36a-4033-88de-ea50a1cf524c")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 cap.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
-				(xyz 0 -0.65 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -16854,15 +16854,15 @@
 			(uuid "5744bbb2-7c97-4b9d-a599-1d3be1f16210")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:1206 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
-				(xyz 0 0.8 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -17390,15 +17390,15 @@
 			(uuid "03bad7d1-295f-4ad4-8093-799a4c35198b")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0 0.6 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -18128,7 +18128,7 @@
 			(uuid "03d9f233-ef3b-4ecf-a445-d83ce423158f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD6_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical.wrl"
+		(model "${KIPRJMOD}/NB2.3dshapes/Molex_Micro-Fit_43045-0412_approx.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18551,15 +18551,15 @@
 			(uuid "c36ab465-35b3-4691-97e5-8cd604c2ac07")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -18666,15 +18666,15 @@
 			(uuid "a06f7ad9-0819-47fd-912e-f56493cb96e6")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -20013,9 +20013,9 @@
 			(uuid "8ce138b9-8bc2-40a3-aff2-c6d943b44c0f")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 cap.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
-				(xyz 0 -0.65 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -20128,15 +20128,15 @@
 			(uuid "e56e5acb-7094-4d2e-9e6d-018929a8834d")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -20243,15 +20243,15 @@
 			(uuid "87ca0704-20b5-4900-83f1-bd952d0eaaea")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -20358,15 +20358,15 @@
 			(uuid "0b5e47fe-3402-4a9d-9433-0cda9cc5e8b5")
 		)
 		(embedded_fonts no)
-		(model ":hellen-one-models:0805 resistor.STEP"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 			(offset
-				(xyz 0.050102 0.625046 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 0)
+				(xyz 0 0 0)
 			)
 		)
 	)
