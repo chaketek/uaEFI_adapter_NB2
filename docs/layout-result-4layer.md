@@ -428,3 +428,18 @@ P1 から M1 までの拡大は [compare-upper.png](layout-4layer/task-f/compare
 - J7 の GND 端子 (A1 / B12、A12 / B1) は、シェルの GND と 1.0 mm 幅でつないだ。作業 F で、GND の面とのつながりが 2 本から 1 本に減っていたため。面とのつながりの本数そのものは 1 本のまま。
 - 部品の位置、パッドの位置とネットは変わっていない。基準ネットリストと一致、F8 相当 0 件、[`check_tracks.py`](layout-4layer/task-g/check.txt) は `RESULT: OK`。[DRC](layout-4layer/task-g/drc.rpt)。
 - 印刷イメージ: [表](layout-4layer/task-g/silk-front.png)、[裏](layout-4layer/task-g/silk-back.png) (裏は裏面から見た向き)。
+
+<a id="task-h"></a>
+
+## 作業H　uaEFI を支える M3 穴
+
+2026-12-22。作業前は `237c128` に、R5 の実装と F1〜F3 の定格を入れた状態。uaEFI をピンソケットで載せるときのスペーサ用に、uaEFI の M3 穴と同じ位置へ H7〜H9 を足した。
+
+- 穴は KiCad 標準の `MountingHole:MountingHole_3.2mm_M3` (直径 3.2 mm、メッキなし、固定)。位置は [circuits.md](circuits.md#uaefi-との接点) の表。ドリルデータでは NPTH 側に入る。
+- よけた配線は 3 か所。
+  - `/IN_VIGN`: H7 の上で x 244.5 から x 242.0 に寄せ、そのまま y 111 まで下ろした。長さは同じ。
+  - `/MIL_CMD` の P4 への枝: H8 の右を x 156.5 で通した (+2.4 mm)。
+  - `+5VP` の短い渡り: H7 から離すため 0.5 mm 上へ動かした。
+- 穴の中心から配線・ビアの端まで: H7 3.52 mm、H8 3.60 mm、H9 5.06 mm。
+- 左上の穴は、噴射・VVT・パージの束が真上を通るので足していない。
+- 784 セグメント、ビア 169 個。[DRC](layout-4layer/task-h/drc.rpt) は 0 件、未配線 0、回路図との不一致 0、[`check_tracks.py`](layout-4layer/task-h/check.txt) は `RESULT: OK`。基準ネットリストと一致。ほかの部品 65 点、外形、シルク、ゾーンの定義は変わっていない。In1.Cu の GND と In2.Cu の `+12V_RAW` は 1 ポリゴンずつ。

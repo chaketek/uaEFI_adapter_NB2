@@ -15918,7 +15918,7 @@
 				)
 			)
 		)
-		(property "Value" "Fuse-Pad"
+		(property "Value" "10A"
 			(at 341.63 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16175,7 +16175,7 @@
 				)
 			)
 		)
-		(property "Value" "Fuse-Pad"
+		(property "Value" "5A"
 			(at 466.09 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16207,7 +16207,7 @@
 				)
 			)
 		)
-		(property "Description" "2P to 12V (fit after harness check)"
+		(property "Description" "2P (ISC valve) 12V supply"
 			(at 466.09 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -16288,7 +16288,7 @@
 				)
 			)
 		)
-		(property "Value" "Fuse-Pad"
+		(property "Value" "5A"
 			(at 466.09 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16320,7 +16320,7 @@
 				)
 			)
 		)
-		(property "Description" "4D to 12V (fit after harness check)"
+		(property "Description" "4D (OCV) 12V supply"
 			(at 466.09 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -17350,7 +17350,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "37177d1f-2ca3-4f86-90f8-24f075ae9ed5")
 		(property "Reference" "R5"
 			(at 335.28 320.04 0)
@@ -17395,7 +17395,7 @@
 				)
 			)
 		)
-		(property "Description" "A/C request pull-up (fit if switch-to-GND)"
+		(property "Description" "A/C request pull-up (switch to GND)"
 			(at 327.66 322.58 0)
 			(hide yes)
 			(show_name no)
@@ -17594,7 +17594,7 @@
 		)
 		(uuid "c87c8a5f-1bed-4a50-a0d1-cdfd8b26cd79")
 	)
-	(text "DNP   /   Verify polarity"
+	(text "Fitted   /   Switch to GND"
 		(exclude_from_sim no)
 		(at 312.42 341.63 0)
 		(effects

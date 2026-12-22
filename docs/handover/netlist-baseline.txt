@@ -8,9 +8,9 @@ C C7 | 10uF | Capacitor_SMD:C_1210_3225Metric |
 C D1 | SMBJ22CA | Diode_SMD:D_SMB | 
 C D2 | B5819W | Diode_SMD:D_SOD-123 | 
 C D3 | B5819W | Diode_SMD:D_SOD-123 | 
-C F1 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | 
-C F2 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | 
-C F3 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | 
+C F1 | 10A | hellen-one-common:PAD-1206-PAD | 
+C F2 | 5A | hellen-one-common:PAD-1206-PAD | 
+C F3 | 5A | hellen-one-common:PAD-1206-PAD | 
 C F4 | 7.5A | hellen-one-common:PAD-1206-PAD | 
 C F5 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | dnp
 C G1 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
@@ -50,7 +50,7 @@ C R25 | 1k | hellen-one-common:R0805 | dnp
 C R26 | 2.7k | hellen-one-common:R0805 | dnp
 C R3 | 4.7k | hellen-one-common:R0805 | 
 C R4 | 1k | hellen-one-common:R0805 | dnp
-C R5 | 1k | hellen-one-common:R0805 | dnp
+C R5 | 1k | hellen-one-common:R0805 | 
 C R6 | 0R | hellen-one-common:R0805 | 
 C R7 | TBD | hellen-one-common:R0805 | dnp
 C TP1 | IGN3 | TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm | exclude_from_bom exclude_from_pos_files

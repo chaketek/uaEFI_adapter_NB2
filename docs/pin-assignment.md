@@ -312,9 +312,9 @@
 
 | Ref | 部品 | 値 | フットプリント | 実装 | 接続 | 用途 |
 |---|---|---|---|---|---|---|
-| F1 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AF`, 2=`/KEY_12V` | メインリレー出力 (4AF、キー ON 中) → KEY_12V |
-| F2 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 実装 (v3) | 1=`/2P`, 2=`+12V_RAW` | 2P (ISC の片側) へ 12V |
-| F3 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 実装 (v3) | 1=`/4D`, 2=`+12V_RAW` | 4D (OCV の片側) へ 12V |
+| F1 | misc:Jumper-Pad-Pad | 10A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AF`, 2=`/KEY_12V` | メインリレー出力 (4AF、キー ON 中) → KEY_12V |
+| F2 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 (v3) | 1=`/2P`, 2=`+12V_RAW` | 2P (ISC の片側) へ 12V |
+| F3 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 (v3) | 1=`/4D`, 2=`+12V_RAW` | 4D (OCV の片側) へ 12V |
 | JP1 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 実装 | 1=`/KEY_12V`, 2=`/IN_VIGN` | IN_VIGN をキー連動の KEY_12V (4AF → F1) から取る。保持側の +12V_RAW から取ってはいけない (docs/power-hold.md) |
 | JP3 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 実装 | 1=`/2C`, 2=`/OUT_AC_FAN` | A/C fan relay |
 | R6 | Device:R | 0R | `hellen-one-common:R0805` | 実装 | 1=`/ALT_DRV`, 2=`/OUT_ALT` | Alternator control series |
@@ -344,7 +344,7 @@
 | J6 | Connector_Generic:Conn_02x03_Top_Bottom | 5569-06A2 | `Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal` | 実装 | 1=`/WBO_HTR+`, 2=`/WBO_Rtrim`, 3=`/WBO_HTR-`, 4=`/WBO_Vs`, 5=`/WBO_Ip`, 6=`/WBO_Vm` | LSU 4.9 (same pinout as uaEFI J3) |
 | R3 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`+5VP`, 2=`/IN_PS` | Power steering switch pull-up |
 | R4 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BRAKE` | Brake switch pull-up (fit if switch-to-GND) |
-| R5 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_AC_REQ` | A/C request pull-up (fit if switch-to-GND) |
+| R5 | Device:R | 1k | `hellen-one-common:R0805` | 実装 (2026-12-22) | 1=`+5VP`, 2=`/IN_AC_REQ` | A/C request pull-up (switch to GND) |
 | R7 | Device:R | TBD | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_MAF`, 2=`GNDA` | MAF 入力のプルダウン (v3。値は実機で MAF の出力を見て決める) |
 | F4 | misc:Jumper-Pad-Pad | 7.5A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AG`, 2=`/BATT_FUSED` | 自己電源保持回路の入力ヒューズ (docs/power-hold.md、以下同じ) |
 | D1 | Device:D_TVS | SMBJ22CA | `Diode_SMD:D_SMB` | 実装 | 1=`/BATT_FUSED`, 2=`GND` | 入力の双方向 TVS |
