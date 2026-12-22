@@ -1,4 +1,4 @@
-uaefi-adapter-NB2.kicad_pcb: 791 segments, 170 vias, 5829 mm of track
+uaefi-adapter-NB2.kicad_pcb: 777 segments, 169 vias, 5817 mm of track
 
 1. tracks not at 0/45/90/135 degrees: 0
 
@@ -10,12 +10,12 @@ uaefi-adapter-NB2.kicad_pcb: 791 segments, 170 vias, 5829 mm of track
       90.0 deg  +12V_RAW       F.Cu (177.460, 87.350)  inside a pad
 
 5. via sizes: 3 kinds (limit 3)
-     0.65 / 0.30 mm: 37
+     0.65 / 0.30 mm: 36
      0.80 / 0.40 mm: 70
      1.00 / 0.50 mm: 63
 
 6. pairs
-     /USB_D+      52.7 mm / /USB_D-      52.0 mm   side by side  41.4 mm (80% of the shorter)   gaps: 0.25 mm x 29.0  0.46 mm x 4.9  1.25 mm x 2.6  1.87 mm x 3.5  2.25 mm x 1.3
+     /USB_D+      46.5 mm / /USB_D-      48.1 mm   side by side  42.3 mm (91% of the shorter)   gaps: 0.25 mm x 31.5  0.46 mm x 4.9  1.25 mm x 1.0  1.87 mm x 3.5  2.25 mm x 1.3
      /CANH        78.3 mm / /CANL        66.3 mm   side by side  61.1 mm (92% of the shorter)   gaps: 0.25 mm x 53.4  0.46 mm x 4.9  1.75 mm x 2.8
      /EGT+        73.9 mm / /EGT-        66.5 mm   side by side  62.2 mm (94% of the shorter)   gaps: 0.25 mm x 50.8  1.40 mm x 2.2  2.22 mm x 3.2  2.75 mm x 6.0
      /OUT_DC2+   119.8 mm / /OUT_DC2-   121.4 mm   side by side 107.3 mm (90% of the shorter)   gaps: 0.50 mm x 88.8  1.12 mm x 14.8  2.08 mm x 2.0  2.29 mm x 1.7
@@ -33,6 +33,6 @@ uaefi-adapter-NB2.kicad_pcb: 791 segments, 170 vias, 5829 mm of track
      x1.55  /OUT_VVT       172 mm routed / 111 mm shortest  (M1 - P1)
      x1.53  /OPT_12V       13 mm routed / 8 mm shortest  (F5 - P1)
      x1.51  /OUT_IAC       98 mm routed / 65 mm shortest  (M1 - P1)
-     median x1.28 over 59 nets
+     median x1.27 over 59 nets
 
 RESULT: OK  (items 1 to 5: 0 / 0 / 0 / 0 / 3 kinds)
