@@ -25,13 +25,14 @@
 
 | 機能 | 車両ピン | uaEFI | 回路 (部品) | 根拠 | 詳細 |
 |---|---|---|---|---|---|
-| 自己電源保持 (キー OFF 後も書き込みが終わるまで給電) | 4AG (常時 12V、10A ROOM)、4AF | A8 (IN_V_MAIN)、B9 (メインリレー出力) | K1 (ACJ1112、1c リレー) で `+12V_RAW` の給電元を切り替える。NC = KEY_12V (4AF)、NO = F4 (7.5A) → D1 (TVS、SMBJ22CA) の先の 4AG。コイルは D2 (B5819W、逆接止め) → K1 → JP7 → B9、D3 (B5819W) が還流 | 方式は **Hellen** / **uaEFI** (ECU がメインリレーを引いて電源を保つ)。**JDM** は車両のリレーを握れないので、基板に載せた。切り替え接点のリレーにしたのは **ユーザー** (2026-12-20 夜) | [power-hold.md](power-hold.md) |
-| キー連動電源 KEY_12V | 4AF (メインリレー出力) | A7 (IN_VIGN) | F1 (10A) → KEY_12V → JP1 → IN_VIGN。KEY_12V は K1 の NC にもつながる | F1 は **Hellen** (4AF を F1 ヒューズパッドで受ける)。JP1 は **Hellen** の IN_VIGN 選択ジャンパの名残。入力元が 4S でなく 4AF なのは **JDM** (4S に端子がない) | [jdm-pin-review.md](jdm-pin-review.md)、[power-hold.md](power-hold.md) |
-| ISC バルブの 12V | 2P | - | F2 (5A)。+12V_RAW → 2P (uaEFI 内の還流ダイオードの戻り先と同じレール) | **Hellen** (2P を +12V_RAW に直結)、**JDM** (ISC の片側が 2P、もう片側が 2Q)、**Link** (2P = +14V) | [jdm-pin-review.md](jdm-pin-review.md) |
-| OCV (VVT) の 12V | 4D | - | F3 (5A)。+12V_RAW → 4D (同上) | **Hellen** (F6 ヒューズパッド経由で 4AF へ)、**JDM** (OCV は 4D と 4R の間)。**Link** は 4D をハイサイド駆動・4R を GND にしており方式が違うが、OCV にかかる電圧は同じ | [jdm-pin-review.md](jdm-pin-review.md) の「違いがあったもの」 |
+| 自己電源保持 (キー OFF 後も書き込みが終わるまで給電) | 4AG (常時 12V、10A ROOM)、4AF | A8 (IN_V_MAIN)、B9 (メインリレー出力) | A8 (`+12V_RAW`) を 2 つの経路から給電する。4AF 側は KEY_12V → D4 (PMEG6030ELP)、4AG 側は F4 (3A) → D1 (TVS、SMBJ22CA) → K1 (ACJ1112) の NO。コイルは D2 (B5819W、逆接止め) → K1 → JP7 → B9、D3 (B5819W) が還流。K1 の NC は未接続 | 方式は **Hellen** / **uaEFI** (ECU がメインリレーを引いて電源を保つ)。**JDM** は車両のリレーを握れないので、基板に載せた。ダイオードで合流させ、保持するのを ECU 本体だけにしたのは **ユーザー** (2026-12-22) | [power-hold.md](power-hold.md) |
+| キー連動電源 KEY_12V | 4AF (メインリレー出力) | A7 (IN_VIGN) | F1 (10A) → KEY_12V → JP1 → IN_VIGN。ISC、OCV、LSU のヒータ、J5、G1、オプションポートの 12V と D4 も KEY_12V から取る | F1 は **Hellen** (4AF を F1 ヒューズパッドで受ける)。JP1 は **Hellen** の IN_VIGN 選択ジャンパの名残。入力元が 4S でなく 4AF なのは **JDM** (4S に端子がない) | [jdm-pin-review.md](jdm-pin-review.md)、[power-hold.md](power-hold.md) |
+| ISC バルブの 12V | 2P | - | F2 (5A)。KEY_12V → 2P。D5 (B5819W) がコイルの両端 (2P と 2Q) の還流 | 4AF から取るのは **ユーザー** (2026-12-22)。**JDM** (ISC の片側が 2P、もう片側が 2Q)、**Link** (2P = +14V) | [jdm-pin-review.md](jdm-pin-review.md) |
+| OCV (VVT) の 12V | 4D | - | F3 (5A)。KEY_12V → 4D。D6 (B5819W) がコイルの両端 (4D と 4R) の還流 | **Hellen** (F6 ヒューズパッド経由で 4AF へ)、**JDM** (OCV は 4D と 4R の間)。**Link** は 4D をハイサイド駆動・4R を GND にしており方式が違うが、OCV にかかる電圧は同じ | [jdm-pin-review.md](jdm-pin-review.md) の「違いがあったもの」 |
 
 - **IN_VIGN は必ず KEY_12V から取る**。保持される +12V_RAW から取ると、rusEFI がキー OFF を検出できず電源が切れない。
-- ISC / OCV の 12V をキー連動側に置いているのは、キー OFF 後に動かす必要がなく、保持側 (ROOM ヒューズ) の電流を増やさないため。
+- ISC / OCV / LSU のヒータをキー連動側に置いているのは、キー OFF 後に動かす必要がなく、保持側 (ROOM ヒューズ) の電流を増やさないため。
+- uaEFI 内の還流ダイオードは A8 側へ戻るので、4AF から給電する ISC と OCV には D5 / D6 を足してある ([power-hold.md](power-hold.md) の「コイルの還流」)。
 
 ### 出力
 
@@ -56,12 +57,12 @@
 
 | 機能 | uaEFI | 部品 | 根拠 | 詳細 |
 |---|---|---|---|---|
-| LSU 4.9 (ワイドバンド O2) | E1〜E6 | J6 (Molex Mini-Fit Jr 5569-06A2、2x3、右辺に配置) | **ユーザー** (純正 O2 は使わず LSU 4.9 を専用コネクタでつなぐ)。コネクタとピン順は uaEFI 単体版の J3 と同じ | [pin-assignment.md](pin-assignment.md) の「決定事項」、[CLAUDE.md](../CLAUDE.md) の手順 6 |
+| LSU 4.9 (ワイドバンド O2) | E2〜E6 | J6 (Molex Mini-Fit Jr 5569-06A2、2x3、右辺に配置)。ヒータ+ (1 番) は KEY_12V → F6 (5A)。uaEFI の E1 は未接続 | **ユーザー** (純正 O2 は使わず LSU 4.9 を専用コネクタでつなぐ)。コネクタとピン順は uaEFI 単体版の J3 と同じ | [pin-assignment.md](pin-assignment.md) の「決定事項」、[CLAUDE.md](../CLAUDE.md) の手順 6 |
 | USB-C (設定・ログ用) | J1 / J2 / J3 (VBUS / USB− / USB+) | J7 (USB-C、16 ピン、右辺に配置)、R23 / R24 (CC のプルダウン 5.1k) | **uaEFI** (本体の J9 と同じシンボル・フットプリント・回路)。右辺に出すのは **ユーザー** | [オプションポートと USB-C](#オプションポートと-usb-c) |
 | オプションポート (P1 のグループ 5) | B11 / B12、A2 / A6、C4 / C9 / C14 / C15、D6 | グループ 5 の 28 極のうち 18 極。F5、R25、R26 (どれも未実装) | **Hellen** (Options Port の並び)、**ユーザー** (空いている uaEFI のピンをグループ 5 に出す) | 同上 |
 | CAN | D7 / D8 | J3 (Molex Micro-Fit 2x3、未実装) | Template のまま。**NA6** も残している。**Link** も CAN は車両コネクタでなく別コネクタで出している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
 | EGT | C10 / C20 | J4 (Molex Micro-Fit 2x1) | Template のまま。**NA6** も残している | 同上 |
-| 補助の +12V / GND | A8 と同じ +12V_RAW | J5 (Molex Micro-Fit 2x2)。1 番と 4 番は未接続 | Template のまま。FLEX 端子は、D5 をニュートラル入力に使うので切り離した。+12V は保持側 (**ユーザー**) | [pin-assignment.md](pin-assignment.md) の「テンプレートから変えた箇所」 |
+| 補助の +12V / GND | - (KEY_12V) | J5 (Molex Micro-Fit 2x2)。1 番と 4 番は未接続 | Template のまま。FLEX 端子は、D5 をニュートラル入力に使うので切り離した。+12V はキー連動 (2026-12-22 に保持側から変更) | [pin-assignment.md](pin-assignment.md) の「テンプレートから変えた箇所」 |
 | プロトエリア、DC 用テストパッド、予備ジャンパ | - | G1 / G2、P3 / P4 / P8 / P30 / P32、JP15 | Template のまま。**NA6** も残している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
 
 ## TC4427
@@ -111,7 +112,7 @@
 | 5L / 5R / 5S | 51 / 53 / 12 | `+5VP` | C1 / C2 | +5V | 追加センサの電源 |
 | 5T / 5U | 54 / 13 | `GNDA` | C11〜C13 | GNDA | 追加センサの GND |
 | 5H / 5X | 94 / 14 | `GND` | - | GND | |
-| 5V / 5W | 98 / 55 | `/OPT_12V` | - | +12V (ヒューズ経由) | F5 (ヒューズパッド、未実装) で `+12V_RAW` から取る |
+| 5V / 5W | 98 / 55 | `/OPT_12V` | - | +12V (ヒューズ経由) | F5 (ヒューズパッド、未実装) で `KEY_12V` から取る |
 | 5E | 49 | `/OUT_DC2+` | A6 | ソレノイド出力 | H ブリッジ 2。A6 だけでも ON/OFF 出力として使える |
 | 5F | 9 | `/OUT_DC2-` | A2 | ハイサイド出力 | H ブリッジ 2 の反対側 |
 | 5J | 10 | `/OUT_IGN3` | B12 | 割り付けなし (パッドのみ) | 点火 3 (ロジック出力)。TP1 と並列 |
@@ -197,10 +198,9 @@
 | 対象 | 残っていること |
 |---|---|
 | タコ | B10 の接触、3O の負荷、非反転出力の極性・パルス数を確認する |
-| F4 | 値は 7.5A だが、JLCPCB / LCSC の 1206 に 7.5A 品が見つからない。7A 品はある |
 | uaEFI との接点 | 直接はんだ付けとピンソケットのどちらで載せるか ([uaEFI との接点](#uaefi-との接点)) |
 | R7 (MAF のプルダウン) | 値。実機で MAF の出力を見て決める |
-| 自己電源保持 | ROOM ヒューズのほかの負荷、起動順序・Burn 中の保持・待機電流の実機確認 |
+| 自己電源保持 | 起動順序・Burn 中の保持・待機電流・4AG の電流の実機確認 ([power-hold.md](power-hold.md) の「確認すること」) |
 | オルタネータ出力 | 3M の停止電位、入力負荷、PWM 周波数・極性と VDRV の過渡応答を確認する |
 | 点火 | コイル No.1 (3I) / No.2 (3F) と気筒の対応 (rusEFI の設定) |
 | オプションポート | 相手側プラグ (TE 353030-1 とみている) と端子の現物確認。A2 / A6 / C9 の単極接点。F5 / R25 / R26 を実装するかは、つなぐ機器で決める |
@@ -216,6 +216,8 @@ Q2 / Q3 のタブの短絡 ([TC4427](#tc4427) を参照) は ERC・DRC・パリ�
 | U1 TC4427VOA | DS20001422G の 1 ページ目。2 = IN A、3 = GND、4 = IN B、5 = OUT B、6 = VDD、7 = OUT A、1 / 8 = NC。出力は非反転 | 一致 |
 | U2 TPS7B8601QKVURQ1 | SBVS362E の図 4-1 (Top View) と表 4-1。1 = IN、2 = EN、3 = GND、4 = FB、5 = OUT、放熱パッド = GND。型番の 01 は可変出力 | 一致。R19 / R20 の向きも正しい |
 | D2 / D3 B5819W | 1N5819HW (DS30217、同じ SOD-123)。1 = カソード (帯の側) | 一致。D2 は 4AG → コイル、D3 はコイルの還流の向き |
+| D5 / D6 B5819W | 同上 | 一致 (2026-12-22)。カソードが電源側 (2P、4D)、アノードが出力側 (2Q、4R) |
+| D4 PMEG6030ELP | Nexperia のデータシート (SOD-128)。1 = カソード | 一致 (2026-12-22)。カソードが `+12V_RAW`、アノードが `KEY_12V` |
 | D1 SMBJ22CA | 双方向品 (CA) なので向きはない | 問題なし |
 | K1 ACJ1112 | ds_61215_en_cj の 6 ページ目「5. Slim 1 Form C」。図は**裏面視**で、フットプリントは左右を反転してある | 穴の位置・穴径、NC / NO / COM とも一致 |
 | M1 (uaEFI) | uaEFI の基板データ。137 パッドすべてを、重なる位置の信号と比較 | 一致 |

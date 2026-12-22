@@ -8,11 +8,15 @@ C C7 | 10uF | Capacitor_SMD:C_1210_3225Metric |
 C D1 | SMBJ22CA | Diode_SMD:D_SMB | 
 C D2 | B5819W | Diode_SMD:D_SOD-123 | 
 C D3 | B5819W | Diode_SMD:D_SOD-123 | 
+C D4 | PMEG6030ELP | Diode_SMD:D_SOD-128 | 
+C D5 | B5819W | Diode_SMD:D_SOD-123 | 
+C D6 | B5819W | Diode_SMD:D_SOD-123 | 
 C F1 | 10A | hellen-one-common:PAD-1206-PAD | 
 C F2 | 5A | hellen-one-common:PAD-1206-PAD | 
 C F3 | 5A | hellen-one-common:PAD-1206-PAD | 
-C F4 | 7.5A | hellen-one-common:PAD-1206-PAD | 
+C F4 | 3A | hellen-one-common:PAD-1206-PAD | 
 C F5 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | dnp
+C F6 | 5A | hellen-one-common:PAD-1206-PAD | 
 C G1 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
 C G2 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
 C J3 | 43045-0612 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical | 
@@ -77,27 +81,35 @@ P D2.1 | /RELAY_COIL
 P D2.2 | /BATT_FUSED
 P D3.1 | /RELAY_COIL
 P D3.2 | /PWR_CTRL
+P D4.1 | +12V_RAW
+P D4.2 | /KEY_12V
+P D5.1 | /2P
+P D5.2 | /OUT_IAC
+P D6.1 | /4D
+P D6.2 | /OUT_VVT
 P F1.1 | /4AF
 P F1.2 | /KEY_12V
 P F2.1 | /2P
-P F2.2 | +12V_RAW
+P F2.2 | /KEY_12V
 P F3.1 | /4D
-P F3.2 | +12V_RAW
+P F3.2 | /KEY_12V
 P F4.1 | /4AG
 P F4.2 | /BATT_FUSED
-P F5.1 | +12V_RAW
+P F5.1 | /KEY_12V
 P F5.2 | /OPT_12V
+P F6.1 | /KEY_12V
+P F6.2 | /WBO_HTR+
 P G1.1 | Net-(G1-Pad1)
-P G1.10 | +12V_RAW
+P G1.10 | /KEY_12V
 P G1.11 | Net-(G1-Pad1)
 P G1.12 | Net-(G1-Pad12)
 P G1.13 | GND
 P G1.14 | +5VP
-P G1.15 | +12V_RAW
+P G1.15 | /KEY_12V
 P G1.2 | Net-(G1-Pad12)
 P G1.3 | GND
 P G1.4 | +5VP
-P G1.5 | +12V_RAW
+P G1.5 | /KEY_12V
 P G1.6 | Net-(G1-Pad1)
 P G1.7 | Net-(G1-Pad12)
 P G1.8 | GND
@@ -127,7 +139,7 @@ P J4.1 | /EGT+
 P J4.2 | /EGT-
 P J5.1 | unconnected-(J5-Pin_1-Pad1)
 P J5.2 | GND
-P J5.3 | +12V_RAW
+P J5.3 | /KEY_12V
 P J5.4 | unconnected-(J5-Pin_4-Pad4)
 P J6.1 | /WBO_HTR+
 P J6.2 | /WBO_Rtrim
@@ -161,7 +173,7 @@ P JP3.2 | /OUT_AC_FAN
 P JP7.1 | /PWR_CTRL
 P JP7.2 | /OUT_MAIN_RELAY
 P K1.11 | +12V_RAW
-P K1.12 | /KEY_12V
+P K1.12 | unconnected-(K1-Pad12)
 P K1.14 | /BATT_FUSED
 P K1.A1 | /RELAY_COIL
 P K1.A2 | /PWR_CTRL
@@ -227,7 +239,7 @@ P M1.D6 | /IN_PPS1
 P M1.D7 | /CANH
 P M1.D8 | /CANL
 P M1.D9 | /IN_MAP
-P M1.E1 | /WBO_HTR+
+P M1.E1 | unconnected-(M1-+12V_RAW-PadE1)
 P M1.E2 | /WBO_Rtrim
 P M1.E3 | /WBO_HTR-
 P M1.E4 | /WBO_Vs

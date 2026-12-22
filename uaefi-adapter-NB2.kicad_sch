@@ -12063,27 +12063,6 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 208.28)
-			(xy 233.68 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac8b81fc-3106-4be5-af96-b7919eaf654c")
-	)
-	(label "WBO_HTR+"
-		(at 233.68 208.28 180)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "384a1c87-f32a-4aae-873f-561ca92eb976")
-	)
-	(wire
-		(pts
 			(xy 241.3 210.82)
 			(xy 233.68 210.82)
 		)
@@ -14780,82 +14759,6 @@
 		)
 		(uuid "b54434f6-e636-4d2d-b6d6-1a9b9470a095")
 	)
-	(symbol
-		(lib_id "misc:+12V_RAW")
-		(at 68.58 311.15 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dc689fd9-6a5f-4887-98a9-a79decf10052")
-		(property "Reference" "#PWR029"
-			(at 68.58 311.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+12V_RAW"
-			(at 68.58 306.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.15 1.15)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 68.58 311.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 311.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 68.58 311.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "79f05a98-631b-44fb-aaa4-3ed40e7357c4")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR029")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(text "EGT"
 		(exclude_from_sim no)
 		(at 21.59 265.43 0)
@@ -15353,88 +15256,6 @@
 			(type default)
 		)
 		(uuid "da9fae30-bd0a-4f73-bc4e-96b742dbe1c1")
-	)
-	(symbol
-		(lib_id "misc:+12V_RAW")
-		(at 139.7 323.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7eb26f6b-8ab7-4c5f-a89f-1fdbd87ac6cd")
-		(property "Reference" "#PWR?"
-			(at 139.7 323.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+12V_RAW"
-			(at 139.7 318.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.15 1.15)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 323.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 323.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 323.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fb4bc459-1614-4cd6-8903-24bce80f4f90")
-		)
-		(instances
-			(project "LS8"
-				(path "/232a27d4-2884-419b-970b-1c77d5bf38d4"
-					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR013")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "misc:PROTO_AREA")
@@ -16155,7 +15976,7 @@
 	)
 	(symbol
 		(lib_id "misc:Jumper-Pad-Pad")
-		(at 466.09 170.18 180)
+		(at 466.09 139.7 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16165,7 +15986,7 @@
 		(dnp no)
 		(uuid "8a8642c8-1dd0-4780-8f0a-bd731726379d")
 		(property "Reference" "F2"
-			(at 466.09 163.83 0)
+			(at 466.09 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16176,7 +15997,7 @@
 			)
 		)
 		(property "Value" "5A"
-			(at 466.09 166.37 0)
+			(at 466.09 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16186,7 +16007,7 @@
 			)
 		)
 		(property "Footprint" "hellen-one-common:PAD-1206-PAD"
-			(at 466.09 170.18 0)
+			(at 466.09 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16197,7 +16018,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 466.09 170.18 0)
+			(at 466.09 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16208,7 +16029,7 @@
 			)
 		)
 		(property "Description" "2P (ISC valve) 12V supply"
-			(at 466.09 170.18 0)
+			(at 466.09 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16233,19 +16054,8 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 471.17 170.18)
-			(xy 506.73 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5221aab-5d72-4415-9066-0ccc0f3242e9")
-	)
 	(label "2P"
-		(at 506.73 170.18 0)
+		(at 506.73 139.7 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -16256,7 +16066,7 @@
 	)
 	(text "ISC supply"
 		(exclude_from_sim no)
-		(at 533.4 168.91 0)
+		(at 533.4 138.43 0)
 		(effects
 			(font
 				(size 1.45 1.45)
@@ -16268,7 +16078,7 @@
 	)
 	(symbol
 		(lib_id "misc:Jumper-Pad-Pad")
-		(at 466.09 185.42 180)
+		(at 466.09 154.94 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16278,7 +16088,7 @@
 		(dnp no)
 		(uuid "ff27e6d2-1d5c-4a3b-a487-0147c50e47c2")
 		(property "Reference" "F3"
-			(at 466.09 179.07 0)
+			(at 466.09 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16289,7 +16099,7 @@
 			)
 		)
 		(property "Value" "5A"
-			(at 466.09 181.61 0)
+			(at 466.09 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16299,7 +16109,7 @@
 			)
 		)
 		(property "Footprint" "hellen-one-common:PAD-1206-PAD"
-			(at 466.09 185.42 0)
+			(at 466.09 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16310,7 +16120,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 466.09 185.42 0)
+			(at 466.09 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16321,7 +16131,7 @@
 			)
 		)
 		(property "Description" "4D (OCV) 12V supply"
-			(at 466.09 185.42 0)
+			(at 466.09 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16346,19 +16156,8 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 471.17 185.42)
-			(xy 506.73 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f283127c-96b4-4089-835c-3df552562144")
-	)
 	(label "4D"
-		(at 506.73 185.42 0)
+		(at 506.73 154.94 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -16369,7 +16168,7 @@
 	)
 	(text "OCV supply"
 		(exclude_from_sim no)
-		(at 533.4 184.15 0)
+		(at 533.4 153.67 0)
 		(effects
 			(font
 				(size 1.45 1.45)
@@ -16455,7 +16254,7 @@
 				)
 			)
 		)
-		(property "Value" "7.5A"
+		(property "Value" "3A"
 			(at 322.58 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16853,7 +16652,7 @@
 	)
 	(symbol
 		(lib_id "misc:+12V_RAW")
-		(at 454.66 165.1 0)
+		(at 506.73 177.8 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16863,7 +16662,7 @@
 		(dnp no)
 		(uuid "5df2a805-f968-4aad-b343-db1a47808ae4")
 		(property "Reference" "#PWR010"
-			(at 454.66 165.1 0)
+			(at 506.73 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16874,7 +16673,7 @@
 			)
 		)
 		(property "Value" "+12V_RAW"
-			(at 454.66 160.02 0)
+			(at 515.62 177.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16884,7 +16683,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 454.66 165.1 0)
+			(at 506.73 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16895,7 +16694,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 454.66 165.1 0)
+			(at 506.73 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16906,7 +16705,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 454.66 165.1 0)
+			(at 506.73 177.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16940,7 +16739,7 @@
 		)
 		(uuid "943cdc64-9bb4-4a62-a886-f07f6a6f99d6")
 	)
-	(text "Changeover relay"
+	(text "Hold relay"
 		(exclude_from_sim no)
 		(at 370.84 109.22 0)
 		(effects
@@ -16955,7 +16754,7 @@
 	)
 	(text "A8   /   Held supply"
 		(exclude_from_sim no)
-		(at 462.28 154.94 0)
+		(at 462.28 170.18 0)
 		(effects
 			(font
 				(size 1.55 1.55)
@@ -16992,7 +16791,7 @@
 		)
 		(uuid "018de73e-bb68-465a-9d64-03b42f7dbf5e")
 	)
-	(text "K1 released: +12V_RAW comes from 4AF through NC, the same as Hellen NB2."
+	(text "K1 released: A8 runs from 4AF through D4, also without K1, F4 or the ROOM fuse."
 		(exclude_from_sim no)
 		(at 311.15 186.69 0)
 		(effects
@@ -17004,7 +16803,7 @@
 		)
 		(uuid "35ace6d0-e185-498b-9061-d77899d9a23d")
 	)
-	(text "B9 pulls K1 in: +12V_RAW comes from 4AG through NO and stays on after key-off."
+	(text "B9 pulls K1 in: A8 runs from 4AG and stays on after key-off. D4 keeps it out of KEY_12V."
 		(exclude_from_sim no)
 		(at 311.15 194.31 0)
 		(effects
@@ -17016,7 +16815,7 @@
 		)
 		(uuid "0555d61d-9de4-441b-8973-0a139ad53d5d")
 	)
-	(text "D2 blocks a reversed battery. Open JP7 to disable the hold. +12V_RAW feeds A8, 2P, 4D, U2, J5 and G1."
+	(text "D2 blocks a reversed battery. Open JP7 to disable the hold. Only A8 and U2 use +12V_RAW. D5 and D6 return the coil current to 4AF."
 		(exclude_from_sim no)
 		(at 311.15 201.93 0)
 		(effects
@@ -23125,17 +22924,6 @@
 	)
 	(wire
 		(pts
-			(xy 403.86 147.32)
-			(xy 403.86 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17ede2e3-4cba-414c-aa0c-053e36eaebf1")
-	)
-	(wire
-		(pts
 			(xy 411.48 135.89)
 			(xy 411.48 127)
 		)
@@ -23244,72 +23032,6 @@
 		)
 		(uuid "b2fa2dee-babb-4b84-95b0-c4a41ab3c6f2")
 	)
-	(wire
-		(pts
-			(xy 401.32 177.8)
-			(xy 454.66 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e5a2b63-5966-4faa-939b-9e2b19ba9413")
-	)
-	(wire
-		(pts
-			(xy 454.66 165.1)
-			(xy 454.66 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bd74393f-552f-458c-890b-50d720676ca3")
-	)
-	(wire
-		(pts
-			(xy 454.66 170.18)
-			(xy 454.66 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cef1829c-6018-4f00-a974-ea6ccbad00f8")
-	)
-	(wire
-		(pts
-			(xy 454.66 177.8)
-			(xy 454.66 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6cb59b2a-0f1f-4d4d-badc-da2602a52534")
-	)
-	(wire
-		(pts
-			(xy 454.66 170.18)
-			(xy 461.01 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "325624a8-dcbd-44db-ad91-5b3c1bbf5e56")
-	)
-	(wire
-		(pts
-			(xy 454.66 185.42)
-			(xy 461.01 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1466c14e-ff49-4bc0-8160-bedb937a72c2")
-	)
 	(junction
 		(at 411.48 147.32)
 		(diameter 0)
@@ -23321,28 +23043,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "52bb9ee9-3724-424c-b114-c78d1bf8fd21")
-	)
-	(junction
-		(at 454.66 170.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3cafe523-28b4-47e4-8565-4a904fcff5b4")
-	)
-	(junction
-		(at 454.66 177.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "386bb186-d826-43a8-872e-64716e967750")
-	)
-	(label "KEY_12V"
-		(at 403.86 132.08 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9e338269-d79f-4f45-bd81-d1403f4a5bfc")
 	)
 	(label "BATT_FUSED"
 		(at 411.48 127 0)
@@ -23364,7 +23064,7 @@
 		)
 		(uuid "7fb63ef6-ec3f-48b8-a6c4-99930e99f90d")
 	)
-	(text "KEY_12V also feeds K1 NC in block 04"
+	(text "KEY_12V also feeds D4 and the 12 V loads in block 04"
 		(exclude_from_sim no)
 		(at 408.94 62.23 0)
 		(effects
@@ -24210,83 +23910,6 @@
 			(type default)
 		)
 		(uuid "3b3c746c-51dc-4427-a35c-13644041fcca")
-	)
-	(symbol
-		(lib_id "misc:+12V_RAW")
-		(at 106.68 209.55 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1f751389-4e49-4397-89d8-e163e5d8b64a")
-		(property "Reference" "#PWR123"
-			(at 106.68 209.55 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+12V_RAW"
-			(at 106.68 212.45 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.04 1.04)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 106.68 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c88b786d-134c-412f-a76f-404ccfff5600")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR123")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(wire
 		(pts
@@ -25483,6 +25106,690 @@
 			(justify left)
 		)
 		(uuid "df701f99-6d12-4a8b-a945-4cc74f1218a9")
+	)
+	(no_connect
+		(at 403.86 147.32)
+		(uuid "d6533c0e-b636-4918-9a9b-17eeee6c5ba2")
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 381 177.8 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "624a0133-d171-4b9d-8ff7-9551a3df2e9d")
+		(property "Reference" "D4"
+			(at 381 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PMEG6030ELP"
+			(at 381 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-128"
+			(at 381 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG6030ELP.pdf"
+			(at 381 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Feeds +12V_RAW from KEY_12V while K1 is open, blocks the held supply from KEY_12V"
+			(at 381 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2908821"
+			(at 381 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bcb285fd-8b5f-4009-9e5b-b88790ceccf0")
+		)
+		(pin "2"
+			(uuid "fd403dc5-eab2-4126-b7de-625996de6f2f")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 487.68 144.78 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1992142b-648f-4bef-a843-8ec9e23c9563")
+		(property "Reference" "D5"
+			(at 494.03 143.51 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B5819W"
+			(at 495.3 146.05 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 487.68 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 487.68 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Freewheel diode across the ISC coil (2P - 2Q)"
+			(at 487.68 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "083e9608-83d1-4cca-a7fa-b5c3f5ee4ccf")
+		)
+		(pin "2"
+			(uuid "2bb22053-11df-418c-8adc-3234af1429ed")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 471.17 139.7)
+			(xy 487.68 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94440d85-3f0a-4fc9-9794-dbeb5068c8c3")
+	)
+	(wire
+		(pts
+			(xy 487.68 139.7)
+			(xy 506.73 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "624f3632-034f-429f-a404-bf4a46460f6b")
+	)
+	(junction
+		(at 487.68 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4c390cde-5c5a-4cc9-8909-b8d39f52c05e")
+	)
+	(wire
+		(pts
+			(xy 487.68 139.7)
+			(xy 487.68 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01100e47-6085-4424-a49b-0b949aa25903")
+	)
+	(wire
+		(pts
+			(xy 487.68 148.59)
+			(xy 487.68 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87bdd886-550a-4397-bfdd-3526c7b29fce")
+	)
+	(wire
+		(pts
+			(xy 487.68 149.86)
+			(xy 490.22 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75835523-115a-43c0-9ff6-8915171c0304")
+	)
+	(label "OUT_IAC"
+		(at 490.22 149.86 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "99807d9a-0017-42f9-97ce-0962e0d8b404")
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 487.68 160.02 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d6c230d0-2841-4a81-add1-fad8d3b13a60")
+		(property "Reference" "D6"
+			(at 494.03 158.75 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B5819W"
+			(at 495.3 161.29 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 487.68 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 487.68 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Freewheel diode across the OCV coil (4D - 4R)"
+			(at 487.68 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "17117082-e8a1-4dfc-85f7-1bf256195e24")
+		)
+		(pin "2"
+			(uuid "f90113a6-5538-41b1-b911-61ee829c0087")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "D6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 471.17 154.94)
+			(xy 487.68 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f75c2a4a-4232-4325-a140-ef2f2264c6e1")
+	)
+	(wire
+		(pts
+			(xy 487.68 154.94)
+			(xy 506.73 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a14c6995-b74a-4ec8-8319-7d822946e932")
+	)
+	(junction
+		(at 487.68 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7bd6e290-aca5-4e7e-aca6-7480f5b2deef")
+	)
+	(wire
+		(pts
+			(xy 487.68 154.94)
+			(xy 487.68 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "236a060c-161b-4b9c-9af4-f42f41a87fb4")
+	)
+	(wire
+		(pts
+			(xy 487.68 163.83)
+			(xy 487.68 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "758e9a48-f7d6-45c5-8006-7617299340f3")
+	)
+	(wire
+		(pts
+			(xy 487.68 165.1)
+			(xy 490.22 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de27aab9-0cd9-4f2a-838a-79f02de293c4")
+	)
+	(label "OUT_VVT"
+		(at 490.22 165.1 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "8126224a-9a39-4d53-bd8d-d61704fa660b")
+	)
+	(no_connect
+		(at 241.3 208.28)
+		(uuid "582c2997-d1f3-4ff5-a85a-a86619728186")
+	)
+	(symbol
+		(lib_id "misc:Jumper-Pad-Pad")
+		(at 447.04 344.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4fd88ebb-b8ac-492c-ae75-70bd511f6447")
+		(property "Reference" "F6"
+			(at 447.04 337.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "5A"
+			(at 447.04 340.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:PAD-1206-PAD"
+			(at 447.04 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 447.04 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LSU 4.9 heater 12V supply"
+			(at 447.04 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4df21763-524e-4d8d-8a0b-ca02a0be054c")
+		)
+		(pin "2"
+			(uuid "cdf04a94-5ff1-4e09-846c-0aa103da7682")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "F6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 433.07 344.17)
+			(xy 441.96 344.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd90ecda-13b8-47ff-a81e-abc721b036f5")
+	)
+	(wire
+		(pts
+			(xy 452.12 344.17)
+			(xy 453.39 344.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02f09554-23dc-443e-ae5d-43fd3d19309a")
+	)
+	(label "KEY_12V"
+		(at 433.07 344.17 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "b5bd00c1-160f-4a6b-868c-fbc5186291b7")
+	)
+	(label "WBO_HTR+"
+		(at 453.39 344.17 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "4c9a1710-ccca-4e7d-b647-a9e7423c5a57")
+	)
+	(label "KEY_12V"
+		(at 68.58 311.15 90)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "df47034c-2250-41ae-98f0-180366864170")
+	)
+	(label "KEY_12V"
+		(at 139.7 323.85 90)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "08eaf992-90f9-4379-b300-6b3d8edb3137")
+	)
+	(label "KEY_12V"
+		(at 106.68 209.55 180)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify right bottom)
+		)
+		(uuid "c9697c21-5efd-440d-baea-dc6d8d38ab8d")
+	)
+	(text "4AF   /   Loads that follow the key"
+		(exclude_from_sim no)
+		(at 462.28 124.46 0)
+		(effects
+			(font
+				(size 1.55 1.55)
+				(bold yes)
+				(color 0 98 109 1)
+			)
+			(justify left)
+		)
+		(uuid "e61aa93f-eadc-4af4-bf59-e5ca3eafbc32")
+	)
+	(wire
+		(pts
+			(xy 445.77 139.7)
+			(xy 454.66 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "063fa5b2-b9dc-4ce0-b7c2-c684e140a6e4")
+	)
+	(wire
+		(pts
+			(xy 454.66 139.7)
+			(xy 461.01 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "233c4fa7-9e58-414c-8b57-f6c667d32222")
+	)
+	(wire
+		(pts
+			(xy 454.66 139.7)
+			(xy 454.66 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc22619e-e8fe-48c3-99dd-e3cf9880294c")
+	)
+	(wire
+		(pts
+			(xy 454.66 154.94)
+			(xy 461.01 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c56dadc-de6f-4e8e-aa49-2d25c15026ee")
+	)
+	(junction
+		(at 454.66 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2ad885ef-19f2-41ff-931d-a1636a33f256")
+	)
+	(label "KEY_12V"
+		(at 445.77 139.7 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "fcf77739-961d-40d5-85ed-9118e2576f19")
+	)
+	(wire
+		(pts
+			(xy 363.22 177.8)
+			(xy 377.19 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3aaaad27-b518-496b-b17f-5fa4b4aba2b3")
+	)
+	(wire
+		(pts
+			(xy 384.81 177.8)
+			(xy 401.32 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ffe3cd5-77aa-4edf-8374-7a6ecb7f70b2")
+	)
+	(wire
+		(pts
+			(xy 401.32 177.8)
+			(xy 506.73 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dad10956-8521-4cf5-a3d6-10780ce88d4e")
+	)
+	(junction
+		(at 401.32 177.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6abf3d73-017b-4e91-9674-1d52d513a83d")
+	)
+	(label "KEY_12V"
+		(at 363.22 177.8 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "fa81bfef-ccf9-4327-94cf-899d6bc109b7")
+	)
+	(text "uaEFI A8 and U2"
+		(exclude_from_sim no)
+		(at 533.4 176.53 0)
+		(effects
+			(font
+				(size 1.45 1.45)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "58c83e03-5f9a-4f5f-84fe-785e449741f5")
 	)
 	(sheet_instances
 		(path "/"
