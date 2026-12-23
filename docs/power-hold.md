@@ -34,7 +34,7 @@ P1 4AF ─[F1 10A]─ KEY_12V ─┬─[JP1]─ IN_VIGN ─ uaEFI A7 (キー検�
                             ├─[F3 5A]─ 4D (OCV)   ← D6 がコイルの両端 (4D - 4R)
                             ├─[F6 5A]─ J6 の 1 番 (LSU 4.9 のヒータ+)
                             ├─[F7 5A]─ J3 の 4 番 (CAN コネクタの +12V)
-                            ├─ J5 / G1 / [F5 未実装]─ 5V・5W
+                            ├─ J5 / G1 / [F5 未実装]─ 1A・1B
                             └─[D4]─┐
 P1 4AG ─[F4 3A]─ BATT_FUSED ─┬─ K1 NO (14) ─ COM (11) ─┴─ +12V_RAW ─ uaEFI A8、U2
  (常時 12V、10A ROOM)        ├─[D1 TVS]─ GND

@@ -304,7 +304,7 @@
 
 上記以外の P1 のピンには、回路図でノーコネクトフラグを付けている。
 
-**グループ 5 (オプションポート) の 18 極は、2026-12-21 に追加した**。端子ごとのネットは [circuits.md](circuits.md#オプションポートと-usb-c) の表にある。
+**グループ 1 (オプションポート) の 19 極を使っている** (2026-12-21 にグループ 5 へ追加し、2026-12-23 にグループ 1 へ移した。グループ 5 は全極が未接続)。端子ごとのネットは [circuits.md](circuits.md#オプションポートと-usb-c) の表にある。
 
 ### 追加した部品
 
@@ -359,9 +359,9 @@
 | J7 | misc:USB_C | USB_C | `kicad6-libraries:USB_C` | 実装 | A4/A9/B4/B9=`/USB_VBUS`, A6/B6=`/USB_D+`, A7/B7=`/USB_D-`, A5=`Net-(J7-CC1)`, B5=`Net-(J7-CC2)`, A1/A12/B1/B12/S1=`GND`, A8/B8=未接続 | USB-C (2026-12-21。uaEFI の J9 と同じ部品。右辺に固定) |
 | R23 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC1)`, 2=`GND` | USB-C の CC1 プルダウン |
 | R24 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC2)`, 2=`GND` | USB-C の CC2 プルダウン |
-| F5 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 未実装 (DNP) | 1=`/KEY_12V`, 2=`/OPT_12V` | オプションポートの 12V (5V / 5W)。使うときにヒューズかリンクを付ける |
-| R25 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BUTTON3` | 5C のプルアップ (GND に落とすスイッチをつなぐとき) |
-| R26 | Device:R | 2.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_PPS2` | 5M のプルアップ (温度センサや GND に落とすスイッチをつなぐとき) |
+| F5 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 未実装 (DNP) | 1=`/KEY_12V`, 2=`/OPT_12V` | オプションポートの 12V (1A / 1B)。使うときにヒューズかリンクを付ける |
+| R25 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BUTTON3` | 1O のプルアップ (GND に落とすスイッチをつなぐとき) |
+| R26 | Device:R | 2.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_PPS2` | 1Q のプルアップ (温度センサや GND に落とすスイッチをつなぐとき) |
 | JP7 | Jumper:SolderJumper_2_Bridged | SolderJumper_2_Bridged | `Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm` | 実装 (標準で短絡、BOM 対象外) | 1=`/PWR_CTRL`, 2=`/OUT_MAIN_RELAY` | uaEFI B9 で保持。切るとキー連動だけ |
 
 ### テンプレートから変えた箇所

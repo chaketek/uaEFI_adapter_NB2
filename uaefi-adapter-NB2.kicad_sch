@@ -11256,7 +11256,7 @@
 		)
 		(uuid "8473e5e0-29f0-4595-bd75-1931bb734ff4")
 	)
-	(text "Group 1 unused   /   Group 5 options port"
+	(text "Group 1 options port   /   Group 5 unused"
 		(exclude_from_sim no)
 		(at 21.59 147.32 0)
 		(effects
@@ -11268,94 +11268,6 @@
 			(justify left)
 		)
 		(uuid "4aa73073-4c8a-43ba-9e5b-9f257d311ae0")
-	)
-	(no_connect
-		(at 39.37 180.34)
-		(uuid "9539b222-4ce6-4fb8-99fb-468733d5a354")
-	)
-	(no_connect
-		(at 46.99 180.34)
-		(uuid "d4d6e405-1920-48e8-a1a3-6c2c4b734de0")
-	)
-	(no_connect
-		(at 62.23 180.34)
-		(uuid "45a21635-c17e-4f14-a87d-c81cbacaaa5c")
-	)
-	(no_connect
-		(at 69.85 180.34)
-		(uuid "c96fd2d5-060a-41eb-89e0-a5bf68001399")
-	)
-	(no_connect
-		(at 77.47 180.34)
-		(uuid "6f3d0f4f-ea98-4212-bec7-55a1053d1325")
-	)
-	(no_connect
-		(at 85.09 180.34)
-		(uuid "9a48f269-e7c5-4872-bc03-c2e83cb3579e")
-	)
-	(no_connect
-		(at 92.71 180.34)
-		(uuid "954ab499-5fee-4fcc-8fa2-180f29fe942a")
-	)
-	(no_connect
-		(at 36.83 182.88)
-		(uuid "2cc25188-ec00-4de4-ae59-f6f6cddae499")
-	)
-	(no_connect
-		(at 44.45 182.88)
-		(uuid "24e639d3-f2f0-4a45-bbe2-b75e3edcd78b")
-	)
-	(no_connect
-		(at 52.07 182.88)
-		(uuid "b7751586-0645-4e71-8b92-c506407b5e66")
-	)
-	(no_connect
-		(at 59.69 182.88)
-		(uuid "a2275b83-34c4-459a-8592-8e65c7f041de")
-	)
-	(no_connect
-		(at 67.31 182.88)
-		(uuid "42165fee-b13b-4713-8d8b-87184524a37f")
-	)
-	(no_connect
-		(at 74.93 182.88)
-		(uuid "0c69b5ae-9d95-443f-927b-5b1eadca530c")
-	)
-	(no_connect
-		(at 82.55 182.88)
-		(uuid "a7cfbee9-9b67-4552-ba6f-929bda751ad6")
-	)
-	(no_connect
-		(at 90.17 182.88)
-		(uuid "b85faa5d-737f-4451-98de-153c71bb84fe")
-	)
-	(no_connect
-		(at 34.29 185.42)
-		(uuid "7d99d127-6cc8-45f5-aca0-d381d292b953")
-	)
-	(no_connect
-		(at 41.91 185.42)
-		(uuid "99be8011-594f-470a-83c4-88fa9c430a1f")
-	)
-	(no_connect
-		(at 49.53 185.42)
-		(uuid "4ee5274c-07eb-4b6a-8071-80ed2dc70f74")
-	)
-	(no_connect
-		(at 57.15 185.42)
-		(uuid "4a751c00-c7ee-423b-8b0e-39a661453c72")
-	)
-	(no_connect
-		(at 64.77 185.42)
-		(uuid "cc48898c-344a-4d99-a432-44bf476482d0")
-	)
-	(no_connect
-		(at 80.01 185.42)
-		(uuid "9e99e4b2-090d-456f-b858-4ce5870b28dd")
-	)
-	(no_connect
-		(at 87.63 185.42)
-		(uuid "774ea6e1-9fca-466a-b492-e3921ab1df73")
 	)
 	(no_connect
 		(at 142.24 180.34)
@@ -11397,7 +11309,7 @@
 		(at 172.72 185.42)
 		(uuid "495fe455-66a4-433b-9472-c2749cb011b8")
 	)
-	(text "Group 1 is open.   Group 5 follows the Hellen NB2 options port."
+	(text "Group 5 is open.   1A-1C and 1V-1X take the larger contacts."
 		(exclude_from_sim no)
 		(at 21.59 204.47 0)
 		(effects
@@ -23085,701 +22997,6 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 185.42) (xy 109.22 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aeb3d0f2-9aa2-4c15-93af-98d6aa7a5b91")
-	)
-	(label "IN_AUX3"
-		(at 109.22 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "c51e2272-408f-4d04-ba8b-a108a4b697f4")
-	)
-	(wire
-		(pts
-			(xy 114.3 180.34) (xy 114.3 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "598fdf3d-c92d-43c9-8f1b-db217e0c73f3")
-	)
-	(label "IN_BUTTON3"
-		(at 114.3 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "5e80e758-80f9-4737-82f1-8633daa270f8")
-	)
-	(wire
-		(pts
-			(xy 119.38 182.88) (xy 119.38 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0e7c7d7-d728-4a27-b49b-7f395ebc8592")
-	)
-	(label "OUT_DC2+"
-		(at 119.38 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "61bfc6e8-8afd-46e4-a72c-b34000a65528")
-	)
-	(wire
-		(pts
-			(xy 121.92 180.34) (xy 121.92 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "88011922-6348-4dbf-bba9-4dac0679f842")
-	)
-	(label "OUT_DC2-"
-		(at 121.92 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "301a6e65-da88-4c67-bbe9-8f4403271ef1")
-	)
-	(wire
-		(pts
-			(xy 129.54 180.34) (xy 129.54 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0f839ca4-d5c8-44fe-83b0-dd80f483be33")
-	)
-	(label "OUT_IGN3"
-		(at 129.54 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "a80c647f-ba78-4003-94f6-cc21ed3f45a9")
-	)
-	(wire
-		(pts
-			(xy 132.08 185.42) (xy 132.08 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1c0d9c71-b3fd-471e-a616-69ed5830e59c")
-	)
-	(label "OUT_IGN4"
-		(at 132.08 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "d89db1a7-184b-42a2-ba1e-63f46592055f")
-	)
-	(wire
-		(pts
-			(xy 137.16 185.42) (xy 137.16 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ee6dd50-a6dc-4dbe-9ff1-40864d37146f")
-	)
-	(label "IN_PPS2"
-		(at 137.16 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "2e95febf-8301-466d-b969-b2f37169882c")
-	)
-	(wire
-		(pts
-			(xy 139.7 182.88) (xy 139.7 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3231f6a-ff09-4106-bba3-05c88c20cb11")
-	)
-	(label "IN_TPS2"
-		(at 139.7 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "4651b24f-3da0-42af-ad74-9f69c8e2111c")
-	)
-	(wire
-		(pts
-			(xy 144.78 185.42) (xy 144.78 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b187b6e6-be94-4d6a-a612-3c6640dea3dd")
-	)
-	(label "IN_PPS1"
-		(at 144.78 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "c0009add-edc9-4630-af1c-2c0dae00c522")
-	)
-	(wire
-		(pts
-			(xy 157.48 185.42) (xy 157.48 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a924ce59-df80-46ba-baf4-bedb672475e5")
-	)
-	(label "OPT_12V"
-		(at 157.48 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "36db4a4c-f568-4fe5-b33a-9e8321a6db55")
-	)
-	(wire
-		(pts
-			(xy 160.02 182.88) (xy 160.02 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1b416d0-9f9f-4114-bf94-eeb3447c794c")
-	)
-	(label "OPT_12V"
-		(at 160.02 190.5 270)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "7e1761e1-049f-4b18-8c48-77cdcffd0bdc")
-	)
-	(wire
-		(pts
-			(xy 124.46 185.42) (xy 124.46 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f5948b45-aa9c-466f-a486-71b0f5f1bc7a")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 124.46 190.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f86c24af-624b-435a-a874-5029c4062df3")
-		(property "Reference" "#PWR118"
-			(at 124.46 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 123.698 196.85 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.04 1.04)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 124.46 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 124.46 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 124.46 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "27e13ac0-af4b-4bdb-9da2-abe5cc2d34c8")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR118")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 162.56 180.34) (xy 162.56 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf278f30-33ca-4732-9587-a5490e25c069")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 162.56 190.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aee5f463-dba1-447f-bffd-45a4af6b22ec")
-		(property "Reference" "#PWR119"
-			(at 162.56 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 161.798 196.85 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.04 1.04)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 162.56 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 162.56 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2492f597-f61a-43bc-a6af-0da7fb40879d")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR119")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 152.4 182.88) (xy 152.4 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c302859-c005-4381-b570-24476e884d2c")
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 152.4 190.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7c747de9-981d-4662-ba33-e9c52179ab3b")
-		(property "Reference" "#PWR120"
-			(at 152.4 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 151.638 196.85 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.04 1.04)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a80ab049-c0bc-4a4b-8743-0061b9b3382f")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR120")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 154.94 180.34) (xy 154.94 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4aaeeeca-08aa-4c7d-b07f-25fa471ce3e2")
-	)
-	(wire
-		(pts
-			(xy 134.62 182.88) (xy 134.62 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d88dc594-185e-40ef-b77b-c7b0ac78bd44")
-	)
-	(symbol
-		(lib_id "power:+5VP")
-		(at 134.62 190.5 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6480fb75-a068-4a83-9c58-2c7e93caf4d6")
-		(property "Reference" "#PWR121"
-			(at 134.62 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5VP"
-			(at 133.858 196.85 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.04 1.04)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 134.62 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 134.62 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 134.62 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "36b3cc38-4744-45a1-8268-5cf8e46144a2")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR121")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 147.32 182.88) (xy 147.32 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bdffe84d-e6cc-4a1c-a671-4044d5909f6a")
-	)
-	(symbol
-		(lib_id "power:+5VP")
-		(at 147.32 190.5 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "caba4f29-48f3-4920-8135-c929b132cf7b")
-		(property "Reference" "#PWR122"
-			(at 147.32 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5VP"
-			(at 146.558 196.85 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.04 1.04)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 147.32 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 147.32 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 147.32 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4c3b00c1-471e-49bb-af9d-aa68d962eb88")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR122")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 149.86 180.34) (xy 149.86 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eabff3cc-d8ab-4b6d-ad2e-1f645877b3d8")
-	)
-	(wire
-		(pts
-			(xy 152.4 190.5) (xy 154.94 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e48f8f45-9e19-4c49-a86e-f925f2753253")
-	)
-	(wire
-		(pts
-			(xy 147.32 190.5) (xy 149.86 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b3c746c-51dc-4427-a35c-13644041fcca")
-	)
-	(wire
-		(pts
 			(xy 106.68 209.55) (xy 109.22 209.55)
 		)
 		(stroke
@@ -23842,7 +23059,7 @@
 				)
 			)
 		)
-		(property "Description" "Options port 12V on 5V and 5W (fit a fuse or link when used)"
+		(property "Description" "Options port 12V on 1A and 1B (fit a fuse or link when used)"
 			(at 114.3 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -24029,7 +23246,7 @@
 				)
 			)
 		)
-		(property "Description" "5C pull-up (fit for a switch to GND)"
+		(property "Description" "1O pull-up (fit for a switch to GND)"
 			(at 140.97 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -24216,7 +23433,7 @@
 				)
 			)
 		)
-		(property "Description" "5M pull-up (fit for a temperature sensor or a switch to GND)"
+		(property "Description" "1Q pull-up (fit for a temperature sensor or a switch to GND)"
 			(at 168.91 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -25995,6 +25212,790 @@
 			(justify left bottom)
 		)
 		(uuid "eb2c1285-433f-5615-9924-cfca91e7edf5")
+	)
+	(wire
+		(pts
+			(xy 34.29 185.42) (xy 34.29 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00b7d2f7-8e4d-5316-9d09-83442e26cba1")
+	)
+	(label "OPT_12V"
+		(at 34.29 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "36db4a4c-f568-4fe5-b33a-9e8321a6db55")
+	)
+	(wire
+		(pts
+			(xy 36.83 182.88) (xy 36.83 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cedd60c3-afa8-532c-897f-d818c33a043e")
+	)
+	(label "OPT_12V"
+		(at 36.83 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "7e1761e1-049f-4b18-8c48-77cdcffd0bdc")
+	)
+	(wire
+		(pts
+			(xy 39.37 180.34) (xy 39.37 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a2d22e2-9a57-59f5-9ee9-22425e15dd4f")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 39.37 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f86c24af-624b-435a-a874-5029c4062df3")
+		(property "Reference" "#PWR118"
+			(at 39.37 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 38.608 196.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.04 1.04)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 39.37 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 39.37 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 39.37 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "27e13ac0-af4b-4bdb-9da2-abe5cc2d34c8")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR118")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 185.42) (xy 41.91 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9b9959a-771f-571b-8322-7bbcb0c12d56")
+	)
+	(label "OUT_IGN3"
+		(at 41.91 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "a80c647f-ba78-4003-94f6-cc21ed3f45a9")
+	)
+	(wire
+		(pts
+			(xy 49.53 185.42) (xy 49.53 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ded89242-8f46-5701-a45f-5f70eed7d9f7")
+	)
+	(label "OUT_IGN4"
+		(at 49.53 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "d89db1a7-184b-42a2-ba1e-63f46592055f")
+	)
+	(wire
+		(pts
+			(xy 57.15 185.42) (xy 57.15 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8269735e-71fc-5afc-a878-cc6ef2974b3c")
+	)
+	(wire
+		(pts
+			(xy 59.69 182.88) (xy 59.69 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a0a4643-7c7a-54a3-b17c-f9537664a94e")
+	)
+	(symbol
+		(lib_id "power:+5VP")
+		(at 59.69 190.5 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6480fb75-a068-4a83-9c58-2c7e93caf4d6")
+		(property "Reference" "#PWR121"
+			(at 59.69 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5VP"
+			(at 58.928 196.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.04 1.04)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 59.69 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "36b3cc38-4744-45a1-8268-5cf8e46144a2")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 62.23 180.34) (xy 62.23 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb26e013-9142-5593-985c-ba2977ce5086")
+	)
+	(wire
+		(pts
+			(xy 64.77 185.42) (xy 64.77 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42b66d4f-f54d-5dd2-b359-cf7f5aecf73e")
+	)
+	(label "IN_AUX3"
+		(at 64.77 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "c51e2272-408f-4d04-ba8b-a108a4b697f4")
+	)
+	(wire
+		(pts
+			(xy 67.31 182.88) (xy 67.31 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "303647ae-f1d0-5d15-864d-6711fd672601")
+	)
+	(label "IN_TPS2"
+		(at 67.31 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "4651b24f-3da0-42af-ad74-9f69c8e2111c")
+	)
+	(wire
+		(pts
+			(xy 69.85 180.34) (xy 69.85 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04ea1f89-6c92-5003-ad12-9a4a8ce4792d")
+	)
+	(label "IN_BUTTON3"
+		(at 69.85 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "5e80e758-80f9-4737-82f1-8633daa270f8")
+	)
+	(wire
+		(pts
+			(xy 74.93 182.88) (xy 74.93 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2d60ef1-9723-5b72-80ce-53de22aff70b")
+	)
+	(label "IN_PPS2"
+		(at 74.93 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "2e95febf-8301-466d-b969-b2f37169882c")
+	)
+	(wire
+		(pts
+			(xy 77.47 180.34) (xy 77.47 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c02ec633-0ca4-53f3-bf99-2b2c49a5bada")
+	)
+	(label "IN_PPS1"
+		(at 77.47 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "c0009add-edc9-4630-af1c-2c0dae00c522")
+	)
+	(wire
+		(pts
+			(xy 80.01 185.42) (xy 80.01 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4203c45e-0988-58c2-ab37-c6f99b0b34d8")
+	)
+	(wire
+		(pts
+			(xy 82.55 182.88) (xy 82.55 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbe0d457-be9c-5a23-99f4-077c3f36d2d5")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 82.55 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c747de9-981d-4662-ba33-e9c52179ab3b")
+		(property "Reference" "#PWR120"
+			(at 82.55 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 81.788 196.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.04 1.04)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 82.55 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 82.55 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 82.55 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a80ab049-c0bc-4a4b-8743-0061b9b3382f")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR120")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 85.09 180.34) (xy 85.09 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cb5193b-4461-5085-af95-e3222d05a4e3")
+	)
+	(wire
+		(pts
+			(xy 87.63 185.42) (xy 87.63 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "767159c4-d914-5188-b6e1-8398bbdab9f7")
+	)
+	(label "OUT_DC2-"
+		(at 87.63 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "301a6e65-da88-4c67-bbe9-8f4403271ef1")
+	)
+	(wire
+		(pts
+			(xy 90.17 182.88) (xy 90.17 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7dce3257-39ea-5b14-8929-ec3fcb6c6cf0")
+	)
+	(label "OUT_DC2+"
+		(at 90.17 190.5 270)
+		(effects
+			(font
+				(size 1.13 1.13)
+			)
+			(justify right bottom)
+		)
+		(uuid "61bfc6e8-8afd-46e4-a72c-b34000a65528")
+	)
+	(wire
+		(pts
+			(xy 92.71 180.34) (xy 92.71 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1bc9aa6-8ab1-557c-9b12-2d9984cdede7")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 92.71 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aee5f463-dba1-447f-bffd-45a4af6b22ec")
+		(property "Reference" "#PWR119"
+			(at 92.71 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 91.948 196.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.04 1.04)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 92.71 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 92.71 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 92.71 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2492f597-f61a-43bc-a6af-0da7fb40879d")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR119")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 57.15 190.5) (xy 59.69 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbb9f2ba-520e-56fd-bcd1-c6db6c263536")
+	)
+	(wire
+		(pts
+			(xy 59.69 190.5) (xy 62.23 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ce77fc3-4c54-54cb-a6c6-8ec799f10cb1")
+	)
+	(wire
+		(pts
+			(xy 80.01 190.5) (xy 82.55 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "927bd636-e24c-5aa5-b0fc-b7531c43c476")
+	)
+	(wire
+		(pts
+			(xy 82.55 190.5) (xy 85.09 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "914f3fb7-ab38-5c20-9b79-38ae0245a078")
+	)
+	(junction
+		(at 59.69 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6108389f-2b35-58f3-942b-f4ff879944c7")
+	)
+	(junction
+		(at 82.55 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0ef0614d-6238-5f7a-a3fc-37173f65a76c")
+	)
+	(no_connect
+		(at 46.99 180.34)
+		(uuid "9539b222-4ce6-4fb8-99fb-468733d5a354")
+	)
+	(no_connect
+		(at 44.45 182.88)
+		(uuid "d4d6e405-1920-48e8-a1a3-6c2c4b734de0")
+	)
+	(no_connect
+		(at 52.07 182.88)
+		(uuid "45a21635-c17e-4f14-a87d-c81cbacaaa5c")
+	)
+	(no_connect
+		(at 114.3 180.34)
+		(uuid "c96fd2d5-060a-41eb-89e0-a5bf68001399")
+	)
+	(no_connect
+		(at 121.92 180.34)
+		(uuid "6f3d0f4f-ea98-4212-bec7-55a1053d1325")
+	)
+	(no_connect
+		(at 129.54 180.34)
+		(uuid "9a48f269-e7c5-4872-bc03-c2e83cb3579e")
+	)
+	(no_connect
+		(at 142.24 180.34)
+		(uuid "954ab499-5fee-4fcc-8fa2-180f29fe942a")
+	)
+	(no_connect
+		(at 149.86 180.34)
+		(uuid "2cc25188-ec00-4de4-ae59-f6f6cddae499")
+	)
+	(no_connect
+		(at 154.94 180.34)
+		(uuid "24e639d3-f2f0-4a45-bbe2-b75e3edcd78b")
+	)
+	(no_connect
+		(at 162.56 180.34)
+		(uuid "b7751586-0645-4e71-8b92-c506407b5e66")
+	)
+	(no_connect
+		(at 170.18 180.34)
+		(uuid "a2275b83-34c4-459a-8592-8e65c7f041de")
+	)
+	(no_connect
+		(at 177.8 180.34)
+		(uuid "42165fee-b13b-4713-8d8b-87184524a37f")
+	)
+	(no_connect
+		(at 111.76 182.88)
+		(uuid "0c69b5ae-9d95-443f-927b-5b1eadca530c")
+	)
+	(no_connect
+		(at 119.38 182.88)
+		(uuid "a7cfbee9-9b67-4552-ba6f-929bda751ad6")
+	)
+	(no_connect
+		(at 127 182.88)
+		(uuid "b85faa5d-737f-4451-98de-153c71bb84fe")
+	)
+	(no_connect
+		(at 134.62 182.88)
+		(uuid "7d99d127-6cc8-45f5-aca0-d381d292b953")
+	)
+	(no_connect
+		(at 139.7 182.88)
+		(uuid "99be8011-594f-470a-83c4-88fa9c430a1f")
+	)
+	(no_connect
+		(at 147.32 182.88)
+		(uuid "4ee5274c-07eb-4b6a-8071-80ed2dc70f74")
+	)
+	(no_connect
+		(at 152.4 182.88)
+		(uuid "4a751c00-c7ee-423b-8b0e-39a661453c72")
+	)
+	(no_connect
+		(at 160.02 182.88)
+		(uuid "cc48898c-344a-4d99-a432-44bf476482d0")
+	)
+	(no_connect
+		(at 167.64 182.88)
+		(uuid "9e99e4b2-090d-456f-b858-4ce5870b28dd")
+	)
+	(no_connect
+		(at 175.26 182.88)
+		(uuid "774ea6e1-9fca-466a-b492-e3921ab1df73")
+	)
+	(no_connect
+		(at 109.22 185.42)
+		(uuid "9ec1a1c8-1d3e-5261-a3a4-5ff52e553f9e")
+	)
+	(no_connect
+		(at 116.84 185.42)
+		(uuid "65bf5e34-f4cd-5bdc-960b-fb49e78dbf9b")
+	)
+	(no_connect
+		(at 124.46 185.42)
+		(uuid "f00923e7-b1a7-555f-8f00-ef7d69693eb9")
+	)
+	(no_connect
+		(at 132.08 185.42)
+		(uuid "0d18151b-db04-5b5e-ae8e-fb7ef7e47372")
+	)
+	(no_connect
+		(at 137.16 185.42)
+		(uuid "b4d8c9a5-5e96-5d27-b2d6-e23c7819a9c8")
+	)
+	(no_connect
+		(at 144.78 185.42)
+		(uuid "b5af7c36-c1fb-5406-804b-6558a5ffdb9e")
+	)
+	(no_connect
+		(at 157.48 185.42)
+		(uuid "25414fc8-858c-5bc4-8e66-608d61d604d6")
+	)
+	(no_connect
+		(at 165.1 185.42)
+		(uuid "bfc4c438-61f6-5179-bfd6-e60d95c53b9a")
+	)
+	(no_connect
+		(at 172.72 185.42)
+		(uuid "892e0598-f9dc-5610-a787-064267b21d42")
 	)
 	(sheet_instances
 		(path "/"

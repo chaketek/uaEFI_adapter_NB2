@@ -219,8 +219,8 @@ LCSC 番号は、部品を買うときの手がかりとして載せた。JLCPCB
 | R5 | 1k | `hellen-one-common:R0805` | 実装 (2026-12-22 に決定) | C17513 | Basic | A/C 要求のプルアップ |
 | R4 | 1k | `hellen-one-common:R0805` | DNP | (載せるなら C17513) | Basic | ブレーキのプルアップ。JDM は 12V が入る方式なので不要 |
 | R7 | TBD | `hellen-one-common:R0805` | DNP | - | - | MAF のプルダウン。値が未定 |
-| R25 | 1k | `hellen-one-common:R0805` | DNP | (C17513) | Basic | 5C のプルアップ |
-| R26 | 2.7k | `hellen-one-common:R0805` | DNP | (C17530、在庫 145 万) | Basic | 5M のプルアップ |
+| R25 | 1k | `hellen-one-common:R0805` | DNP | (C17513) | Basic | 1O のプルアップ |
+| R26 | 2.7k | `hellen-one-common:R0805` | DNP | (C17530、在庫 145 万) | Basic | 1Q のプルアップ |
 | G1、G2 | PROTO_AREA | `kicad6-libraries:PROTO_AREA` | 部品なし | - | - | プロトエリア |
 | JP7 | SolderJumper_2_Bridged | `Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm` | 部品なし | - | - | 銅箔で短絡ずみ。BOM と位置ファイルの対象外 |
 | P3、P4、P8、P30、P32 | Pad | `kicad6-libraries:PAD-TH` | 部品なし | - | - | テストパッド |
