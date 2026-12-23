@@ -33,6 +33,7 @@ P1 4AF ─[F1 10A]─ KEY_12V ─┬─[JP1]─ IN_VIGN ─ uaEFI A7 (キー検�
  (メインリレー出力)         ├─[F2 5A]─ 2P (ISC)   ← D5 がコイルの両端 (2P - 2Q)
                             ├─[F3 5A]─ 4D (OCV)   ← D6 がコイルの両端 (4D - 4R)
                             ├─[F6 5A]─ J6 の 1 番 (LSU 4.9 のヒータ+)
+                            ├─[F7 5A]─ J3 の 4 番 (CAN コネクタの +12V)
                             ├─ J5 / G1 / [F5 未実装]─ 5V・5W
                             └─[D4]─┐
 P1 4AG ─[F4 3A]─ BATT_FUSED ─┬─ K1 NO (14) ─ COM (11) ─┴─ +12V_RAW ─ uaEFI A8、U2
@@ -148,9 +149,9 @@ ECU の外で 12V を取っている負荷も、uaEFI の出力に A8 側へ戻�
 | D4 | PMEG6030ELP (Nexperia、SOD-128、60 V 3 A、低漏れ、LCSC C2908821) | 4AF から A8 への合流 |
 | D5、D6 | B5819W (SOD-123) | ISC / OCV のコイルの還流 |
 | D2、D3 | B5819W (SOD-123) | K1 のコイルの直列 / 還流 |
-| F1 | 10A | 4AF の入力。最大は ISC 1.3 + OCV 1.9 + LSU 2.7 + ECU 0.5 = 約 6.4 A の見込み |
+| F1 | 10A | 4AF の入力。最大は ISC 1.3 + OCV 1.9 + LSU 2.7 + ECU 0.5 = 約 6.4 A の見込み。J3 と J5 につなぐ機器の分は、これに足す |
 | F4 | 3A | 4AG の入力 |
-| F2、F3、F6 | 5A | ISC、OCV、LSU のヒータ |
+| F2、F3、F6、F7 | 5A | ISC、OCV、LSU のヒータ、J3 (CAN コネクタ) の +12V |
 | D1 | SMBJ22CA | 4AG 側の TVS |
 | JP7 | はんだジャンパ (標準で短絡) | B9 とコイルの間。切ると保持なし |
 

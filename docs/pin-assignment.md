@@ -248,7 +248,7 @@
 
 | クラス | 配線幅 | 最小幅 (DRC) | クリアランス | ビア (径/穴) | ネット |
 |---|---|---|---|---|---|
-| POWER | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `+12V_RAW`, `/4AF`, `/2P`, `/4D`, `/KEY_12V`, `/4AG`, `/BATT_FUSED`, `/OPT_12V` |
+| POWER | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `+12V_RAW`, `/4AF`, `/2P`, `/4D`, `/KEY_12V`, `/4AG`, `/BATT_FUSED`, `/OPT_12V`, `/CAN_12V` |
 | GND | 1.50 mm | 1.00 mm | 0.20 mm | 1.0 / 0.5 mm | `GND` |
 | WBO_HTR | 1.00 mm | 0.80 mm | 0.20 mm | 0.8 / 0.4 mm | `/WBO_HTR+`, `/WBO_HTR-` |
 | DC_OUT | 1.00 mm | 0.80 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_DC2+`, `/OUT_DC2-` (2026-12-21 に追加) |
@@ -355,6 +355,7 @@
 | D5 | Device:D_Schottky | B5819W | `Diode_SMD:D_SOD-123` | 実装 | K=`/2P`, A=`/OUT_IAC` | ISC のコイルの還流 (2026-12-22) |
 | D6 | Device:D_Schottky | B5819W | `Diode_SMD:D_SOD-123` | 実装 | K=`/4D`, A=`/OUT_VVT` | OCV のコイルの還流 (2026-12-22) |
 | F6 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/KEY_12V`, 2=`/WBO_HTR+` | LSU 4.9 のヒータの 12V (2026-12-22)。M1 の E1 は未接続 |
+| F7 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/KEY_12V`, 2=`/CAN_12V` | J3 (CAN コネクタ) の 4 番の 12V (2026-12-23) |
 | J7 | misc:USB_C | USB_C | `kicad6-libraries:USB_C` | 実装 | A4/A9/B4/B9=`/USB_VBUS`, A6/B6=`/USB_D+`, A7/B7=`/USB_D-`, A5=`Net-(J7-CC1)`, B5=`Net-(J7-CC2)`, A1/A12/B1/B12/S1=`GND`, A8/B8=未接続 | USB-C (2026-12-21。uaEFI の J9 と同じ部品。右辺に固定) |
 | R23 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC1)`, 2=`GND` | USB-C の CC1 プルダウン |
 | R24 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC2)`, 2=`GND` | USB-C の CC2 プルダウン |

@@ -39,7 +39,7 @@ python tools/check_tracks.py uaefi-adapter-NB2.kicad_pcb
 |---|---|
 | `DRC …`、`unconnected …` | 基板の間違い。KiCad で直す。勝手に規則を緩めない |
 | `parity …` | 回路図と基板が合っていない。KiCad の F8 で反映する |
-| `ERC …` | 新しい指摘。既知の 3 件 (P3、JP15) は出ない |
+| `ERC …` | 新しい指摘。既知の 2 件 (JP15) は出ない |
 | `netlist, only in …` | 回路が基準から変わった。**ユーザーが意図した変更だと確かめてから**、`python tools/check_netlist.py dump build/fab/work/uaefi-adapter-NB2.net > docs/handover/netlist-baseline.txt` で基準を更新する |
 | `list says …`、`is not in …` | `tools/pcba-parts.csv` を回路図に合わせる |
 

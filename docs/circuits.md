@@ -26,7 +26,7 @@
 | 機能 | 車両ピン | uaEFI | 回路 (部品) | 根拠 | 詳細 |
 |---|---|---|---|---|---|
 | 自己電源保持 (キー OFF 後も書き込みが終わるまで給電) | 4AG (常時 12V、10A ROOM)、4AF | A8 (IN_V_MAIN)、B9 (メインリレー出力) | A8 (`+12V_RAW`) を 2 つの経路から給電する。4AF 側は KEY_12V → D4 (PMEG6030ELP)、4AG 側は F4 (3A) → D1 (TVS、SMBJ22CA) → K1 (ACJ1112) の NO。コイルは D2 (B5819W、逆接止め) → K1 → JP7 → B9、D3 (B5819W) が還流。K1 の NC は未接続 | 方式は **Hellen** / **uaEFI** (ECU がメインリレーを引いて電源を保つ)。**JDM** は車両のリレーを握れないので、基板に載せた。ダイオードで合流させ、保持するのを ECU 本体だけにしたのは **ユーザー** (2026-12-22) | [power-hold.md](power-hold.md) |
-| キー連動電源 KEY_12V | 4AF (メインリレー出力) | A7 (IN_VIGN) | F1 (10A) → KEY_12V → JP1 → IN_VIGN。ISC、OCV、LSU のヒータ、J5、G1、オプションポートの 12V と D4 も KEY_12V から取る | F1 は **Hellen** (4AF を F1 ヒューズパッドで受ける)。JP1 は **Hellen** の IN_VIGN 選択ジャンパの名残。入力元が 4S でなく 4AF なのは **JDM** (4S に端子がない) | [jdm-pin-review.md](jdm-pin-review.md)、[power-hold.md](power-hold.md) |
+| キー連動電源 KEY_12V | 4AF (メインリレー出力) | A7 (IN_VIGN) | F1 (10A) → KEY_12V → JP1 → IN_VIGN。ISC、OCV、LSU のヒータ、J3、J5、G1、オプションポートの 12V と D4 も KEY_12V から取る | F1 は **Hellen** (4AF を F1 ヒューズパッドで受ける)。JP1 は **Hellen** の IN_VIGN 選択ジャンパの名残。入力元が 4S でなく 4AF なのは **JDM** (4S に端子がない) | [jdm-pin-review.md](jdm-pin-review.md)、[power-hold.md](power-hold.md) |
 | ISC バルブの 12V | 2P | - | F2 (5A)。KEY_12V → 2P。D5 (B5819W) がコイルの両端 (2P と 2Q) の還流 | 4AF から取るのは **ユーザー** (2026-12-22)。**JDM** (ISC の片側が 2P、もう片側が 2Q)、**Link** (2P = +14V) | [jdm-pin-review.md](jdm-pin-review.md) |
 | OCV (VVT) の 12V | 4D | - | F3 (5A)。KEY_12V → 4D。D6 (B5819W) がコイルの両端 (4D と 4R) の還流 | **Hellen** (F6 ヒューズパッド経由で 4AF へ)、**JDM** (OCV は 4D と 4R の間)。**Link** は 4D をハイサイド駆動・4R を GND にしており方式が違うが、OCV にかかる電圧は同じ | [jdm-pin-review.md](jdm-pin-review.md) の「違いがあったもの」 |
 
@@ -60,10 +60,41 @@
 | LSU 4.9 (ワイドバンド O2) | E2〜E6 | J6 (Molex Mini-Fit Jr 5569-06A2、2x3、右辺に配置)。ヒータ+ (1 番) は KEY_12V → F6 (5A)。uaEFI の E1 は未接続 | **ユーザー** (純正 O2 は使わず LSU 4.9 を専用コネクタでつなぐ)。コネクタとピン順は uaEFI 単体版の J3 と同じ | [pin-assignment.md](pin-assignment.md) の「決定事項」、[CLAUDE.md](../CLAUDE.md) の手順 6 |
 | USB-C (設定・ログ用) | J1 / J2 / J3 (VBUS / USB− / USB+) | J7 (USB-C、16 ピン、右辺に配置)、R23 / R24 (CC のプルダウン 5.1k) | **uaEFI** (本体の J9 と同じシンボル・フットプリント・回路)。右辺に出すのは **ユーザー** | [オプションポートと USB-C](#オプションポートと-usb-c) |
 | オプションポート (P1 のグループ 5) | B11 / B12、A2 / A6、C4 / C9 / C14 / C15、D6 | グループ 5 の 28 極のうち 18 極。F5、R25、R26 (どれも未実装) | **Hellen** (Options Port の並び)、**ユーザー** (空いている uaEFI のピンをグループ 5 に出す) | 同上 |
-| CAN | D7 / D8 | J3 (Molex Micro-Fit 2x3、未実装) | Template のまま。**NA6** も残している。**Link** も CAN は車両コネクタでなく別コネクタで出している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
+| CAN | D7 / D8 | J3 (Molex Micro-Fit 2x3、未実装)。GND と +12V (`KEY_12V` → F7 5A) も出す | CAN の 2 極は Template のまま。GND と +12V は**ユーザー**。**NA6** も残している。**Link** も CAN は車両コネクタでなく別コネクタで出している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
 | EGT | C10 / C20 | J4 (Molex Micro-Fit 2x1) | Template のまま。**NA6** も残している | 同上 |
 | 補助の +12V / GND | - (KEY_12V) | J5 (Molex Micro-Fit 2x2)。1 番と 4 番は未接続 | Template のまま。FLEX 端子は、D5 をニュートラル入力に使うので切り離した。+12V はキー連動 (2026-12-22 に保持側から変更) | [pin-assignment.md](pin-assignment.md) の「テンプレートから変えた箇所」 |
-| プロトエリア、DC 用テストパッド、予備ジャンパ | - | G1 / G2、P3 / P4 / P8 / P30 / P32、JP15 | Template のまま。**NA6** も残している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
+| プロトエリア、DC 用テストパッド、予備ジャンパ | - | G1 / G2、P3 / P4 / P8 / P30 / P32、JP15 | Template のまま (P3 だけ GND につないだ)。**NA6** も残している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
+
+### J3〜J5 とピンヘッダの端子
+
+基板には、表と裏の両方に端子名を書いてある (2026-12-23)。名前は uaEFI 本体のシルクに合わせた。`NC` は、どこにもつながっていない。
+
+| 部品 | 番号 | 表記 | uaEFI | 内容 |
+|---|---|---|---|---|
+| J3 | 1 | GND | - | GND の面 |
+| J3 | 2 | NC | - | 未接続 |
+| J3 | 3 | CANH | D7 | CAN H |
+| J3 | 4 | +12V | - | キー連動の 12V。`KEY_12V` → F7 (5A) → `/CAN_12V`。CAN メーターなどの電源 |
+| J3 | 5 | NC | - | 未接続 |
+| J3 | 6 | CANL | D8 | CAN L |
+| J4 | 1 / 2 | EGT+ / EGT- | C10 / C20 | 排気温センサ (熱電対) |
+| J5 | 2 / 3 | GND / +12V | - | 補助の電源。+12V はキー連動 (`KEY_12V`、F1 の後) |
+| J5 | 1 / 4 | NC | - | 未接続 |
+| P30 | 1 | CHG SIG | P17 (DC1_PWM) | チャージ警告灯のドライバ Q3 を動かす信号 (ネット名は `/CHG_CMD`)。3.3 V。ランプの出力ではない |
+| P4 | 1 | MIL SIG | P15 (DC1_DIR) | MIL のドライバ Q2 を動かす信号 (ネット名は `/MIL_CMD`)。3.3 V。ランプの出力ではない |
+| P8 | 1 | DC2 DIR | P16 | DC2 (オプションポートの 5E / 5F) の回転方向の信号。3.3 V |
+| P32 | 1 | DC2 PWM | P18 | DC2 の PWM の信号。3.3 V |
+| P3 | 1 | GND | - | P8 / P32 などの信号を測るとき、外へ出すときの基準。もとは未接続の予備で、2026-12-23 に GND へつないだ (**ユーザー**) |
+
+- **J3 は CAN と電源だけのコネクタ** (2026-12-23、**ユーザー**)。Template は 1 / 4 番に LED、2 / 5 番に UART2 を出していたが、使いみちがほとんどないので外し、1 番を GND、4 番を +12V にした。
+  - +12V と、保護のない信号の端子が隣り合わないように、間の 2 / 5 番は未接続のままにする。J5 (2×2) とは極数が違うので、見分けられる。
+  - **+12V には専用のヒューズ F7 (5A) がある** (2026-12-23、**ユーザー**)。ハーネスが短絡したとき、F1 (10A) より先に切れることを狙っている。F1 が切れると、エンジンも止まる。
+  - 5A は短絡から守るための値で、ふだんの電流は 1〜2 A までにする。F1 にはほかの負荷が最大で約 6.4 A ある ([power-hold.md](power-hold.md))。
+  - J5 の +12V には専用のヒューズがない (F1 だけ)。つなぐ機器の側にヒューズを入れる。
+- **M1 の P3 / P4 (LED) と P7 / P8 (UART2) は使わない** (2026-12-23 に、[MCU モジュールの回路図](../hellen-one/modules/mega-mcu100/0.3/mega-mcu100-schematic.pdf) p.5 と rusEFI の `6faa594` で確認。実機では未確認)。
+  - LED: モジュール上の緑 (PD7、回転中の表示) と黄 (PE8、警告の表示) と同じ信号。3.3 V で、Low のとき点灯。間に抵抗も保護もない。割り当てはファームに固定で書いてある。
+  - UART2: 標準のファームでは TunerStudio との通信用 (3.3 V、既定 115200 bps)。uaEFI 本体の Bluetooth モジュール (U5、JDY-33) と同じ線。
+- uaEFI 側の接続は、[uaefi.kicad_sch](https://github.com/rusefi/uaefi/blob/master/uaefi.kicad_sch) のネットリストで 2026-12-23 に確かめた。
 
 ## TC4427
 
@@ -92,7 +123,7 @@
 
 ## オプションポートと USB-C
 
-2026-12-21 に追加した (ユーザーの決定)。回路図と基板に反映済みで、基板は未配線 ([handover-astra-c.md](handover-astra-c.md))。
+2026-12-21 に追加した (ユーザーの決定)。回路図と基板に反映済みで、配線も終わっている ([layout-result-4layer.md](layout-result-4layer.md) の「作業 C」)。
 
 ### オプションポート (P1 のグループ 5)
 
@@ -107,7 +138,7 @@
 | 5P | 97 | `/IN_PPS1` | D6 | PPS1 | 汎用アナログ入力 |
 | 5M | 96 | `/IN_PPS2` | C4 | PPS2 / 温度センサ | 汎用アナログ入力。R26 (2.7k、未実装) で +5VP へプルアップできる |
 | 5N | 52 | `/IN_TPS2` | C14 | TPS2 | 汎用アナログ入力 |
-| 5A | 92 | `/IN_AUX3` | C15 | 圧力センサ入力 | アナログ兼スイッチ入力。uaEFI 側にプルダウンがある |
+| 5A | 92 | `/IN_AUX3` | C15 | 圧力センサ入力 | アナログ兼スイッチ入力 |
 | 5C | 8 | `/IN_BUTTON3` | C9 | デジタル入力 | uaEFI 側に 10k のプルダウンがある。R25 (1k、未実装) で +5VP へプルアップできる |
 | 5L / 5R / 5S | 51 / 53 / 12 | `+5VP` | C1 / C2 | +5V | 追加センサの電源 |
 | 5T / 5U | 54 / 13 | `GNDA` | C11〜C13 | GNDA | 追加センサの GND |
@@ -118,6 +149,9 @@
 | 5J | 10 | `/OUT_IGN3` | B12 | 割り付けなし (パッドのみ) | 点火 3 (ロジック出力)。TP1 と並列 |
 | 5K | 95 | `/OUT_IGN4` | B11 | INJ8 のジャンパ | 点火 4 (ロジック出力)。TP2 と並列 |
 
+- **アナログ入力 4 本 (5P / 5M / 5N / 5A) は、どれも同じ回路** (uaEFI f3 の [bom_pullups_uaefi-f3.csv](https://github.com/rusefi/uaefi/blob/main/bom_pullups_uaefi-f3.csv) と MCU モジュールの回路図 p.6 で 2026-12-23 に確認)。0〜5 V 用。680k のプルダウン、4.7k の直列抵抗、10nF のフィルタ、5 V と GND へのクランプがある。12 V は入れない。
+  - 0〜5 V を出すセンサ (圧力、位置など) は、そのままつなげる。温度センサ (サーミスタ) は +5VP へのプルアップが要る。基板にプルアップの場所があるのは 5M (R26) だけ。
+  - uaEFI のほかのアナログ入力は、すべて車両側で使っている。
 - 使っていない端子: 5B、5D、5I、5O、5Z、5AA、5AB、5AC、5AD、5AE。Hellen は 5Z〜5AE に LSU 4.9 を出しているが、この基板は J6 を使う。
 - Hellen の IGN_3 は 2O だが、**JDM** の 2O は燃料ポンプなので使えない。
 - DC1 (A1 / A5) は出していない。DC1 の制御ピン (P15 / P17) を MIL とチャージ警告灯に使っているため。

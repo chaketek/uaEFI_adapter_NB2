@@ -17,6 +17,7 @@ C F3 | 5A | hellen-one-common:PAD-1206-PAD |
 C F4 | 3A | hellen-one-common:PAD-1206-PAD | 
 C F5 | Fuse-Pad | hellen-one-common:PAD-1206-PAD | dnp
 C F6 | 5A | hellen-one-common:PAD-1206-PAD | 
+C F7 | 5A | hellen-one-common:PAD-1206-PAD | 
 C G1 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
 C G2 | PROTO_AREA | kicad6-libraries:PROTO_AREA | 
 C J3 | 43045-0612 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical | 
@@ -99,6 +100,8 @@ P F5.1 | /KEY_12V
 P F5.2 | /OPT_12V
 P F6.1 | /KEY_12V
 P F6.2 | /WBO_HTR+
+P F7.1 | /KEY_12V
+P F7.2 | /CAN_12V
 P G1.1 | Net-(G1-Pad1)
 P G1.10 | /KEY_12V
 P G1.11 | Net-(G1-Pad1)
@@ -129,11 +132,11 @@ P G2.6 | Net-(G2-Pad1)
 P G2.7 | Net-(G2-Pad12)
 P G2.8 | Net-(G2-Pad13)
 P G2.9 | Net-(G2-Pad14)
-P J3.1 | Net-(J3-Pin_1)
-P J3.2 | Net-(J3-Pin_2)
+P J3.1 | GND
+P J3.2 | unconnected-(J3-Pin_2-Pad2)
 P J3.3 | /CANH
-P J3.4 | Net-(J3-Pin_4)
-P J3.5 | Net-(J3-Pin_5)
+P J3.4 | /CAN_12V
+P J3.5 | unconnected-(J3-Pin_5-Pad5)
 P J3.6 | /CANL
 P J4.1 | /EGT+
 P J4.2 | /EGT-
@@ -254,10 +257,10 @@ P M1.P15 | /MIL_CMD
 P M1.P16 | Net-(M1-DC2_DIR)
 P M1.P17 | /CHG_CMD
 P M1.P18 | Net-(M1-DC2_PWM)
-P M1.P3 | Net-(J3-Pin_4)
-P M1.P4 | Net-(J3-Pin_1)
-P M1.P7 | Net-(J3-Pin_2)
-P M1.P8 | Net-(J3-Pin_5)
+P M1.P3 | unconnected-(M1-LED_YELLOW-PadP3)
+P M1.P4 | unconnected-(M1-LED_GREEN-PadP4)
+P M1.P7 | unconnected-(M1-Rx-PadP7)
+P M1.P8 | unconnected-(M1-Tx-PadP8)
 P P1.1 | unconnected-(P1A-1C-Pad1)
 P P1.10 | /OUT_IGN3
 P P1.100 | unconnected-(P1E-5AC-Pad100)
@@ -380,7 +383,7 @@ P P1.96 | /IN_PPS2
 P P1.97 | /IN_PPS1
 P P1.98 | /OPT_12V
 P P1.99 | unconnected-(P1E-5Z-Pad99)
-P P3.1 | unconnected-(P3-Pin_1-Pad1)
+P P3.1 | GND
 P P30.1 | /CHG_CMD
 P P32.1 | Net-(M1-DC2_PWM)
 P P4.1 | /MIL_CMD

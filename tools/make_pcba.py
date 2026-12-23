@@ -32,7 +32,7 @@ from check_netlist import reduce_netlist
 NAME = 'uaefi-adapter-NB2'
 CLI = os.environ.get('KICAD_CLI') or shutil.which('kicad-cli') or 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'
 BASELINE = 'docs/handover/netlist-baseline.txt'
-KNOWN_ERC = {'JP15', 'P3'}  # spare pads from the template, left unconnected on purpose
+KNOWN_ERC = {'JP15'}  # spare jumper from the template, left unconnected on purpose
 # JLCPCB Economic assembly fees in USD (price page of 2026-10-22): setup + stencil, per Extended part number
 FEE_FIXED, FEE_EXTENDED = 8.18 + 1.53, 3.07
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
