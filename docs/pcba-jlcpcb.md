@@ -224,7 +224,7 @@ LCSC 番号は、部品を買うときの手がかりとして載せた。JLCPCB
 | G1、G2 | PROTO_AREA | `kicad6-libraries:PROTO_AREA` | 部品なし | - | - | プロトエリア |
 | JP7 | SolderJumper_2_Bridged | `Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm` | 部品なし | - | - | 銅箔で短絡ずみ。BOM と位置ファイルの対象外 |
 | P3、P4、P8、P30、P32 | Pad | `kicad6-libraries:PAD-TH` | 部品なし | - | - | テストパッド |
-| TP1、TP2 | IGN3、IGN4 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | 部品なし | - | - | BOM と位置ファイルの対象外 |
+| TP1、TP2 | IGN2、IGN4 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | 部品なし | - | - | BOM と位置ファイルの対象外 |
 
 ### 2.3 M1 のヘッダ類
 

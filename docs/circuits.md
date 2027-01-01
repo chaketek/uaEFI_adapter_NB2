@@ -59,7 +59,7 @@
 |---|---|---|---|---|
 | LSU 4.9 (ワイドバンド O2) | E2〜E6 | J6 (Molex Mini-Fit Jr 5569-06A2、2x3、右辺に配置)。ヒータ+ (1 番) は KEY_12V → F6 (5A)。uaEFI の E1 は未接続 | **ユーザー** (純正 O2 は使わず LSU 4.9 を専用コネクタでつなぐ)。コネクタとピン順は uaEFI 単体版の J3 と同じ | [pin-assignment.md](pin-assignment.md) の「決定事項」、[CLAUDE.md](../CLAUDE.md) の手順 6 |
 | USB-C (設定・ログ用) | J1 / J2 / J3 (VBUS / USB− / USB+) | J7 (USB-C、16 ピン、右辺に配置)、R23 / R24 (CC のプルダウン 5.1k) | **uaEFI** (本体の J9 と同じシンボル・フットプリント・回路)。右辺に出すのは **ユーザー** | [オプションポートと USB-C](#オプションポートと-usb-c) |
-| オプションポート (P1 のグループ 1) | B11 / B12、A2 / A6、C4 / C9 / C14 / C15、D6 | グループ 1 の 22 極のうち 19 極。F5、R25、R26 (どれも未実装) | **ユーザー** (空いている uaEFI のピンを出す。電流が流れる端子を太くするため、グループ 1 に置く) | 同上 |
+| オプションポート (P1 のグループ 1) | B11 / B14、A2 / A6、C4 / C9 / C14 / C15、D6 | グループ 1 の 22 極のうち 19 極。F5、R25、R26 (どれも未実装) | **ユーザー** (空いている uaEFI のピンを出す。電流が流れる端子を太くするため、グループ 1 に置く) | 同上 |
 | CAN | D7 / D8 | J3 (Molex Micro-Fit 2x3、未実装)。GND と +12V (`KEY_12V` → F7 5A) も出す | CAN の 2 極は Template のまま。GND と +12V は**ユーザー**。**NA6** も残している。**Link** も CAN は車両コネクタでなく別コネクタで出している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
 | EGT | C10 / C20 | J4 (Molex Micro-Fit 2x1) | Template のまま。**NA6** も残している | 同上 |
 | 補助の +12V / GND | - (KEY_12V) | J5 (Molex Micro-Fit 2x2)。1 番と 4 番は未接続 | Template のまま。FLEX 端子は、D5 をニュートラル入力に使うので切り離した。+12V はキー連動 (2026-12-22 に保持側から変更) | [pin-assignment.md](pin-assignment.md) の「テンプレートから変えた箇所」 |
@@ -117,7 +117,9 @@
 
 ### uaEFI F3 とファーム設定
 
-- 点火は IGN1 / 2 の車両配線を維持。IGN3 (B12) は TP1、IGN4 (B11) は TP2 に取り出す。いずれもロジック信号。独立点火には追加ハーネスと気筒割り当てが必要。2O は燃料ポンプのまま。
+- 点火は **IGN1 (B15) → 3I (コイル No.1、1・4 番気筒)、IGN3 (B12) → 3F (コイル No.2、2・3 番気筒)** (2027-01-01、ユーザーの決定)。IGN2 (B14) は TP1 と 1D、IGN4 (B11) は TP2 と 1G に取り出す。いずれもロジック信号。独立点火には追加ハーネスが必要 (IGN2 = 2 番、IGN4 = 4 番)。2O は燃料ポンプのまま。
+  - 2・3 番に IGN2 でなく IGN3 を使うのは、rusEFI の同時点火 (wasted spark) の初期設定に合わせるため。rusEFI は、点火順序 1-3-4-2 の 2 番目 (3 番気筒) の番号で出力を選ぶので、点火出力 1 と 3 を使う ([spark_logic.cpp](https://github.com/rusefi/rusefi/blob/master/firmware/controllers/engine_cycle/spark_logic.cpp) の `getIgnitionPinForIndex`。2027-01-01 に確認)。uaEFI の初期値は出力 1 = IGN1、出力 3 = IGN3 なので、割り当てを変えずに動く。
+  - 3F / 3I の並びは Hellen NB2 (USDM) と Link の資料とは逆 (どちらも 3F = 1・4 番側)。
 - [uaEFI の初期設定](https://github.com/rusefi/rusefi/blob/5813725a21ef9f7b27b6fb38fbbd2bf3e24a4fe3/firmware/config/boards/hellen/uaefi121/mega-uaefi.cpp) では IGN5 / 6 も点火出力。両方を点火から外し、PE2 をオルタ、PB8 をタコに割り当てる。オルタに 2×2 接点のある B13 を優先。タコ用 B10 は単極接点などでの接続が必要。
 - [F3 回路図](https://github.com/rusefi/uaefi/blob/9fc98028122e8b602046d5617a0fecc4cb88122d/boards/uaefi-f3/board/uaefi-f3-schematic.pdf) の P15 / P17 は TLE9201 の DIR / PWM 入力と共用。M1 の同名パッドに接点を実装し、P4 / P30 まで導通を確認する。DC1 の ETB・ステッパ等の割り当てを解除し、DIS (PB14) を High に保持する。A1 / A5 は開放。PC8 / PC7 を MIL / チャージ警告灯の GPIO に割り当て、[ZXMS6005DG](https://www.diodes.com/datasheet/download/ZXMS6005DG-13.pdf) の入力が High 時に 3 V 以上になるか確認する。使用する FW での選択可否や起動挙動は未検証。
 
@@ -137,7 +139,7 @@
 |---|---|---|---|---|---|
 | 1A / 1B | 85 / 40 | `/OPT_12V` | - | ○ | +12V。F5 (ヒューズパッド、未実装) で `KEY_12V` から取る |
 | 1C | 1 | `GND` | - | ○ | |
-| 1D | 86 | `/OUT_IGN3` | B12 | | 点火 3 (ロジック出力)。TP1 と並列 |
+| 1D | 86 | `/OUT_IGN2` | B14 | | 点火 2 (ロジック出力)。TP1 と並列 |
 | 1G | 87 | `/OUT_IGN4` | B11 | | 点火 4 (ロジック出力)。TP2 と並列 |
 | 1J / 1K / 1L | 88 / 43 / 3 | `+5VP` | C1 / C2 | | 追加センサの電源 |
 | 1M | 89 | `/IN_AUX3` | C15 | | アナログ兼スイッチ入力 |
@@ -263,7 +265,7 @@ TE の資料で 2026-12-23 に確認した。ヘッダ (P1) のタブは、122 �
 | R7 (MAF のプルダウン) | 値。実機で MAF の出力を見て決める |
 | 自己電源保持 | 起動順序・Burn 中の保持・待機電流・4AG の電流の実機確認 ([power-hold.md](power-hold.md) の「確認すること」) |
 | オルタネータ出力 | 3M の停止電位、入力負荷、PWM 周波数・極性と VDRV の過渡応答を確認する |
-| 点火 | コイル No.1 (3I) / No.2 (3F) と気筒の対応 (rusEFI の設定) |
+| 点火 | IGN1 = 3I = 1・4 番、IGN3 = 3F = 2・3 番で火が出ることを、タイミングライトなどで確かめる。逆なら rusEFI の設定で入れ替えられる |
 | オプションポート | 相手側プラグ (TE 353028-1) と端子 (316838 / 316836) の現物確認。A2 / A6 / C9 の単極接点。F5 / R25 / R26 を実装するかは、つなぐ機器で決める |
 | USB-C | フットプリントと現物の照合、ケースの開口の位置、基板間の J1〜J3 の接続 |
 

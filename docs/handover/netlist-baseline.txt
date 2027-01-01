@@ -58,7 +58,7 @@ C R4 | 1k | hellen-one-common:R0805 | dnp
 C R5 | 1k | hellen-one-common:R0805 | 
 C R6 | 0R | hellen-one-common:R0805 | 
 C R7 | TBD | hellen-one-common:R0805 | dnp
-C TP1 | IGN3 | TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm | exclude_from_bom exclude_from_pos_files
+C TP1 | IGN2 | TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm | exclude_from_bom exclude_from_pos_files
 C TP2 | IGN4 | TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm | exclude_from_bom exclude_from_pos_files
 C U1 | TC4427VOA | Package_SO:SOIC-8_3.9x4.9mm_P1.27mm | 
 C U2 | TPS7B8601QKVURQ1 | Package_TO_SOT_SMD:TO-252-5_TabPin3 | 
@@ -299,8 +299,8 @@ P P1.2 | unconnected-(P1A-1F-Pad2)
 P P1.20 | /OUT_PUMP
 P P1.21 | /OUT_MIL
 P P1.22 | /OUT_PURGE
-P P1.23 | /OUT_IGN1
-P P1.24 | /OUT_IGN2
+P P1.23 | /OUT_IGN3
+P P1.24 | /OUT_IGN1
 P P1.25 | unconnected-(P1C-3L-Pad25)
 P P1.26 | /OUT_TACH
 P P1.27 | /IN_VSS
@@ -368,7 +368,7 @@ P P1.82 | unconnected-(P1D-4AA-Pad82)
 P P1.83 | unconnected-(P1D-4AD-Pad83)
 P P1.84 | /4AG
 P P1.85 | /OPT_12V
-P P1.86 | /OUT_IGN3
+P P1.86 | /OUT_IGN2
 P P1.87 | /OUT_IGN4
 P P1.88 | +5VP
 P P1.89 | /IN_AUX3
@@ -432,7 +432,7 @@ P R6.1 | /ALT_DRV
 P R6.2 | /OUT_ALT
 P R7.1 | /IN_MAF
 P R7.2 | GNDA
-P TP1.1 | /OUT_IGN3
+P TP1.1 | /OUT_IGN2
 P TP2.1 | /OUT_IGN4
 P U1.1 | unconnected-(U1-NC-Pad1)
 P U1.2 | Net-(U1-IN_A)

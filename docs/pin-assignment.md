@@ -4,8 +4,8 @@
 >
 > | uaEFI | 今回の接続 |
 > |---|---|
-> | B15 / B14 (IGN1 / 2) | 3F / 3I のまま |
-> | B12 / B11 (IGN3 / 4) | TP1 / TP2、将来の独立点火用 |
+> | B15 / B12 (IGN1 / 3) | 3I (1・4 番気筒) / 3F (2・3 番気筒)。2027-01-01 に変更 |
+> | B14 / B11 (IGN2 / 4) | TP1 と 1D / TP2 と 1G、将来の独立点火用 |
 > | B13 (IGN5) | U1 A → 3M オルタ |
 > | B10 (IGN6) | U1 B → 3O タコ |
 > | P15 / P17 | Q2 → 2R、Q3 → 3U。DC1 を無効化 |
@@ -276,8 +276,8 @@
 | 3A | `GND` | GND |
 | 3B | `GND` | GND |
 | 3C | `/OUT_PURGE` | SOLENOID |
-| 3F | `/OUT_IGN1` | Default |
-| 3I | `/OUT_IGN2` | Default |
+| 3F | `/OUT_IGN3` | Default |
+| 3I | `/OUT_IGN1` | Default |
 | 3M | `/OUT_ALT` | Default |
 | 3O | `/OUT_TACH` | LOAD |
 | 3T | `/IN_VSS` | Default |
@@ -337,7 +337,7 @@
 | C5 | Device:C | 100nF | `hellen-one-common:C0805` | 実装 | 1=`/VDRV`, 2=`GND` | U1 電源 |
 | C6 | Device:C | 1uF | `Capacitor_SMD:C_1206_3216Metric` | 実装 | 1=`+12V_RAW`, 2=`GND` | U2 入力 |
 | C7 | Device:C | 10uF | `Capacitor_SMD:C_1210_3225Metric` | 実装 | 1=`/VDRV`, 2=`GND` | U2 出力 |
-| TP1 | misc:Pad | IGN3 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN3` | 点火 3 |
+| TP1 | misc:Pad | IGN2 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN2` | 点火 2 |
 | TP2 | misc:Pad | IGN4 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN4` | 点火 4 |
 | Q2 | Power_Management:AUIPS2041L | ZXMS6005DGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/MIL_CMD`, 2=`/OUT_MIL`, 3=`GND` | MIL low-side driver |
 | Q3 | Power_Management:AUIPS2041L | ZXMS6005DGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/CHG_CMD`, 2=`/OUT_CHARGE`, 3=`GND` | Charge warning lamp low-side driver |

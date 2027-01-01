@@ -10308,7 +10308,7 @@
 		)
 		(uuid "a6c35cfb-b3db-466c-bb51-00e190b21969")
 	)
-	(label "OUT_IGN1"
+	(label "OUT_IGN3"
 		(at 104.14 59.69 180)
 		(effects
 			(font
@@ -10329,7 +10329,7 @@
 		)
 		(uuid "727986d4-2831-4345-b107-450c65640de1")
 	)
-	(label "OUT_IGN2"
+	(label "OUT_IGN1"
 		(at 104.14 67.31 180)
 		(effects
 			(font
@@ -21127,7 +21127,7 @@
 				)
 			)
 		)
-		(property "Value" "IGN3"
+		(property "Value" "IGN2"
 			(at 411.48 378.46 90)
 			(hide yes)
 			(show_name no)
@@ -21205,7 +21205,7 @@
 		)
 		(uuid "367ffd22-0a7b-40ed-9abe-aa924c61e660")
 	)
-	(label "OUT_IGN3"
+	(label "OUT_IGN2"
 		(at 398.78 369.57 0)
 		(effects
 			(font
@@ -21326,7 +21326,7 @@
 		)
 		(uuid "23194e23-8497-4eae-8942-a1d453f9ff50")
 	)
-	(text "B12 and B11   /   Logic only"
+	(text "B14 and B11   /   Logic only"
 		(exclude_from_sim no)
 		(at 393.7 394.97 0)
 		(effects
@@ -24808,7 +24808,7 @@
 		)
 		(uuid "f9b9959a-771f-571b-8322-7bbcb0c12d56")
 	)
-	(label "OUT_IGN3"
+	(label "OUT_IGN2"
 		(at 41.91 190.5 270)
 		(effects
 			(font
