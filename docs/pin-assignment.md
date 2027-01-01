@@ -191,7 +191,7 @@
 | MIL (2R) | rusEFI がエラーコードを点滅表示できるので必要。IGN6 + ローサイドドライバ |
 | D5 (FLEX) | ニュートラル判定に使う |
 | クランク / カム | どちらも Hall |
-| スイッチ類 | GND に落とす方式。プルアップ抵抗をアダプタに置く |
+| スイッチ類 | GND に落とす方式 (ブレーキだけは 12 V が入る方式)。プルアップとプルダウンの場所をアダプタに置く ([circuits.md](circuits.md) の「スイッチ入力の極性とプルアップ」) |
 | イモビライザ | なし |
 | COP 用の予備 (2O / 3N) | 見送り (IGN3 をチャージ警告灯に使うため) |
 
@@ -334,9 +334,15 @@
 | TP1 | misc:Pad | IGN2 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN2` | 点火 2 |
 | TP2 | misc:Pad | IGN4 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN4` | 点火 4 |
 | J6 | Connector_Generic:Conn_02x03_Top_Bottom | 5569-06A2 | `Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal` | 実装 | 1=`/WBO_HTR+`, 2=`/WBO_Rtrim`, 3=`/WBO_HTR-`, 4=`/WBO_Vs`, 5=`/WBO_Ip`, 6=`/WBO_Vm` | LSU 4.9 (same pinout as uaEFI J3) |
-| R3 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`+5VP`, 2=`/IN_PS` | Power steering switch pull-up |
-| R4 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BRAKE` | Brake switch pull-up (fit if switch-to-GND) |
-| R5 | Device:R | 1k | `hellen-one-common:R0805` | 実装 (2026-12-22) | 1=`+5VP`, 2=`/IN_AC_REQ` | A/C request pull-up (switch to GND) |
+| R3 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`+12V_RAW`, 2=`/IN_PS` | 4C パワステ圧力スイッチのプルアップ (2027-01-01 に +5VP から変更) |
+| R4 | Device:R | 4.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+12V_RAW`, 2=`/IN_BRAKE` | 4B ブレーキのプルアップ (スイッチが 12 V を出すので付けない) |
+| R5 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`+12V_RAW`, 2=`/IN_AC_REQ` | 4F A/C 要求のプルアップ (2027-01-01 に 1k、+5VP から変更) |
+| R27 | Device:R | 4.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+12V_RAW`, 2=`/IN_NEUTRAL` | 4H ニュートラル / クラッチのプルアップ (2027-01-01 に追加) |
+| R28 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_PS`, 2=`GND` | 4C プルダウン (2027-01-01 に追加) |
+| R29 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_BRAKE`, 2=`GND` | 4B プルダウン (2027-01-01 に追加) |
+| R30 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_AC_REQ`, 2=`GND` | 4F プルダウン (2027-01-01 に追加) |
+| R31 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_NEUTRAL`, 2=`GND` | 4H プルダウン (2027-01-01 に追加) |
+| R32 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_BUTTON3`, 2=`GND` | 1O プルダウン (2027-01-01 に追加) |
 | R7 | Device:R | TBD | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_MAF`, 2=`GNDA` | MAF 入力のプルダウン (v3。値は実機で MAF の出力を見て決める) |
 | F4 | misc:Jumper-Pad-Pad | 3A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AG`, 2=`/BATT_FUSED` | 自己電源保持回路の入力ヒューズ (docs/power-hold.md、以下同じ) |
 | D1 | Device:D_TVS | SMBJ22CA | `Diode_SMD:D_SMB` | 実装 | 1=`/BATT_FUSED`, 2=`GND` | 入力の双方向 TVS |
@@ -352,7 +358,7 @@
 | R23 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC1)`, 2=`GND` | USB-C の CC1 プルダウン |
 | R24 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC2)`, 2=`GND` | USB-C の CC2 プルダウン |
 | F5 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 未実装 (DNP) | 1=`/KEY_12V`, 2=`/OPT_12V` | オプションポートの 12V (1A / 1B)。使うときにヒューズかリンクを付ける |
-| R25 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BUTTON3` | 1O のプルアップ (GND に落とすスイッチをつなぐとき) |
+| R25 | Device:R | 4.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+12V_RAW`, 2=`/IN_BUTTON3` | 1O のプルアップ (GND に落とすスイッチをつなぐとき。2027-01-01 に 1k、+5VP から変更) |
 | R26 | Device:R | 2.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_PPS2` | 1Q のプルアップ (温度センサや GND に落とすスイッチをつなぐとき) |
 | JP7 | Jumper:SolderJumper_2_Bridged | SolderJumper_2_Bridged | `Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm` | 実装 (標準で短絡、BOM 対象外) | 1=`/PWR_CTRL`, 2=`/OUT_MAIN_RELAY` | uaEFI B9 で保持。切るとキー連動だけ |
 

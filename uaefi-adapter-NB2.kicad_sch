@@ -15871,546 +15871,9 @@
 		)
 		(uuid "2c32777a-93cf-42f5-8b06-59869d152ef3")
 	)
-	(symbol
-		(lib_id "Device:R")
-		(at 220.98 322.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f6ccee96-16ae-4c44-aca3-0509d906ff22")
-		(property "Reference" "R3"
-			(at 228.6 320.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 228.6 325.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "hellen-one-common:R0805"
-			(at 220.98 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 220.98 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power steering switch pull-up"
-			(at 220.98 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7503d475-0719-41b6-b8b6-79ca7e685be1")
-		)
-		(pin "2"
-			(uuid "1180e977-5626-44a9-a9d2-b171f3cfc03a")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 220.98 312.42)
-			(xy 220.98 318.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ccf0974b-cb46-4ca1-bf8e-92a2b7b12aa7")
-	)
-	(wire
-		(pts
-			(xy 220.98 326.39)
-			(xy 220.98 332.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6afc4e16-10fa-47b2-acc0-e8cb2f03e063")
-	)
-	(wire
-		(pts
-			(xy 220.98 332.74)
-			(xy 232.41 332.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46aef5cf-5bd5-4e28-be38-4ba8fc1c22d3")
-	)
-	(label "IN_PS"
-		(at 232.41 332.74 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "eee23107-409b-45f4-ab05-ce79dd13844f")
-	)
-	(text "4C   /   Power steering"
-		(exclude_from_sim no)
-		(at 205.74 304.8 0)
-		(effects
-			(font
-				(size 1.48 1.48)
-				(bold yes)
-				(color 0 98 109 1)
-			)
-			(justify left)
-		)
-		(uuid "4f8632ca-2d5e-4b39-896f-cfa4751c5a09")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 274.32 322.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "330284a7-7293-41b4-89fb-2f075e8b407a")
-		(property "Reference" "R4"
-			(at 281.94 320.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 281.94 325.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "hellen-one-common:R0805"
-			(at 274.32 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 274.32 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Brake switch pull-up (fit if switch-to-GND)"
-			(at 274.32 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1be5f527-c649-4482-aadd-462fb5d3dd10")
-		)
-		(pin "2"
-			(uuid "52800e0e-ec24-4912-9485-aa35eb8d2616")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 274.32 312.42)
-			(xy 274.32 318.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "18ad2d55-79c5-4570-af35-a556801a80ec")
-	)
-	(wire
-		(pts
-			(xy 274.32 326.39)
-			(xy 274.32 332.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf9d66b5-b00c-489b-891b-d38c6d85edc0")
-	)
-	(wire
-		(pts
-			(xy 274.32 332.74)
-			(xy 285.75 332.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a5f364f-11de-4789-b393-126765686ec4")
-	)
-	(label "IN_BRAKE"
-		(at 285.75 332.74 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "3a621c44-7bc5-4661-bf8b-026fb31497fb")
-	)
-	(text "4B   /   Brake"
-		(exclude_from_sim no)
-		(at 259.08 304.8 0)
-		(effects
-			(font
-				(size 1.48 1.48)
-				(bold yes)
-				(color 0 98 109 1)
-			)
-			(justify left)
-		)
-		(uuid "9316c446-03d5-47ce-b4ac-a6e4e71ceb75")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 327.66 322.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "37177d1f-2ca3-4f86-90f8-24f075ae9ed5")
-		(property "Reference" "R5"
-			(at 335.28 320.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 335.28 325.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "hellen-one-common:R0805"
-			(at 327.66 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "A/C request pull-up (switch to GND)"
-			(at 327.66 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5e7944e9-7002-4cc0-9c0a-76b4ec3a66df")
-		)
-		(pin "2"
-			(uuid "ba9fa93c-35f4-4154-91dc-2c6bc504fecb")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 327.66 312.42)
-			(xy 327.66 318.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0367dc73-9704-4137-bdac-518433546664")
-	)
-	(wire
-		(pts
-			(xy 327.66 326.39)
-			(xy 327.66 332.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f938ad94-2ed5-4e65-922e-53bf1d9500bd")
-	)
-	(wire
-		(pts
-			(xy 327.66 332.74)
-			(xy 339.09 332.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9665db43-1a75-4522-b5b7-6dcd379c397e")
-	)
-	(label "IN_AC_REQ"
-		(at 339.09 332.74 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "18d6f63a-582e-43f7-9f6e-1e1a0844609b")
-	)
-	(text "4F   /   A/C request"
-		(exclude_from_sim no)
-		(at 312.42 304.8 0)
-		(effects
-			(font
-				(size 1.48 1.48)
-				(bold yes)
-				(color 0 98 109 1)
-			)
-			(justify left)
-		)
-		(uuid "7050dc68-396a-4b3b-b867-9fa5ada9a26e")
-	)
-	(wire
-		(pts
-			(xy 220.98 312.42)
-			(xy 274.32 312.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "525a26c5-af05-4b97-be1a-af29c5a98cc8")
-	)
-	(wire
-		(pts
-			(xy 274.32 312.42)
-			(xy 327.66 312.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0da140b7-d9a4-4fb9-b3fb-ecae35c6f8b3")
-	)
-	(junction
-		(at 274.32 312.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bb061894-b100-41a4-962d-b999a9d3ffd2")
-	)
-	(symbol
-		(lib_id "power:+5VP")
-		(at 274.32 312.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "16c30f5d-f05d-4b2f-b190-c5f70751059a")
-		(property "Reference" "#PWR048"
-			(at 274.32 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5VP"
-			(at 274.32 307.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.15 1.15)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 274.32 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 274.32 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 274.32 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3a427f46-a74e-43c4-96c5-ea1affb2094c")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR048")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "DNP   /   12 V switch"
-		(exclude_from_sim no)
-		(at 259.08 341.63 0)
-		(effects
-			(font
-				(size 1.3 1.3)
-				(color 65 83 98 1)
-			)
-			(justify left)
-		)
-		(uuid "c87c8a5f-1bed-4a50-a0d1-cdfd8b26cd79")
-	)
-	(text "Fitted   /   Switch to GND"
-		(exclude_from_sim no)
-		(at 312.42 341.63 0)
-		(effects
-			(font
-				(size 1.3 1.3)
-				(color 65 83 98 1)
-			)
-			(justify left)
-		)
-		(uuid "c628bb11-1d2f-493b-ace1-e601dc65a3f2")
-	)
 	(text "4X   /   Air flow"
 		(exclude_from_sim no)
-		(at 205.74 354.33 0)
+		(at 205.74 361.95 0)
 		(effects
 			(font
 				(size 1.48 1.48)
@@ -16423,7 +15886,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 227.33 373.38 0)
+		(at 227.33 378.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16433,7 +15896,7 @@
 		(dnp yes)
 		(uuid "73236355-501a-4d11-83b3-26bffa58d52d")
 		(property "Reference" "R7"
-			(at 234.95 370.84 0)
+			(at 234.95 375.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16444,7 +15907,7 @@
 			)
 		)
 		(property "Value" "TBD"
-			(at 234.95 375.92 0)
+			(at 234.95 381 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16454,7 +15917,7 @@
 			)
 		)
 		(property "Footprint" "hellen-one-common:R0805"
-			(at 227.33 373.38 0)
+			(at 227.33 378.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16465,7 +15928,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 227.33 373.38 0)
+			(at 227.33 378.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16476,7 +15939,7 @@
 			)
 		)
 		(property "Description" "MAF input pull-down (fit after checking the MAF output)"
-			(at 227.33 373.38 0)
+			(at 227.33 378.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16503,8 +15966,8 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 369.57)
-			(xy 227.33 363.22)
+			(xy 227.33 374.65)
+			(xy 227.33 368.3)
 		)
 		(stroke
 			(width 0)
@@ -16514,8 +15977,8 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 363.22)
-			(xy 210.82 363.22)
+			(xy 227.33 368.3)
+			(xy 210.82 368.3)
 		)
 		(stroke
 			(width 0)
@@ -16524,7 +15987,7 @@
 		(uuid "3bcd02b0-06eb-4f66-987b-90522fbe598e")
 	)
 	(label "IN_MAF"
-		(at 210.82 363.22 0)
+		(at 210.82 368.3 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -16535,8 +15998,8 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 377.19)
-			(xy 227.33 383.54)
+			(xy 227.33 382.27)
+			(xy 227.33 388.62)
 		)
 		(stroke
 			(width 0)
@@ -16546,7 +16009,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 227.33 383.54 0)
+		(at 227.33 388.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16556,7 +16019,7 @@
 		(dnp no)
 		(uuid "ba3b0846-3224-4fdc-9279-549622a0a8b3")
 		(property "Reference" "#PWR041"
-			(at 227.33 383.54 0)
+			(at 227.33 388.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16567,7 +16030,7 @@
 			)
 		)
 		(property "Value" "GNDA"
-			(at 227.33 388.62 0)
+			(at 227.33 393.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16577,7 +16040,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 227.33 383.54 0)
+			(at 227.33 388.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16588,7 +16051,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 227.33 383.54 0)
+			(at 227.33 388.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16599,7 +16062,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 227.33 383.54 0)
+			(at 227.33 388.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16622,7 +16085,7 @@
 	)
 	(text "DNP   /   TBD after MAF test."
 		(exclude_from_sim no)
-		(at 205.74 394.97 0)
+		(at 205.74 397.51 0)
 		(effects
 			(font
 				(size 1.32 1.32)
@@ -21093,8 +20556,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d3af0601-a8ec-40ab-8ba7-78628eb869ef")
-		(property "Reference" "#PWR124"
+		(uuid "faea01c1-d217-4ad5-a0d8-09720be7d5d0")
+		(property "Reference" "#PWR125"
 			(at 134.62 209.55 90)
 			(hide yes)
 			(show_name no)
@@ -21149,12 +20612,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "450ab4d7-cf04-4d6d-863b-8b24096c635e")
+			(uuid "8ee26618-249c-4306-982a-5e093f62566f")
 		)
 		(instances
 			(project "uaefi-adapter-NB2"
 				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR124")
+					(reference "#PWR125")
 					(unit 1)
 				)
 			)
@@ -21168,7 +20631,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0bc64887-a5f8-4550-8ed1-3c18d2d4ad8b")
+		(uuid "7e0cb07e-7880-4241-8e85-2223a4c2c1cb")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -21180,8 +20643,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
-		(uuid "fabdc288-59f0-4c83-aa09-6b13231884a7")
-		(property "Reference" "R25"
+		(uuid "573faf2f-d1a6-4516-b0fa-83f67227bc3f")
+		(property "Reference" "R26"
 			(at 138.43 206.375 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21192,7 +20655,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "2.7k"
 			(at 143.51 206.375 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21224,195 +20687,8 @@
 				)
 			)
 		)
-		(property "Description" "1O pull-up (fit for a switch to GND)"
-			(at 140.97 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "314b7ab2-6697-4bb4-b3dc-9289d8190c99")
-		)
-		(pin "2"
-			(uuid "d1b8111a-0bfa-43b5-ae03-d45cfe7ed444")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "R25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 144.78 209.55) (xy 147.32 209.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d42ec323-6585-4991-95f9-1732b68fd6b5")
-	)
-	(label "IN_BUTTON3"
-		(at 147.32 209.55 0)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify left bottom)
-		)
-		(uuid "1ceae263-9ab1-440c-8342-bacf0b42f6ad")
-	)
-	(symbol
-		(lib_id "power:+5VP")
-		(at 162.56 209.55 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "faea01c1-d217-4ad5-a0d8-09720be7d5d0")
-		(property "Reference" "#PWR125"
-			(at 162.56 209.55 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5VP"
-			(at 162.56 212.45 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.04 1.04)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 162.56 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 162.56 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8ee26618-249c-4306-982a-5e093f62566f")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR125")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 162.56 209.55) (xy 165.1 209.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e0cb07e-7880-4241-8e85-2223a4c2c1cb")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 168.91 209.55 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "573faf2f-d1a6-4516-b0fa-83f67227bc3f")
-		(property "Reference" "R26"
-			(at 166.37 206.375 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "2.7k"
-			(at 171.45 206.375 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "hellen-one-common:R0805"
-			(at 168.91 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Description" "1Q pull-up (fit for a temperature sensor or a switch to GND)"
-			(at 168.91 209.55 0)
+			(at 140.97 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21439,7 +20715,7 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 209.55) (xy 175.26 209.55)
+			(xy 144.78 209.55) (xy 147.32 209.55)
 		)
 		(stroke
 			(width 0)
@@ -21448,7 +20724,7 @@
 		(uuid "b017307f-f987-4ae9-a65f-823b8b7d91c0")
 	)
 	(label "IN_PPS2"
-		(at 175.26 209.55 0)
+		(at 147.32 209.55 0)
 		(effects
 			(font
 				(size 1.13 1.13)
@@ -22235,7 +21511,7 @@
 		)
 		(uuid "92212517-6c8f-40f0-9cb8-a86570e9b13a")
 	)
-	(text "F5, R25 and R26 are DNP."
+	(text "F5 and R26 are DNP."
 		(exclude_from_sim no)
 		(at 21.59 209.55 0)
 		(effects
@@ -22687,7 +21963,7 @@
 		)
 		(uuid "e61aa93f-eadc-4af4-bf59-e5ca3eafbc32")
 	)
-	(text "uaEFI A8 and U2"
+	(text "uaEFI A8, U2, switch pull-ups"
 		(exclude_from_sim no)
 		(at 533.4 102.87 0)
 		(effects
@@ -24178,5 +23454,1789 @@
 		(path "/"
 			(page "1")
 		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 213.36 322.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "fe7a1f89-95e3-59e6-b2a1-fa22f439c984")
+		(property "Reference" "R27"
+			(at 220.98 320.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 220.98 325.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 213.36 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Neutral and clutch switch pull-up (held 12 V)"
+			(at 213.36 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "107941df-eb3a-5363-945e-cde7348cd5f6")
+		)
+		(pin "2"
+			(uuid "a4817eda-8b78-504d-80f1-0ab50d716c59")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 213.36 340.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "223b95d2-648f-5a84-b667-4289d20b4ba7")
+		(property "Reference" "R31"
+			(at 220.98 337.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 220.98 342.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 213.36 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Neutral and clutch switch pull-down"
+			(at 213.36 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7659a77c-10b2-581c-8a6c-5a4cb47164d1")
+		)
+		(pin "2"
+			(uuid "e2858c61-08b4-505d-b09d-731d9d259a4a")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 213.36 312.42) (xy 213.36 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3443a92d-b4f9-51e3-9462-4da633c96505")
+	)
+	(wire
+		(pts
+			(xy 213.36 326.39) (xy 213.36 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50ab436d-d7e1-5ede-8766-f52d74be13a3")
+	)
+	(wire
+		(pts
+			(xy 213.36 331.47) (xy 213.36 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b2a03b9-a038-500a-9c3a-69b267cc7a93")
+	)
+	(wire
+		(pts
+			(xy 213.36 331.47) (xy 218.44 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09304f8a-aa1d-5735-8287-3dda927a22bc")
+	)
+	(label "IN_NEUTRAL"
+		(at 218.44 331.47 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "d97527bd-c31a-582f-a386-f53dfaf65798")
+	)
+	(junction
+		(at 213.36 331.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "31612e95-f2ad-5c32-8daf-0cc25213425f")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 213.36 344.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4a203901-7004-55da-9951-cf6228640a03")
+		(property "Reference" "#PWR130"
+			(at 213.36 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 213.36 349.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.15 1.15)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c5df233d-1cad-56b4-b1e2-4c45b2484326")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR130")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "4H   /   Neutral, clutch"
+		(exclude_from_sim no)
+		(at 203.2 304.8 0)
+		(effects
+			(font
+				(size 1.48 1.48)
+				(bold yes)
+				(color 0 98 109 1)
+			)
+			(justify left)
+		)
+		(uuid "a79d713a-81b7-5292-82a4-475a65316acc")
+	)
+	(text "uaEFI has 10k to 5 V"
+		(exclude_from_sim no)
+		(at 203.2 353.06 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "9beb9a33-6ad6-54c6-90cb-e6c33eb2aa3c")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 248.92 322.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f6ccee96-16ae-4c44-aca3-0509d906ff22")
+		(property "Reference" "R3"
+			(at 256.54 320.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 256.54 325.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 248.92 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power steering switch pull-up (held 12 V)"
+			(at 248.92 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7503d475-0719-41b6-b8b6-79ca7e685be1")
+		)
+		(pin "2"
+			(uuid "1180e977-5626-44a9-a9d2-b171f3cfc03a")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 248.92 340.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "9a47b025-7cc1-55e0-827b-c369bb02ff39")
+		(property "Reference" "R28"
+			(at 256.54 337.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 256.54 342.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 248.92 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power steering switch pull-down"
+			(at 248.92 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "42772d82-6970-5128-9830-ca0ee2db15a3")
+		)
+		(pin "2"
+			(uuid "744fba5c-0662-5964-9bbb-8f2a5c95752d")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 248.92 312.42) (xy 248.92 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4019cbb6-3afa-539e-857e-ced364630748")
+	)
+	(wire
+		(pts
+			(xy 248.92 326.39) (xy 248.92 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1dea881-df94-540e-bd77-a40617bb340f")
+	)
+	(wire
+		(pts
+			(xy 248.92 331.47) (xy 248.92 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b8517a4-8e10-5454-a59c-d1f3b4ac458a")
+	)
+	(wire
+		(pts
+			(xy 248.92 331.47) (xy 254 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e54b853a-acee-544d-a1d2-4ac1be6a6e2c")
+	)
+	(label "IN_PS"
+		(at 254 331.47 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf76c8a5-4127-512b-b788-5ce10be1878a")
+	)
+	(junction
+		(at 248.92 331.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1423b720-a59e-55d6-8365-e6e187ab0730")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 248.92 344.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c9eaf6b6-99e2-5bf3-bba2-92e3f134d7c3")
+		(property "Reference" "#PWR131"
+			(at 248.92 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 248.92 349.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.15 1.15)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 248.92 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 248.92 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c4a4ce29-e929-53d1-ae29-a8b38892f922")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR131")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "4C   /   Power steering"
+		(exclude_from_sim no)
+		(at 238.76 304.8 0)
+		(effects
+			(font
+				(size 1.48 1.48)
+				(bold yes)
+				(color 0 98 109 1)
+			)
+			(justify left)
+		)
+		(uuid "c1c4ffa8-06b3-5063-8620-b2458e35c9b4")
+	)
+	(text "PU fitted"
+		(exclude_from_sim no)
+		(at 238.76 353.06 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "97a821e7-a1e6-5bc7-84b3-915e2ae45bc4")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 284.48 322.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "330284a7-7293-41b4-89fb-2f075e8b407a")
+		(property "Reference" "R4"
+			(at 292.1 320.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 292.1 325.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 284.48 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Brake switch pull-up (leave open, the switch feeds 12 V)"
+			(at 284.48 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b2e1c72a-eafb-5253-81e7-8486e64ae5b9")
+		)
+		(pin "2"
+			(uuid "c69afbd7-80f7-5eb0-bee5-42712ba38d77")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 284.48 340.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "2955582c-a6a3-568e-ba21-8be14c14b460")
+		(property "Reference" "R29"
+			(at 292.1 337.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 292.1 342.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 284.48 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Brake switch pull-down"
+			(at 284.48 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "82902ebc-b8a5-5459-9bb5-5df0576f1c06")
+		)
+		(pin "2"
+			(uuid "3677a8e7-8f7e-5a46-bb29-3408d3a37408")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 284.48 312.42) (xy 284.48 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e6767a8-5f65-597b-9b15-7be529134ff7")
+	)
+	(wire
+		(pts
+			(xy 284.48 326.39) (xy 284.48 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6216df0f-dfaf-5c55-bbff-5721d162d633")
+	)
+	(wire
+		(pts
+			(xy 284.48 331.47) (xy 284.48 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9df1b47d-2d3b-546e-8134-bede92850511")
+	)
+	(wire
+		(pts
+			(xy 284.48 331.47) (xy 289.56 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "152010a2-bd90-574e-a18f-4f17ee3fccfe")
+	)
+	(label "IN_BRAKE"
+		(at 289.56 331.47 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "e643c746-4389-5333-85d9-d35c43454231")
+	)
+	(junction
+		(at 284.48 331.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "62554ec6-d4e6-5da2-b71f-f742334ed047")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 284.48 344.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6226b62a-c094-55fe-aba1-741da36fbf9f")
+		(property "Reference" "#PWR132"
+			(at 284.48 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 284.48 349.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.15 1.15)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 284.48 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 284.48 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "27c9da4a-82ac-598e-838d-f61b91ddfa48")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "4B   /   Brake"
+		(exclude_from_sim no)
+		(at 274.32 304.8 0)
+		(effects
+			(font
+				(size 1.48 1.48)
+				(bold yes)
+				(color 0 98 109 1)
+			)
+			(justify left)
+		)
+		(uuid "19d0266c-060f-53ac-b6a5-8f75b9ae9c97")
+	)
+	(text "12 V when pressed"
+		(exclude_from_sim no)
+		(at 274.32 353.06 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "c4144a6d-8a99-51f8-8501-a55b27522758")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 320.04 322.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "37177d1f-2ca3-4f86-90f8-24f075ae9ed5")
+		(property "Reference" "R5"
+			(at 327.66 320.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 327.66 325.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 320.04 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A/C request pull-up (switch to GND, held 12 V)"
+			(at 320.04 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c30d634b-cc82-5c9d-ac23-636305d703de")
+		)
+		(pin "2"
+			(uuid "e231c0ef-d8ae-5fdc-8e69-818bf363feaf")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 320.04 340.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "43c85e06-68f8-5af4-8567-e31f880d68c7")
+		(property "Reference" "R30"
+			(at 327.66 337.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 327.66 342.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 320.04 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A/C request pull-down"
+			(at 320.04 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7e99bb40-9b5b-5651-8903-4e01b0515d8f")
+		)
+		(pin "2"
+			(uuid "283e47ab-10d4-5005-b6f8-aa38cb2fded9")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 320.04 312.42) (xy 320.04 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c220edd-114d-5cc9-96c0-a505180eae7f")
+	)
+	(wire
+		(pts
+			(xy 320.04 326.39) (xy 320.04 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94345f84-d592-5e83-a8f1-d4a7e1296d90")
+	)
+	(wire
+		(pts
+			(xy 320.04 331.47) (xy 320.04 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b9f8504-bfc2-53a7-ab20-01b70cf0c4ba")
+	)
+	(wire
+		(pts
+			(xy 320.04 331.47) (xy 325.12 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf6bc4cc-4970-58d4-8795-d75d5e66cbb6")
+	)
+	(label "IN_AC_REQ"
+		(at 325.12 331.47 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "b2713812-bb7b-5784-8e88-8a3539c9a37c")
+	)
+	(junction
+		(at 320.04 331.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "00db3eec-1b6e-5102-9bbd-17d49fab9e08")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 320.04 344.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "08e32bea-c172-5f01-81bc-77aa1096e8c9")
+		(property "Reference" "#PWR133"
+			(at 320.04 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 320.04 349.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.15 1.15)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 320.04 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 320.04 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2b60516d-9504-58b6-930c-bd0395f64f37")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR133")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "4F   /   A/C request"
+		(exclude_from_sim no)
+		(at 309.88 304.8 0)
+		(effects
+			(font
+				(size 1.48 1.48)
+				(bold yes)
+				(color 0 98 109 1)
+			)
+			(justify left)
+		)
+		(uuid "c54f7c46-575b-5c01-a25f-431b04c76364")
+	)
+	(text "PU fitted"
+		(exclude_from_sim no)
+		(at 309.88 353.06 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "c5e5ad02-1e83-5bd2-8a93-e2db006ae458")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 355.6 322.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "fabdc288-59f0-4c83-aa09-6b13231884a7")
+		(property "Reference" "R25"
+			(at 363.22 320.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 363.22 325.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 355.6 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1O pull-up (held 12 V, fit for a switch to GND)"
+			(at 355.6 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9354cfc2-6f9c-5caf-9a15-176876e95de8")
+		)
+		(pin "2"
+			(uuid "ead31bda-8787-5ba5-8ac1-fe3e833f4f03")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 355.6 340.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "f4b4f395-3a8d-578f-a750-7ad793038207")
+		(property "Reference" "R32"
+			(at 363.22 337.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 363.22 342.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 355.6 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1O pull-down"
+			(at 355.6 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "903d8b11-63a9-51ec-b583-9526d696951c")
+		)
+		(pin "2"
+			(uuid "1ab3b1c3-2b4e-5b74-a1d1-5d7762b2ea77")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 355.6 312.42) (xy 355.6 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fb9ca10-8939-510d-991e-40e7eb32f40b")
+	)
+	(wire
+		(pts
+			(xy 355.6 326.39) (xy 355.6 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81e9cdf3-ae3e-5503-914c-0f6422c05b35")
+	)
+	(wire
+		(pts
+			(xy 355.6 331.47) (xy 355.6 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fd6ec43-6b81-54da-8d97-e94aa3d321ba")
+	)
+	(wire
+		(pts
+			(xy 355.6 331.47) (xy 360.68 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f65a9fd-3e2c-576d-93bf-912cf3d671e7")
+	)
+	(label "IN_BUTTON3"
+		(at 360.68 331.47 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "8d993635-ebe9-55ef-af2b-a137d4e922ad")
+	)
+	(junction
+		(at 355.6 331.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b414deee-942d-5e3f-9a81-43da39b2f469")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 355.6 344.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8ec52d4a-36b6-56ff-92f9-e1ace481d6cb")
+		(property "Reference" "#PWR134"
+			(at 355.6 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 355.6 349.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.15 1.15)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 355.6 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 355.6 344.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a4f3ffb1-1a0e-5d8c-b730-759cd70fdef5")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR134")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "1O   /   Spare (BUTTON3)"
+		(exclude_from_sim no)
+		(at 345.44 304.8 0)
+		(effects
+			(font
+				(size 1.48 1.48)
+				(bold yes)
+				(color 0 98 109 1)
+			)
+			(justify left)
+		)
+		(uuid "da1626d4-1481-5a9d-9344-71bc22926e46")
+	)
+	(text "uaEFI has 10k to GND"
+		(exclude_from_sim no)
+		(at 345.44 353.06 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "b409292f-1252-5974-a9a7-0648b9dfa67a")
+	)
+	(wire
+		(pts
+			(xy 213.36 312.42) (xy 248.92 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "364189ce-1d01-518d-80da-f8d4eec84514")
+	)
+	(wire
+		(pts
+			(xy 248.92 312.42) (xy 284.48 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0d75571-af76-530b-a4cb-b028dc47313c")
+	)
+	(wire
+		(pts
+			(xy 284.48 312.42) (xy 320.04 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ad45437-7812-53f9-8ac3-9e38ab727a4c")
+	)
+	(wire
+		(pts
+			(xy 320.04 312.42) (xy 355.6 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c049e199-3d98-5e85-bdde-7ca4738ce022")
+	)
+	(junction
+		(at 248.92 312.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bd462c3f-e4ad-5f03-90de-4b970ac91a6b")
+	)
+	(junction
+		(at 284.48 312.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "907bee53-b341-5a49-a7db-64ddff48935f")
+	)
+	(junction
+		(at 320.04 312.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2d94ab89-b0ae-5791-b865-1c4caf0e047d")
+	)
+	(symbol
+		(lib_id "misc:+12V_RAW")
+		(at 284.48 312.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c6286f9d-7c80-51f9-bf4c-1347ad2b53c1")
+		(property "Reference" "#PWR135"
+			(at 284.48 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V_RAW"
+			(at 284.48 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.06 1.06)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 284.48 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 284.48 312.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "83aa49b2-49e4-5f9e-a74b-8f600bddde58")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR135")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "All parts here are DNP except R3 and R5."
+		(exclude_from_sim no)
+		(at 266.7 368.3 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "54ee8478-28ef-5b62-a104-b7bc740866cf")
+	)
+	(text "Pull-ups use the held +12V_RAW. KEY_12V would let an"
+		(exclude_from_sim no)
+		(at 266.7 373.38 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "bb0467d9-66ab-575f-97a8-c0e996b2a36e")
+	)
+	(text "input at 12 V reach the ignition sense (A7)."
+		(exclude_from_sim no)
+		(at 266.7 378.46 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "e089e484-1359-53ae-8823-4667e801f528")
+	)
+	(text "Leave R4 open: the brake switch feeds 12 V with the key off."
+		(exclude_from_sim no)
+		(at 266.7 383.54 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "d1806d99-9010-5de0-9610-17662f19b4e0")
+	)
+	(text "Pull-ups: 4.7k or more."
+		(exclude_from_sim no)
+		(at 266.7 388.62 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "c1a7dc5c-bac9-5e0b-ab15-61eb3d5c1c31")
 	)
 )

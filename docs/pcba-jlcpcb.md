@@ -34,7 +34,7 @@ python tools/make_pcba.py
 | `uaefi-adapter-NB2-a-CPL.csv` | 同じ 35 点の位置と向き。原点は基板の左下、mm |
 
 - **LCSC 番号と向きの補正は [tools/pcba-parts.csv](../tools/pcba-parts.csv) に持たせた** (回路図のフィールドではない)。実装 / 手はんだ / DNP の区分もここにある。スクリプトは、DRC、ERC、基準のネットリスト、部品表と回路図の照合が全部通ったときだけファイルを作る。
-- 確かめたこと: ドリルの穴数が基板と一致 (メッキ 511 = 部品穴 341 + ビア 170、メッキなし 16)、外形が 154 × 159 mm、BOM と CPL の番号が一致、向きを変えると壊れる 8 点の向き ([3.3](#33-部品の向きの補正))。
+- 確かめたこと: ドリルの穴数が基板と一致 (メッキ 515 = 部品穴 341 + ビア 174、メッキなし 16)、外形が 154 × 159 mm、BOM と CPL の番号が一致、向きを変えると壊れる 8 点の向き ([3.3](#33-部品の向きの補正))。
 
 **発注画面 (https://cart.jlcpcb.com/jp/quote) の設定**。書いていない項目は初期値のまま。
 
@@ -151,7 +151,7 @@ python tools/make_pcba.py
 |---|---|---|
 | JLCPCB に実装させる (SMT) | 35 点、21 種類 | C1〜C7、D1〜D6、F1〜F4、F6、F7、J7、R3、R5、R6、R13〜R20、R23、R24、U1、U2 |
 | ユーザーが手はんだ | 5 点 + M1 のヘッダ類 | P1、K1、J4、J5、J6、M1 のヘッダ類 (89 点のうち使うもの) |
-| 未実装 (DNP) | 6 点 | F5、J3、R4、R7、R25、R26 |
+| 未実装 (DNP) | 12 点 | F5、J3、R4、R7、R25〜R32 |
 | 部品がない (パッドや銅箔だけ) | 9 点 | G1、G2、JP7、M1、P3、P8、P32、TP1、TP2 |
 
 - 35 点のはんだ付けは 98 点 (J7 の 20 点を含む)。
@@ -177,7 +177,7 @@ python tools/make_pcba.py
 | F2、F3、F6、F7 | 5A (2026-12-22 に決定) | `hellen-one-common:PAD-1206-PAD` | 実装 | C553924 (SART S1206-F-5.0A、5A 32V) | Extended | 在庫 3942、0.059。**Hellen rev f が F1〜F6 に使っている番号**。別候補: C182446 (lanson 12H1500D、5A、在庫 3368、0.039。uaEFI、NA6 が使用)、C99541 (Littelfuse 0437005.WR、5A 35V、在庫 3235、0.13) |
 | F4 | 3A (2026-12-22 に決定) | `hellen-one-common:PAD-1206-PAD` | 実装 | C99539 (Littelfuse 0437003.WR、3A 32V) | Extended | 在庫 4405 (2026-12-22)。別候補: C845163 (SART S1206-F-3.0A、在庫 9165) |
 | J7 | USB_C | `kicad6-libraries:USB_C` | 実装 | C2927038 (DEALON USB-TYPE-C-018) | Extended | 在庫 14.5 万、0.063。**uaEFI の J9 と同じ番号・同じフットプリント**。別候補: C319148 (XKB U262-161N-4BVC11、在庫 2.9 万、0.41。フットプリントの説明に書かれている元の部品) |
-| R3 | 4.7k | `hellen-one-common:R0805` | 実装 | C17673 | Basic | 在庫 516 万、0.002 |
+| R3、R5 | 4.7k | `hellen-one-common:R0805` | 実装 | C17673 | Basic | 在庫 516 万、0.002 |
 | R6 | 0R | `hellen-one-common:R0805` | 実装 | C17477 | Basic | 在庫 520 万、0.003 |
 | R13、R14 | 1k | `hellen-one-common:R0805` | 実装 | C17513 | Basic | 在庫 3270 万、0.003 |
 | R15、R16 | 10k | `hellen-one-common:R0805` | 実装 | C17414 | Basic | 在庫 3665 万、0.003 |
@@ -212,10 +212,9 @@ LCSC 番号は、部品を買うときの手がかりとして載せた。JLCPCB
 |---|---|---|---|---|---|---|
 | F5 | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | DNP | (載せるなら F1〜F3 と同じ) | - | オプションポートの 12V。使うときに付ける |
 | J3 | 43045-0612 | `Connector_Molex:Molex_Micro-Fit_3.0_43045-0612_2x03_P3.00mm_Vertical` | DNP | C234188 (Molex、在庫 1.5 万、0.62) | Extended | DNP の印が旧式のフィールド (`MyComment` = `DNP`) で、KiCad の DNP 属性ではない ([4 節](#4-設計側で直す必要がありそうな点) の 8 番) |
-| R5 | 1k | `hellen-one-common:R0805` | 実装 (2026-12-22 に決定) | C17513 | Basic | A/C 要求のプルアップ |
-| R4 | 1k | `hellen-one-common:R0805` | DNP | (載せるなら C17513) | Basic | ブレーキのプルアップ。JDM は 12V が入る方式なので不要 |
+| R4、R25、R27 | 4.7k | `hellen-one-common:R0805` | DNP | (載せるなら C17673) | Basic | スイッチ入力 (4B、1O、4H) のプルアップ |
+| R28〜R32 | 10k | `hellen-one-common:R0805` | DNP | (載せるなら C17414) | Basic | スイッチ入力 (4C、4B、4F、4H、1O) のプルダウン |
 | R7 | TBD | `hellen-one-common:R0805` | DNP | - | - | MAF のプルダウン。値が未定 |
-| R25 | 1k | `hellen-one-common:R0805` | DNP | (C17513) | Basic | 1O のプルアップ |
 | R26 | 2.7k | `hellen-one-common:R0805` | DNP | (C17530、在庫 145 万) | Basic | 1Q のプルアップ |
 | G1、G2 | PROTO_AREA | `kicad6-libraries:PROTO_AREA` | 部品なし | - | - | プロトエリア |
 | JP7 | SolderJumper_2_Bridged | `Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm` | 部品なし | - | - | 銅箔で短絡ずみ。BOM と位置ファイルの対象外 |
@@ -256,8 +255,8 @@ LCSC 番号は、部品を買うときの手がかりとして載せた。JLCPCB
 
 - JLCPCB は、BOM にあって発注画面で選んだ部品だけを載せる ([FAQ Part 2 の 7](https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2))。DNP の部品は、BOM から外す (LCSC 番号を空にする) だけでよい。
 - R7 (値 `TBD`) は、値が決まるまで DNP のまま。実機で MAF の出力を見て決めるので、PCBA には入れられない。
-- R4、R25、R26、F5 は、つなぐ機器や車両の方式が決まってから手はんだする。0805 と 1206 なので、あとからでも付けられる。
-- R5 (A/C 要求のプルアップ) は、実装すると決まった (2026-12-22)。Basic 品 (C17513) なので追加の費用はほぼない。
+- R4、R25〜R32、F5 は、つなぐ機器や車両の方式が決まってから手はんだする。0805 と 1206 なので、あとからでも付けられる。
+- R5 (A/C 要求のプルアップ) は、実装すると決まった (2026-12-22)。2027-01-01 に 4.7k へ変え、R3 と同じ Basic 品 (C17673) になったので追加の費用はほぼない。
 - 逆に、JLCPCB に載せさせたあとで外す可能性があるのは R6 (0Ω)。0805 で、手で外せる。
 
 ### 2.5 Fuse-Pad と Jumper に載せるもの

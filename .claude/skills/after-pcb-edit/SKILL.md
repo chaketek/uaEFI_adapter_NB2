@@ -47,7 +47,7 @@ python tools/check_tracks.py uaefi-adapter-NB2.kicad_pcb
 
 ## 3. スクリプトでは分からないこと
 
-- KiCad の画面で F8 を開き、変更 0 件を見る (ユーザーに頼む)。
+- KiCad の画面で F8 を開き、変更 0 件を見る (ユーザーに頼む)。「P1 のシンボルの関連付けを…変更します」の 1 件だけなら実害はない (CLAUDE.md の「作業上の注意」)。
 - 動かした部品の周りを画像で見る: `kicad-cli pcb render --side top -o build/fab/top.png build/fab/work/uaefi-adapter-NB2.kicad_pcb`。シルクの重なり、コネクタの向き、基板端との距離。
 - デカップリングの GND ビアなど、部品のそばに要るものが遠ざかっていないか (CLAUDE.md の「作業 F」)。
 
