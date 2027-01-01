@@ -15818,7 +15818,7 @@
 		)
 		(uuid "0555d61d-9de4-441b-8973-0a139ad53d5d")
 	)
-	(text "D2 blocks a reversed battery. Open JP7 to disable the hold. Only A8 and U2 use +12V_RAW. D5 and D6 return the coil current to 4AF."
+	(text "D2 blocks a reversed battery. Open JP7 to disable the hold. Only A8, U2 and the switch pull-ups use +12V_RAW. D5 and D6 return the coil current to 4AF."
 		(exclude_from_sim no)
 		(at 311.15 210.82 0)
 		(effects
@@ -23332,16 +23332,6 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 124.46) (xy 506.73 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f05d7743-b3fa-5e74-be1a-91887b0e1ea4")
-	)
-	(wire
-		(pts
 			(xy 355.6 144.78) (xy 375.92 144.78)
 		)
 		(stroke
@@ -25238,5 +25228,393 @@
 			(justify left)
 		)
 		(uuid "c1a7dc5c-bac9-5e0b-ab15-61eb3d5c1c31")
+	)
+	(wire
+		(pts
+			(xy 355.6 124.46) (xy 401.32 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eaba40ad-06c6-59d9-8c50-676b0aa0601d")
+	)
+	(wire
+		(pts
+			(xy 401.32 124.46) (xy 421.64 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f1b8199-6235-566d-8a3d-22d70bd597d2")
+	)
+	(wire
+		(pts
+			(xy 421.64 124.46) (xy 506.73 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa6acdf6-07fe-5987-acbe-e7573f08d56d")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 401.32 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "07a730a0-3e1c-5347-96ab-55a076372038")
+		(property "Reference" "R33"
+			(at 408.94 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 408.94 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 401.32 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 401.32 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "KEY_12V pull-down (drains the diode leakage while held)"
+			(at 401.32 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e624c813-6b3d-52cd-b5ad-e886aaaf4a68")
+		)
+		(pin "2"
+			(uuid "07c61419-5c32-5358-a7dc-403f55ca0a70")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 401.32 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d4595116-62aa-58d6-87ec-d0d94650a470")
+		(property "Reference" "#PWR136"
+			(at 401.32 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 401.32 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.15 1.15)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 401.32 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 401.32 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 401.32 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "204751ad-c927-55a2-bc74-994ae65fbe61")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR136")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 401.32 124.46) (xy 401.32 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fee2ee7-a3f0-5fe5-b43d-e4e64735017c")
+	)
+	(junction
+		(at 401.32 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5749d7a1-2862-52ab-9da6-15fa8bba896b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 421.64 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e96e0793-8658-5457-a2cc-13d1bbac329d")
+		(property "Reference" "R34"
+			(at 429.26 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 429.26 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "hellen-one-common:R0805"
+			(at 421.64 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 421.64 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "KEY_12V pull-down (drains the diode leakage while held)"
+			(at 421.64 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "606eff9a-67bd-5ea0-904b-0a15d57ac55e")
+		)
+		(pin "2"
+			(uuid "202bdc93-8605-5a09-8e0c-e5f18806e349")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "R34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 421.64 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b1666b5-efb5-5623-88b6-87d69a81f71c")
+		(property "Reference" "#PWR137"
+			(at 421.64 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 421.64 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.15 1.15)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 421.64 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 421.64 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 421.64 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fcf5e2da-3e2b-5b93-9f70-c9a5fe33d0db")
+		)
+		(instances
+			(project "uaefi-adapter-NB2"
+				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
+					(reference "#PWR137")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 421.64 124.46) (xy 421.64 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82f16e9d-8dac-5292-8c4d-3f3617ffa0a4")
+	)
+	(junction
+		(at 421.64 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "25a44e69-a61f-57c4-8ecb-9f6888ecbe5a")
+	)
+	(text "Drains the uaEFI diode leakage while held"
+		(exclude_from_sim no)
+		(at 436.88 130.81 0)
+		(effects
+			(font
+				(size 1.45 1.45)
+				(color 65 83 98 1)
+			)
+			(justify left)
+		)
+		(uuid "9cafdabe-83ba-5803-aaa8-dfcf88970cb3")
 	)
 )

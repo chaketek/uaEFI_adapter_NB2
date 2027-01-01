@@ -352,6 +352,8 @@
 | D4 | Device:D_Schottky | PMEG6030ELP | `Diode_SMD:D_SOD-128` | 実装 | K=`+12V_RAW`, A=`/KEY_12V` | 4AF から A8 への合流 (2026-12-22) |
 | D5 | Device:D_Schottky | B5819W | `Diode_SMD:D_SOD-123` | 実装 | K=`/2P`, A=`/OUT_IAC` | ISC のコイルの還流 (2026-12-22) |
 | D6 | Device:D_Schottky | B5819W | `Diode_SMD:D_SOD-123` | 実装 | K=`/4D`, A=`/OUT_VVT` | OCV のコイルの還流 (2026-12-22) |
+| R33 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`/KEY_12V`, 2=`GND` | 保持中に KEY_12V へ出る漏れ電流を逃がす (2027-01-01) |
+| R34 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`/KEY_12V`, 2=`GND` | 保持中に KEY_12V へ出る漏れ電流を逃がす (2027-01-01) |
 | F6 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/KEY_12V`, 2=`/WBO_HTR+` | LSU 4.9 のヒータの 12V (2026-12-22)。M1 の E1 は未接続 |
 | F7 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/KEY_12V`, 2=`/CAN_12V` | J3 (CAN コネクタ) の 4 番の 12V (2026-12-23) |
 | J7 | misc:USB_C | USB_C | `kicad6-libraries:USB_C` | 実装 | A4/A9/B4/B9=`/USB_VBUS`, A6/B6=`/USB_D+`, A7/B7=`/USB_D-`, A5=`Net-(J7-CC1)`, B5=`Net-(J7-CC2)`, A1/A12/B1/B12/S1=`GND`, A8/B8=未接続 | USB-C (2026-12-21。uaEFI の J9 と同じ部品。右辺に固定) |

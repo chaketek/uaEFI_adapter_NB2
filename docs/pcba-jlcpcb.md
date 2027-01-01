@@ -11,7 +11,7 @@
 
 - **できる。Economic PCBA の条件に入る** (確認済み)。4 層、1.6 mm、緑、部品はすべて表面、最小部品は 0805、最小ピッチは 0.5 mm (USB-C)。Standard PCBA にする理由は、今のところない。
 - **2026-12-22 に見積もり用のファイルを作り、点数と費用を今の回路に合わせた**。作り方と発注画面の設定は [見積もりの材料と手順](#見積もりの材料と手順-2026-12-22)。
-- **JLCPCB に載せさせるのは SMD の 35 点 (21 種類)**。車両コネクタ P1、リレー K1、Molex のコネクタ、M1 のヘッダ類は手はんだ、という前提でそのまま成り立つ。J7 (USB-C) は、uaEFI 本体と同じ LCSC 部品 (C2927038) が Economic で載る。
+- **JLCPCB に載せさせるのは SMD の 37 点 (21 種類)**。車両コネクタ P1、リレー K1、Molex のコネクタ、M1 のヘッダ類は手はんだ、という前提でそのまま成り立つ。J7 (USB-C) は、uaEFI 本体と同じ LCSC 部品 (C2927038) が Economic で載る。
 - **いちばん効く条件は 3 つ**。
   1. **Extended 部品の種類数**。Economic では Extended 1 種類ごとに 3.07 ドルかかる。今の案は 11 種類で 33.77 ドル。実装の固定費 (段取り 8.18 ドル + ステンシル 1.53 ドル) より大きい。
   2. **部品の在庫**。U2 (TPS7B8601QKVURQ1) は JLCPCB の在庫が **3 個だけ**。Q2 / Q3 の ZXMS6005SGTA は **在庫 1 個で、実質なし** (2026-12-22 に、在庫のある ZXMS6005DGTA へ変更済み)。
@@ -30,11 +30,11 @@ python tools/make_pcba.py
 | ファイル (`build/fab/`、Git の管理対象外) | 中身 |
 |---|---|
 | `uaefi-adapter-NB2-a-gerber.zip` | 銅箔 4 層、レジスト、シルク、ペースト、外形、ドリル (PTH / NPTH)。13 ファイル |
-| `uaefi-adapter-NB2-a-BOM.csv` | SMD 35 点、21 行 (= 21 種類) |
-| `uaefi-adapter-NB2-a-CPL.csv` | 同じ 35 点の位置と向き。原点は基板の左下、mm |
+| `uaefi-adapter-NB2-a-BOM.csv` | SMD 37 点、21 行 (= 21 種類) |
+| `uaefi-adapter-NB2-a-CPL.csv` | 同じ 37 点の位置と向き。原点は基板の左下、mm |
 
 - **LCSC 番号と向きの補正は [tools/pcba-parts.csv](../tools/pcba-parts.csv) に持たせた** (回路図のフィールドではない)。実装 / 手はんだ / DNP の区分もここにある。スクリプトは、DRC、ERC、基準のネットリスト、部品表と回路図の照合が全部通ったときだけファイルを作る。
-- 確かめたこと: ドリルの穴数が基板と一致 (メッキ 515 = 部品穴 341 + ビア 174、メッキなし 16)、外形が 154 × 159 mm、BOM と CPL の番号が一致、向きを変えると壊れる 8 点の向き ([3.3](#33-部品の向きの補正))。
+- 確かめたこと: ドリルの穴数が基板と一致 (メッキ 516 = 部品穴 341 + ビア 175、メッキなし 19)、外形が 154 × 159 mm、BOM と CPL の番号が一致、向きを変えると壊れる 8 点の向き ([3.3](#33-部品の向きの補正))。
 
 **発注画面 (https://cart.jlcpcb.com/jp/quote) の設定**。書いていない項目は初期値のまま。
 
@@ -46,7 +46,7 @@ python tools/make_pcba.py
 | 銅厚 | 外層 1 oz、内層 0.5 oz |
 | ビア | Tented。最小穴径 0.3 mm |
 | PCB Assembly | 有効にする。Economic、Top Side、2 枚か 5 枚 |
-| Tooling holes | Added by JLCPCB (見積もりではこれでよい。発注前に、自分で置くかを決める) |
+| Tooling holes | **Added by Customer** (2027-01-01 に 3 個置いた) |
 | Confirm Parts Placement | Yes (0.45 ドル) |
 | BOM / CPL | 上の 2 つの CSV を入れる |
 
@@ -121,7 +121,7 @@ python tools/make_pcba.py
 
 | 項目 | JLCPCB の要求 | 今の基板 | 足りないもの |
 |---|---|---|---|
-| ツーリング穴 | **Economic では必須**。直径 1.152 mm のメッキなし穴を 2〜3 個、対角の隅に、できるだけ離して。レジストの逃げ 0.148 mm。置いていなければ JLCPCB が足す ([出どころ](https://jlcpcb.com/help/article/how-to-add-tooling-holes-for-pcb-assembly-order)) | ない | 自分で置くか、JLCPCB に任せるかを決める。任せると、場所を選べない (全面が GND と電源のゾーンなので、配線の近くに開けられるおそれがある) |
+| ツーリング穴 | **Economic では必須**。直径 1.152 mm のメッキなし穴を 2〜3 個、対角の隅に、できるだけ離して。レジストの逃げ 0.148 mm。置いていなければ JLCPCB が足す ([出どころ](https://jlcpcb.com/help/article/how-to-add-tooling-holes-for-pcb-assembly-order)) | **ある** (2027-01-01 に 3 個置いた。H10〜H12) | 発注画面で「Added by Customer」を選ぶ |
 | フィデューシャル | Economic は不要。Standard は必要 (銅の丸 1 mm、レジスト開口 2 mm、3〜4 個、基板端から 3.35 mm 以上)。FAQ には「JLCPCB が足す」とある ([出どころ](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)) | ない | Economic なら不要 |
 | エッジレール | Economic は不要。Standard は必要 (幅 5 mm 以上) | ない | Economic なら不要 |
 | 部品と基板端の距離 | 規約: 部品の本体と基板端は **2.5 mm 以上** ([Terms 2-3](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service))。Economic の注意書き: 面付けして切り離すので、配線と部品は端から **0.3 mm より離す** ([FAQ Part 2 の 14](https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2)) | J7 の差し込み口は端から 0.33 mm 内側。D1 はパッドの外端が端から約 1.1 mm、本体が約 2.2 mm。ほかの SMD は 2.5 mm 以上離れている | 下の説明 |
@@ -149,12 +149,12 @@ python tools/make_pcba.py
 
 | 扱い | 点数 | 部品 |
 |---|---|---|
-| JLCPCB に実装させる (SMT) | 35 点、21 種類 | C1〜C7、D1〜D6、F1〜F4、F6、F7、J7、R3、R5、R6、R13〜R20、R23、R24、U1、U2 |
+| JLCPCB に実装させる (SMT) | 37 点、21 種類 | C1〜C7、D1〜D6、F1〜F4、F6、F7、J7、R3、R5、R6、R13〜R20、R23、R24、R33、R34、U1、U2 |
 | ユーザーが手はんだ | 5 点 + M1 のヘッダ類 | P1、K1、J4、J5、J6、M1 のヘッダ類 (89 点のうち使うもの) |
 | 未実装 (DNP) | 12 点 | F5、J3、R4、R7、R25〜R32 |
 | 部品がない (パッドや銅箔だけ) | 9 点 | G1、G2、JP7、M1、P3、P8、P32、TP1、TP2 |
 
-- 35 点のはんだ付けは 98 点 (J7 の 20 点を含む)。
+- 37 点のはんだ付けは 102 点 (J7 の 20 点を含む)。
 
 ### 2.2 部品の表
 
@@ -177,7 +177,7 @@ python tools/make_pcba.py
 | F2、F3、F6、F7 | 5A (2026-12-22 に決定) | `hellen-one-common:PAD-1206-PAD` | 実装 | C553924 (SART S1206-F-5.0A、5A 32V) | Extended | 在庫 3942、0.059。**Hellen rev f が F1〜F6 に使っている番号**。別候補: C182446 (lanson 12H1500D、5A、在庫 3368、0.039。uaEFI、NA6 が使用)、C99541 (Littelfuse 0437005.WR、5A 35V、在庫 3235、0.13) |
 | F4 | 3A (2026-12-22 に決定) | `hellen-one-common:PAD-1206-PAD` | 実装 | C99539 (Littelfuse 0437003.WR、3A 32V) | Extended | 在庫 4405 (2026-12-22)。別候補: C845163 (SART S1206-F-3.0A、在庫 9165) |
 | J7 | USB_C | `kicad6-libraries:USB_C` | 実装 | C2927038 (DEALON USB-TYPE-C-018) | Extended | 在庫 14.5 万、0.063。**uaEFI の J9 と同じ番号・同じフットプリント**。別候補: C319148 (XKB U262-161N-4BVC11、在庫 2.9 万、0.41。フットプリントの説明に書かれている元の部品) |
-| R3、R5 | 4.7k | `hellen-one-common:R0805` | 実装 | C17673 | Basic | 在庫 516 万、0.002 |
+| R3、R5、R33、R34 | 4.7k | `hellen-one-common:R0805` | 実装 | C17673 | Basic | 在庫 516 万、0.002 |
 | R6 | 0R | `hellen-one-common:R0805` | 実装 | C17477 | Basic | 在庫 520 万、0.003 |
 | R13、R14 | 1k | `hellen-one-common:R0805` | 実装 | C17513 | Basic | 在庫 3270 万、0.003 |
 | R15、R16 | 10k | `hellen-one-common:R0805` | 実装 | C17414 | Basic | 在庫 3665 万、0.003 |
@@ -298,7 +298,7 @@ JLCPCB が受け取る形 ([BOM](https://jlcpcb.com/help/article/bill-of-materia
 
 **この基板には「KiCad から直接出す」ほうが向く**。
 
-- JLCPCB に載せさせるのは 21 種類・35 点だけで、M1 のヘッダ類は手はんだの前提。合成の利点 (モジュールの BOM / CPL が自動で足される) を使わない。
+- JLCPCB に載せさせるのは 21 種類・37 点だけで、M1 のヘッダ類は手はんだの前提。合成の利点 (モジュールの BOM / CPL が自動で足される) を使わない。
 - 基板単体の発注では「KiCad から直接出した Gerber で足りる」と確認ずみ (CLAUDE.md の「ツールチェーン」)。PCBA でも、同じ Gerber に BOM と CPL を足すだけになる。
 - `Create Board` は生成物をリポジトリにコミットする。ほかの担当者が同じリポジトリで作業している今は、手元で作れるほうが扱いやすい。
 - 欠点は、列名と回転を直す小さなスクリプトを自分で持つこと。2026-12-22 に `tools/make_pcba.py` として作った。
@@ -333,7 +333,7 @@ kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --side 
 
 ### 3.2 回路図に入れるフィールド
 
-- **`LCSC`** (Template と hellen-one の流儀。今ある 4 点もこの名前)。2.2 の表で「実装」にした 21 種類・35 点に入れる。**見積もりは `tools/pcba-parts.csv` で足りるので、必須ではなくなった** (2026-12-22)。
+- **`LCSC`** (Template と hellen-one の流儀。今ある 4 点もこの名前)。2.2 の表で「実装」にした 21 種類・37 点に入れる。**見積もりは `tools/pcba-parts.csv` で足りるので、必須ではなくなった** (2026-12-22)。
 - 値 (`Value`) を具体的にする: JP1 / JP3 の「Jumper」。BOM の Comment になり、JLCPCB の担当者が部品と照らす手がかりになる。R19 / R20 の「0.1%」も値か別のフィールドに書く。
 - 入れ方は 2 通り。
   - KiCad の画面: 回路図エディタの「シンボルフィールドの一括編集」で `LCSC` の列を足して入力する。そのあと「回路図から PCB を更新」(F8)。
@@ -382,7 +382,7 @@ JLCPCB の 0° は「テープに入っている向き」で、KiCad のフッ�
 | 2 | **高** (**対応済み**: 2026-12-22 に `tools/pcba-parts.csv` に入れた) | LCSC 番号が入っていない | 入っているのは J4、JP15、Q2、Q3 だけ。PCBA には 21 種類ぶんが要る | [2.2](#22-部品の表) の候補を `LCSC` フィールドに入れる。基板のフットプリントにも同じフィールドを足す |
 | 3 | **高** | Q2 / Q3 と U2 の在庫 | C174042 (ZXMS6005SGTA) は在庫 1 個。C5220148 (TPS7B8601QKVURQ1) は在庫 3 個 | Q2 / Q3 は 1 番の対応 (ZXMS6005DGTA、在庫 1009) で解消した。U2 は、実装を 2 枚にする、取り寄せる、手はんだにする、のどれか |
 | 4 | 中 | ヒューズの値 | 2026-12-22 に解決 (F1 10A、F2 / F3 / F6 / F7 5A、F4 3A) | - |
-| 5 | 中 | ツーリング穴がない | Economic では必須。なければ JLCPCB が足すが、場所を選べない | 1.152 mm のメッキなし穴を 2〜3 個、配線のない場所に自分で置く (発注時に「Added by Customer」)。置く場所の候補は調べていない |
+| 5 | 中 (**対応済み**: 2027-01-01 に 3 個置いた) | ツーリング穴がない | Economic では必須。なければ JLCPCB が足すが、場所を選べない | 1.152 mm のメッキなし穴を 2〜3 個、配線のない場所に自分で置く (発注時に「Added by Customer」)。置く場所の候補は調べていない |
 | 6 | 中 | J7 が基板端に近い | 規約の 2.5 mm を満たさない。Economic の 0.3 mm は満たすが、余裕は 0.03 mm | 位置はユーザーの決定で固定。JLCPCB の判定を待ち、断られたら Standard + エッジレールにする。先に問い合わせる手もある |
 | 7 | 低 | `hellen-one-common:C0805` に SMD の属性がない | C1 / C2 / C3 / C5 が、位置ファイルの `--smd-only` や、SMD だけを拾う道具から落ちる | 基板上の 4 点の属性を SMD にする (サブモジュールのライブラリは変えない)。または `--smd-only` を使わない |
 | 8 | 低 | J3 の DNP が旧式 | `MyComment` = `DNP` だけで、KiCad の DNP 属性がない。直接出す BOM に行が残る (番号が空なので実装はされない) | DNP 属性を付ける。`netlist-baseline.txt` のフラグが変わるので基準を更新する |
@@ -396,7 +396,7 @@ JLCPCB の 0° は「テープに入っている向き」で、KiCad のフッ�
 
 ## 5. 費用の目安
 
-**2027-01-01 に、今の部品構成 (SMD 35 点、21 種類) で計算し直した** (単価は 2026-12-22 のまま)。実装の料金は [PCB Assembly Cost](https://jlcpcb.com/help/article/pcb-assembly-price) (2026-10-22 更新)、部品の単価は 2026-12-22 の部品ページ、基板代と送料は 2026-12-22 の見積もり画面。Gerber や BOM を入れた正式な見積もりではない。
+**2027-01-01 に、今の部品構成 (SMD 37 点、21 種類) で計算し直した** (単価は 2026-12-22 のまま)。実装の料金は [PCB Assembly Cost](https://jlcpcb.com/help/article/pcb-assembly-price) (2026-10-22 更新)、部品の単価は 2026-12-22 の部品ページ、基板代と送料は 2026-12-22 の見積もり画面。Gerber や BOM を入れた正式な見積もりではない。
 
 ### 合計 (ドル、基板 5 枚)
 
@@ -450,7 +450,7 @@ U2 5.19、U1 1.06、C4 / C7 0.97、R19 0.39、D4 0.35、D1 0.30、ヒューズ 5
 
 | 番号 | 決めること | 選択肢と、勧める案 |
 |---|---|---|
-| 1 | PCBA にするか | 全部手はんだのままでも作れる。PCBA にすると、J7 (0.5 mm ピッチ) と SMD 35 点の手はんだがなくなる。基板代と別に約 69 ドル (2 枚) |
+| 1 | PCBA にするか | **する予定** (2027-01-01、ユーザー)。全部手はんだのままでも作れる。PCBA にすると、J7 (0.5 mm ピッチ) と SMD 37 点の手はんだがなくなる。基板代と別に約 69 ドル (2 枚) |
 | 2 | **Q2 / Q3 をどう直すか** ([4 節](#4-設計側で直す必要がありそうな点) の 1 番) | **不要になった (2027-01-01 に Q2 / Q3 を外した)**。2026-12-22 の決定は (a)。選択肢は (a) ZXMS6005DGTA に変える (勧める。配線が変わらず、在庫もある)、(b) フットプリントを変える、(c) NCV8402A に変える。**PCBA にしない場合でも決める必要がある** |
 | 3 | 実装する枚数 | 2 枚 (U2 まで載る) か、5 枚 (U2 だけ自分で付ける)。費用はほぼ同じ |
 | 4 | U2 の調達 | 在庫 3 個のうちに発注する / 取り寄せる / U2 だけ手はんだにして別に買う。**急がなければ、取り寄せで 5 枚とも実装できる見込み** (2026-12-22): 部品ページで 4 個以上を入れると Pre-order になる (最小 2 個、目安 5.19 ドル)。JLCPCB の倉庫に届いてから PCBA を発注する。支払い後 (Pre-order は見積もり確定後) は取り消せず、不足が 3 個未満だと補充ではなく返金になるので、7〜8 個頼む。Pre-order と Global Sourcing (9〜15 日) の在庫は、同じ注文で混ぜられない。出どころ: [Pre-order](https://jlcpcb.com/help/article/pre-ordering-parts-terms-conditions)、[Global Sourcing](https://jlcpcb.com/help/article/global-sourcing-parts-order-terms-conditions) |
@@ -459,7 +459,7 @@ U2 5.19、U1 1.06、C4 / C7 0.97、R19 0.39、D4 0.35、D1 0.30、ヒューズ 5
 | 7 | J7 の部品 | C2927038 (uaEFI と同じ。勧める) か、C319148 (XKB の元の品番、0.41 ドル) |
 | 8 | M1 のヘッダ類と J4〜J6 | 手はんだ (勧める) か、JLCPCB に載せさせるか |
 | 9 | 表面処理 | 無鉛 HASL か ENIG。0.5 mm ピッチの J7 と手はんだのしやすさでは ENIG が有利、費用は無鉛 HASL が 13.80 ドル安い (2026-12-22) |
-| 10 | ツーリング穴 | 自分で置く (勧める) か、JLCPCB に任せるか |
+| 10 | ツーリング穴 | **自分で置いた** (2027-01-01、ユーザー)。発注画面で「Added by Customer」を選ぶ |
 | 11 | BOM / CPL の作り方 | KiCad から直接出す形で、`tools/make_pcba.py` を作った (2026-12-22) |
 | 12 | R5 などの DNP | R5 は実装に決定 (2026-12-22)。ほかは DNP のまま |
 

@@ -51,6 +51,8 @@ C R3 | 4.7k | hellen-one-common:R0805 |
 C R30 | 10k | hellen-one-common:R0805 | dnp
 C R31 | 10k | hellen-one-common:R0805 | dnp
 C R32 | 10k | hellen-one-common:R0805 | dnp
+C R33 | 4.7k | hellen-one-common:R0805 | 
+C R34 | 4.7k | hellen-one-common:R0805 | 
 C R4 | 4.7k | hellen-one-common:R0805 | dnp
 C R5 | 4.7k | hellen-one-common:R0805 | 
 C R6 | 0R | hellen-one-common:R0805 | 
@@ -415,6 +417,10 @@ P R31.1 | /IN_NEUTRAL
 P R31.2 | GND
 P R32.1 | /IN_BUTTON3
 P R32.2 | GND
+P R33.1 | /KEY_12V
+P R33.2 | GND
+P R34.1 | /KEY_12V
+P R34.2 | GND
 P R4.1 | +12V_RAW
 P R4.2 | /IN_BRAKE
 P R5.1 | +12V_RAW

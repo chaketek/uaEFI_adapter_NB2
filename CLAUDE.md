@@ -37,7 +37,7 @@
   - 純正のフロント / リア O2 センサとヒータは配線しない。
   - LSU 4.9 は uaEFI 内蔵のワイドバンドコントローラ (E1〜E6) に、アダプタに追加する専用コネクタでつなぐ。
   - コネクタは Molex Mini-Fit Jr 5569-06A2 (2x3、uaEFI 単体版の J3 と同じ)。
-- 部品実装 (PCBA) はしない。基板単体で発注し、部品は手はんだ。
+- **部品実装 (PCBA) を JLCPCB に頼む予定** (2027-01-01、ユーザー。それまでは全部手はんだの方針だった)。SMD 37 点・21 種類を実装させ、P1、K1、J4〜J6、M1 のヘッダ類は手はんだ。実装する枚数は未決定。
 - **基板は 4 層にする** (ユーザーが Astra に指定した。2026-12-21 に再確認)。
   - F.Cu / B.Cu は配線、In1.Cu は GND の全面ゾーン、In2.Cu は電源 (`KEY_12V` と `+12V_RAW` の 2 つのゾーン + 残りは GND)。
   - 製造条件 (発注先、板厚、内層の銅厚) は未確定。引き継ぎ文書では、板厚 1.6 mm、外層 35 µm、内層 17.5 µm を仮の値にしている。
@@ -85,7 +85,7 @@
 - **KiCad 10.0** (ローカルは 10.0.3)。hellen-one の CI も KiCad 10 を使うので、同じバージョンに揃える。
 - **CI の状態 (2026-11-04)**:
   - **Create Board は GitHub 上で無効化してある** (`gh workflow disable`)。
-    - PCBA をしない方針で、KiCad から直接出力した Gerber で足りるため。
+    - KiCad から直接出力した Gerber と、`tools/make_pcba.py` の BOM / CPL で足りるため。
     - 必要になったら `gh workflow enable "Create Board"` で有効に戻すか、Actions 画面から手動で実行する。
   - 毎日動く「Update hellen-one Reference」「Update kicad6-library Reference」は有効のまま。
     - 上流が更新されると、bot がサブモジュールの参照を上げるコミットを `main` に入れる。
@@ -222,7 +222,10 @@
   - Hellen の部品を写すときは、この基板での役目があるかを先に確かめる。
   - 作業 P の時点で 711 セグメント、ビア 170 個。部品 55 点・367 ピン。DRC 0 件、**ERC 0 件**、未配線 0、パリティ 0。
 - **作業 Q: スイッチ入力のすべてに、プルアップとプルダウンのパッドを付けた** (2027-01-01、ユーザーの決定)。R3 / R4 / R5 / R25 のプルアップ先を +5VP から `+12V_RAW` へ変えて 4.7k にそろえ、R27〜R32 を足した。結果は [docs/layout-result-4layer.md](docs/layout-result-4layer.md) の「作業 Q」。
-  - 今は 722 セグメント、ビア 174 個。部品 61 点・379 ピン (基準のネットリストも更新)。DRC 0 件、ERC 0 件、未配線 0、パリティ 0。KiCad の画面での F8 は未確認。
+  - 作業 Q の時点で 722 セグメント、ビア 174 個。部品 61 点・379 ピン。DRC 0 件、ERC 0 件、未配線 0、パリティ 0。
+- **作業 S: `KEY_12V` と GND の間に R33 / R34 (4.7k × 2) を足した** (2027-01-01、ユーザーの決定)。保持中に uaEFI の中の B5819W (4〜5 本) から漏れる電流を逃がし、キー OFF の検出を守る。外さない。理由は [docs/power-hold.md](docs/power-hold.md) の「逆向きの電流」、結果は [docs/layout-result-4layer.md](docs/layout-result-4layer.md) の「作業 S」。
+- **作業 T: JLCPCB の実装用のツーリング穴 3 個 (H10〜H12) と、ヒューズ定格のシルクを足した** (2027-01-01、ユーザーの決定)。配線は変えていない。発注画面では「Tooling holes: Added by Customer」を選ぶ。結果は [docs/layout-result-4layer.md](docs/layout-result-4layer.md) の「作業 T」。
+  - 今は 724 セグメント、ビア 175 個。部品 63 点・383 ピン (基準のネットリストも更新)。DRC 0 件、ERC 0 件、未配線 0、パリティ 0。KiCad の画面での F8 は未確認。
 
 ### PCB
 
@@ -469,7 +472,7 @@
      - 位置 (261.65, 110.0)、向き 270°。嵌合面は基板の右端から 0.5 mm 内側で、外側を向く。
      - 純正ケースの右側面に、LSU のハーネスを通す穴が必要になる。
    - 残り: ケース内の高さと干渉を確認する (Astra の環境では J3〜J6 の 3D モデルが表示されず、未確認)。
-7. JDM の割り付けを反映したあと、DRC を通し、KiCad から Gerber とドリルファイルを出力する (PCBA をする場合だけ CI を有効にして BOM / CPL も生成する)。
+7. JDM の割り付けを反映したあと、DRC を通し、KiCad から Gerber とドリルファイルを出力する (BOM / CPL も含めて `tools/make_pcba.py` で作る。CI は使わない)。
    - ドリルは PTH / NPTH の 2 ファイルに分かれる (P1 の位置決め穴は NPTH 側)。
 
 ## 未確定事項・要確認
@@ -486,14 +489,13 @@
   - rusEFI の `mainRelayDisableTime` の値 (既定の 1 秒では、回転停止の検出と書き込みに足りない可能性がある)。
   - リレー K1 (ACJ1112) の現物でフットプリントを確かめる (端子の位置と穴径)。ケース内の高さ (13.5 mm) も確かめる。
   - NA8 のリポジトリはローカルの `D:\NA8_m600_to_rusEFI` (GitHub は非公開の `chaketek/NA8_m600_to_rusEFI`)。設計メモは `docs/power-switch.md`。
-- **JLCPCB での PCBA を検討中** (2026-12-21、ユーザー)。大物のコネクタとリレーは手はんだの前提。
-  - 調査結果は [docs/pcba-jlcpcb.md](docs/pcba-jlcpcb.md)。Economic PCBA で SMD 35 点 (21 種類) を実装できる見込み。
+- **JLCPCB で PCBA する予定** (2027-01-01、ユーザー)。大物のコネクタとリレーは手はんだの前提。
+  - 調査結果は [docs/pcba-jlcpcb.md](docs/pcba-jlcpcb.md)。Economic PCBA で SMD 37 点 (21 種類) を実装できる見込み。発注前レビューの結果は [docs/review-pcba.md](docs/review-pcba.md) (2027-01-01。発注を止める指摘は 0 件)。
   - **見積もり用のファイルは `python tools/make_pcba.py` で作る** (2026-12-22)。Gerber の zip、BOM、CPL が `build/fab/` に出る。作業コピーに対して動くので、KiCad を開いたままでよい。DRC、ERC、基準のネットリスト、部品表の照合も行い、1 つでも通らなければファイルを作らない。
     - **基板や回路図を直したあとの手順は、Skill の [after-pcb-edit](.claude/skills/after-pcb-edit/SKILL.md) にまとめた** (`/after-pcb-edit`)。
     - LCSC 番号、実装 / 手はんだ / DNP の区分、向きの補正は `tools/pcba-parts.csv` にある。部品や値を変えたら、この表も直す (食い違うとスクリプトが止まる)。
     - 概算は、基板 5 枚 + 実装 2 枚で約 123 ドル。U2 (TPS7B8601) は JLCPCB の在庫が 3 個しかない。
-  - 残り: 実装する枚数、表面処理、ツーリング穴。
-  - PCBA にするかどうかは未決定。決まったら、「設計の前提条件」の「部品実装 (PCBA) はしない」を直す。
+  - 残り: 実装する枚数 (2 枚を勧めている。U2 の在庫が 3 個)、表面処理 (ENIG を勧めている)。
 - オプションポートと USB-C (2026-12-21 に追加) で残っていること:
   - グループ 1 の相手側プラグ (TE 353028-1、端子 316838 / 316836) が、このヘッダに嵌合するか (図面では合う。現物は未確認)。
   - M1 の A2 / A6 / C9 は、uaEFI 側に 2×2 ヘッダの相手がない極 (docs/review-hellen.md の H3)。DC2 と BUTTON3 を使うには、単極接点がつながっている必要がある。
