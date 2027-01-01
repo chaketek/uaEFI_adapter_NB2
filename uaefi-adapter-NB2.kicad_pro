@@ -815,14 +815,6 @@
       },
       {
         "netclass": "LOAD",
-        "pattern": "/OUT_MIL"
-      },
-      {
-        "netclass": "LOAD",
-        "pattern": "/OUT_CHARGE"
-      },
-      {
-        "netclass": "LOAD",
         "pattern": "/OUT_TACH"
       },
       {

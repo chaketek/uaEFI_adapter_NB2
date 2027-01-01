@@ -8,7 +8,7 @@
 > | B14 / B11 (IGN2 / 4) | TP1 と 1D / TP2 と 1G、将来の独立点火用 |
 > | B13 (IGN5) | U1 A → 3M オルタ |
 > | B10 (IGN6) | U1 B → 3O タコ |
-> | P15 / P17 | Q2 → 2R、Q3 → 3U。DC1 を無効化 |
+> | P15 / P17 | NC。MIL (2R) とチャージ警告灯 (3U) は 2027-01-01 に外した ([理由](circuits.md#mil-とチャージ警告灯は配線しない)) |
 > | A1 / A5 | NC |
 >
 > 手順 4 の成果物。2026-11-04 にユーザーの決定を反映 (v2)。**JDM の配線図との全ピン照合はまだ**。照合して確定したら、手順 5 (回路図の配線) の入力にする。
@@ -254,7 +254,7 @@
 | DC_OUT | 1.00 mm | 0.80 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_DC2+`, `/OUT_DC2-` (2026-12-21 に追加) |
 | INJ | 0.60 mm | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_INJ1`, `/OUT_INJ2`, `/OUT_INJ3`, `/OUT_INJ4` |
 | SOLENOID | 0.60 mm | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_IAC`, `/OUT_VVT`, `/OUT_PURGE` |
-| LOAD | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_PUMP`, `/OUT_RAD_FAN`, `/OUT_AC_FAN`, `/2C`, `/OUT_AC_RELAY`, `/OUT_MIL`, `/OUT_CHARGE`, `/OUT_TACH`, `/IN_VIGN`, `/VDRV`, `/USB_VBUS` |
+| LOAD | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_PUMP`, `/OUT_RAD_FAN`, `/OUT_AC_FAN`, `/2C`, `/OUT_AC_RELAY`, `/OUT_TACH`, `/IN_VIGN`, `/VDRV`, `/USB_VBUS` |
 | SENSOR_PWR | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `+5VP`, `GNDA` |
 | Default | 0.25 mm | 0.20 mm | 0.15 mm | 0.8 / 0.4 mm | 上記以外 (センサ、スイッチ、IGN ロジック、CAN、LSU 信号線、オルタネータ制御など) |
 
@@ -272,7 +272,6 @@
 | 2O | `/OUT_PUMP` | LOAD |
 | 2P | `/2P` | POWER |
 | 2Q | `/OUT_IAC` | SOLENOID |
-| 2R | `/OUT_MIL` | LOAD |
 | 3A | `GND` | GND |
 | 3B | `GND` | GND |
 | 3C | `/OUT_PURGE` | SOLENOID |
@@ -281,7 +280,6 @@
 | 3M | `/OUT_ALT` | Default |
 | 3O | `/OUT_TACH` | LOAD |
 | 3T | `/IN_VSS` | Default |
-| 3U | `/OUT_CHARGE` | LOAD |
 | 3V | `/IN_CAM` | Default |
 | 3Y | `/IN_CRANK` | Default |
 | 4A | `GND` | GND |
@@ -329,8 +327,6 @@
 | R18 | Device:R | 100R | `hellen-one-common:R0805` | 実装 | 1=`/OUT_TACH`, 2=`Net-(U1-OUT_B)` | タコ直列 |
 | R19 | Device:R | 174k | `hellen-one-common:R0805` | 実装 | 1=`/VDRV`, 2=`Net-(U2-FB)` | 帰還上側 0.1% |
 | R20 | Device:R | 10k | `hellen-one-common:R0805` | 実装 | 1=`Net-(U2-FB)`, 2=`GND` | 帰還下側 0.1% |
-| R21 | Device:R | 47k | `hellen-one-common:R0805` | 実装 | 1=`/MIL_CMD`, 2=`GND` | MIL プルダウン |
-| R22 | Device:R | 47k | `hellen-one-common:R0805` | 実装 | 1=`/CHG_CMD`, 2=`GND` | チャージ警告灯プルダウン |
 | C2 | Device:C | 10nF | `hellen-one-common:C0805` | 実装 | 1=`GND`, 2=`/ALT_DRV` | オルタ出力 |
 | C3 | Device:C | 10nF | `hellen-one-common:C0805` | 実装 | 1=`/OUT_TACH`, 2=`GND` | タコ出力 |
 | C4 | Device:C | 10uF | `Capacitor_SMD:C_1210_3225Metric` | 実装 | 1=`/VDRV`, 2=`GND` | U1 電源 |
@@ -339,8 +335,6 @@
 | C7 | Device:C | 10uF | `Capacitor_SMD:C_1210_3225Metric` | 実装 | 1=`/VDRV`, 2=`GND` | U2 出力 |
 | TP1 | misc:Pad | IGN2 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN2` | 点火 2 |
 | TP2 | misc:Pad | IGN4 | `TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm` | パッドのみ | 1=`/OUT_IGN4` | 点火 4 |
-| Q2 | Power_Management:AUIPS2041L | ZXMS6005DGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/MIL_CMD`, 2=`/OUT_MIL`, 3=`GND` | MIL low-side driver |
-| Q3 | Power_Management:AUIPS2041L | ZXMS6005DGTA | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | 実装 | 1=`/CHG_CMD`, 2=`/OUT_CHARGE`, 3=`GND` | Charge warning lamp low-side driver |
 | J6 | Connector_Generic:Conn_02x03_Top_Bottom | 5569-06A2 | `Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal` | 実装 | 1=`/WBO_HTR+`, 2=`/WBO_Rtrim`, 3=`/WBO_HTR-`, 4=`/WBO_Vs`, 5=`/WBO_Ip`, 6=`/WBO_Vm` | LSU 4.9 (same pinout as uaEFI J3) |
 | R3 | Device:R | 4.7k | `hellen-one-common:R0805` | 実装 | 1=`+5VP`, 2=`/IN_PS` | Power steering switch pull-up |
 | R4 | Device:R | 1k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_BRAKE` | Brake switch pull-up (fit if switch-to-GND) |

@@ -6319,161 +6319,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Power_Management:AUIPS2041L"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 3.81 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-		(property "Value" "AUIPS2041L"
-				(at 3.81 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-				)
-			)
-		(property "Datasheet" "https://www.infineon.com/dgdl/Infineon-AUIPS2041-DS-v01_00-EN.pdf?fileId=5546d4625a888733015aae147a9d4c57"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		(property "Description" "Intelligent Power Low Side Switch, 68V, 5A, SOT-223"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		(property "ki_keywords" "low side switch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		(property "ki_fp_filters" "SOT?223*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "AUIPS2041L_0_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 2.54 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "AUIPS2041L_1_1"
-				(pin input line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 7.62 270)
-					(length 2.54)
-					(name "D"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:D_TVS"
 			(pin_numbers
 				(hide yes)
@@ -10043,6 +9888,22 @@
 		(uuid "9b4b47d5-d740-4053-8d5b-9923f7eee80a")
 	)
 	(no_connect
+		(at 59.69 91.44)
+		(uuid "1f07bd32-65fe-51ad-8a2c-6b2e1dcc7296")
+	)
+	(no_connect
+		(at 111.76 97.79)
+		(uuid "9867ce12-1c2e-5663-ba12-9c8dfb831f51")
+	)
+	(no_connect
+		(at 241.3 256.54)
+		(uuid "ac438684-49c4-53bf-8ef0-6bf856b02865")
+	)
+	(no_connect
+		(at 241.3 259.08)
+		(uuid "cbe64aa6-f349-5917-85d7-aba6db0ee774")
+	)
+	(no_connect
 		(at 59.69 60.96)
 		(uuid "9d445a86-fcb5-4682-a296-3754ad580f3d")
 	)
@@ -10070,27 +9931,6 @@
 			(justify right bottom)
 		)
 		(uuid "c63ce7c4-44a6-436c-9cb2-9d0c6790cc45")
-	)
-	(wire
-		(pts
-			(xy 59.69 91.44)
-			(xy 46.99 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2f6d734-3eaa-4fad-b10c-52268e95c95c")
-	)
-	(label "OUT_MIL"
-		(at 46.99 91.44 180)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "662bb94f-4c1c-43c9-bf80-02bdd57ea456")
 	)
 	(wire
 		(pts
@@ -10617,27 +10457,6 @@
 	(no_connect
 		(at 111.76 85.09)
 		(uuid "c9c1d866-73f7-4745-b669-2a40b2d5e7fe")
-	)
-	(wire
-		(pts
-			(xy 111.76 97.79)
-			(xy 104.14 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b7b476b9-6809-4675-9156-57be51699838")
-	)
-	(label "OUT_CHARGE"
-		(at 104.14 97.79 180)
-		(effects
-			(font
-				(size 1.13 1.13)
-			)
-			(justify right bottom)
-		)
-		(uuid "d34a735b-8e5d-4416-b0f6-c69a4e620492")
 	)
 	(no_connect
 		(at 111.76 105.41)
@@ -13655,8 +13474,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e7e46139-1d3f-44d2-a449-633bf3441eed")
-		(property "Reference" "P4"
+		(uuid "548efe8f-e8bb-4eae-8099-9b4766bbf505")
+		(property "Reference" "P8"
 			(at 102.87 281.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13711,12 +13530,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "23dc2e39-1cf8-4f9e-a6f3-309b8835b3bb")
+			(uuid "cf7ed6aa-75e8-4d34-b7ec-6caeec5dc371")
 		)
 		(instances
 			(project "uaefi-adapter-NB2"
 				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "P4")
+					(reference "P8")
 					(unit 1)
 				)
 			)
@@ -13724,25 +13543,25 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 256.54)
-			(xy 110.49 256.54)
+			(xy 241.3 261.62)
+			(xy 110.49 261.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "63ab781b-4dbd-4e0d-b361-e50a7f0eaa9e")
+		(uuid "c03a2d6b-307e-449d-9859-e70ad3af5d82")
 	)
 	(wire
 		(pts
-			(xy 110.49 256.54)
+			(xy 110.49 261.62)
 			(xy 110.49 267.97)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "04f9190e-33d0-4807-8265-2d9e88c7b944")
+		(uuid "7423ece8-c052-456a-a42e-cbe003255001")
 	)
 	(wire
 		(pts
@@ -13753,7 +13572,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "905cc3f8-7fdd-4106-9b99-d891c947aa55")
+		(uuid "63ad94e4-de45-47db-b287-1058353da4df")
 	)
 	(wire
 		(pts
@@ -13764,9 +13583,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "93344cdd-6050-4686-8e27-743188909f1c")
+		(uuid "b1f6afe8-772e-4488-b781-60620e16f062")
 	)
-	(text "DC1 DIR"
+	(text "DC2 DIR"
 		(exclude_from_sim no)
 		(at 97.79 287.02 0)
 		(effects
@@ -13776,7 +13595,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a2d20af5-1731-434d-8a5c-8254948ef7b2")
+		(uuid "a60e2902-a94b-45cc-9473-e7b00c740cec")
 	)
 	(symbol
 		(lib_id "misc:Pad")
@@ -13789,8 +13608,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bfef2719-8149-4662-962c-d2ec8363e7ac")
-		(property "Reference" "P30"
+		(uuid "b23a8d2f-2838-4a32-894c-4f9c2be69227")
+		(property "Reference" "P32"
 			(at 120.65 281.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13845,274 +13664,6 @@
 			)
 		)
 		(pin "1"
-			(uuid "f3efe27a-d046-469b-bf77-4a54d9f6387b")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "P30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 241.3 259.08)
-			(xy 128.27 259.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b4e4cc4-fd5c-4ace-8288-7dda3d962ba8")
-	)
-	(wire
-		(pts
-			(xy 128.27 259.08)
-			(xy 128.27 267.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "483d0945-a076-41fc-8902-355d1c22b619")
-	)
-	(wire
-		(pts
-			(xy 128.27 267.97)
-			(xy 120.65 267.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7909bdf3-c56f-4f40-91fd-623b217a589e")
-	)
-	(wire
-		(pts
-			(xy 120.65 267.97)
-			(xy 120.65 271.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30fea6e5-b1d7-49bf-8792-a9b89b117b15")
-	)
-	(text "DC1 PWM"
-		(exclude_from_sim no)
-		(at 115.57 287.02 0)
-		(effects
-			(font
-				(size 1.12 1.12)
-				(color 65 83 98 1)
-			)
-			(justify left)
-		)
-		(uuid "2e55c717-1836-4276-a437-5b9c8e63221e")
-	)
-	(symbol
-		(lib_id "misc:Pad")
-		(at 138.43 276.86 270)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "548efe8f-e8bb-4eae-8099-9b4766bbf505")
-		(property "Reference" "P8"
-			(at 138.43 281.94 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "Pad"
-			(at 138.43 276.86 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "kicad6-libraries:PAD-TH"
-			(at 138.43 276.86 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 276.86 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 138.43 276.86 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cf7ed6aa-75e8-4d34-b7ec-6caeec5dc371")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "P8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 241.3 261.62)
-			(xy 146.05 261.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c03a2d6b-307e-449d-9859-e70ad3af5d82")
-	)
-	(wire
-		(pts
-			(xy 146.05 261.62)
-			(xy 146.05 267.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7423ece8-c052-456a-a42e-cbe003255001")
-	)
-	(wire
-		(pts
-			(xy 146.05 267.97)
-			(xy 138.43 267.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "63ad94e4-de45-47db-b287-1058353da4df")
-	)
-	(wire
-		(pts
-			(xy 138.43 267.97)
-			(xy 138.43 271.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b1f6afe8-772e-4488-b781-60620e16f062")
-	)
-	(text "DC2 DIR"
-		(exclude_from_sim no)
-		(at 133.35 287.02 0)
-		(effects
-			(font
-				(size 1.12 1.12)
-				(color 65 83 98 1)
-			)
-			(justify left)
-		)
-		(uuid "a60e2902-a94b-45cc-9473-e7b00c740cec")
-	)
-	(symbol
-		(lib_id "misc:Pad")
-		(at 156.21 276.86 270)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b23a8d2f-2838-4a32-894c-4f9c2be69227")
-		(property "Reference" "P32"
-			(at 156.21 281.94 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "Pad"
-			(at 156.21 276.86 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "kicad6-libraries:PAD-TH"
-			(at 156.21 276.86 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 156.21 276.86 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 156.21 276.86 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
 			(uuid "68e7ed80-7134-4df6-852a-6f23d9b665e5")
 		)
 		(instances
@@ -14127,7 +13678,7 @@
 	(wire
 		(pts
 			(xy 241.3 264.16)
-			(xy 163.83 264.16)
+			(xy 128.27 264.16)
 		)
 		(stroke
 			(width 0)
@@ -14137,8 +13688,8 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 264.16)
-			(xy 163.83 267.97)
+			(xy 128.27 264.16)
+			(xy 128.27 267.97)
 		)
 		(stroke
 			(width 0)
@@ -14148,8 +13699,8 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 267.97)
-			(xy 156.21 267.97)
+			(xy 128.27 267.97)
+			(xy 120.65 267.97)
 		)
 		(stroke
 			(width 0)
@@ -14159,8 +13710,8 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 267.97)
-			(xy 156.21 271.78)
+			(xy 120.65 267.97)
+			(xy 120.65 271.78)
 		)
 		(stroke
 			(width 0)
@@ -14170,7 +13721,7 @@
 	)
 	(text "DC2 PWM"
 		(exclude_from_sim no)
-		(at 151.13 287.02 0)
+		(at 115.57 287.02 0)
 		(effects
 			(font
 				(size 1.12 1.12)
@@ -17389,26 +16940,6 @@
 	(no_connect
 		(at 241.3 50.8)
 		(uuid "c2d36b68-9b3b-4c2d-8917-977e9a223dd8")
-	)
-	(label "MIL_CMD"
-		(at 187.96 256.54 0)
-		(effects
-			(font
-				(size 1.06 1.06)
-			)
-			(justify left bottom)
-		)
-		(uuid "b4de3cd0-2a5f-4ab6-bbc3-dad8a8d826d3")
-	)
-	(label "CHG_CMD"
-		(at 213.36 259.08 0)
-		(effects
-			(font
-				(size 1.06 1.06)
-			)
-			(justify left bottom)
-		)
-		(uuid "2e3688ab-6dde-4820-990f-d393d658b2d0")
 	)
 	(rectangle
 		(start 298.45 226.06)
@@ -21337,943 +20868,6 @@
 			(justify left)
 		)
 		(uuid "936d0082-b776-4cf3-bc17-65a889cdcc3c")
-	)
-	(rectangle
-		(start 469.9 304.8)
-		(end 577.85 367.03)
-		(stroke
-			(width 0.27)
-			(type solid)
-			(color 47 108 128 1)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "2ab59e36-d357-41a3-969d-fba4cda8c390")
-	)
-	(text "11   /   Warning lamps   /   DC1 disabled"
-		(exclude_from_sim no)
-		(at 474.98 311.15 0)
-		(effects
-			(font
-				(size 2.25 2.25)
-				(bold yes)
-				(color 24 66 100 1)
-			)
-			(justify left)
-		)
-		(uuid "d0fbc98b-2d52-4105-a688-8eb1d48237fa")
-	)
-	(polyline
-		(pts
-			(xy 469.9 317.5)
-			(xy 577.85 317.5)
-		)
-		(stroke
-			(width 0.23)
-			(type solid)
-			(color 47 108 128 1)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "0907c017-262f-4cce-b5bb-29b49b29ad96")
-	)
-	(text "2R    /    P15   PC8"
-		(exclude_from_sim no)
-		(at 477.52 322.58 0)
-		(effects
-			(font
-				(size 1.4 1.4)
-				(bold yes)
-				(color 0 98 109 1)
-			)
-			(justify left)
-		)
-		(uuid "f4999769-6914-4faf-88d6-f514799f6cf7")
-	)
-	(symbol
-		(lib_id "Power_Management:AUIPS2041L")
-		(at 497.84 339.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bd4bd591-cb82-46b3-a271-3acdb2357e6c")
-		(property "Reference" "Q2"
-			(at 511.81 336.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "ZXMS6005DGTA"
-			(at 511.81 341.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.12 1.12)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-			(at 497.84 339.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005DG-13.pdf"
-			(at 497.84 339.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "MIL low-side driver"
-			(at 497.84 339.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C174045"
-			(at 497.84 339.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c3bac08f-dcd1-4fda-9076-e0dda49342a5")
-		)
-		(pin "2"
-			(uuid "fa9a74f4-6948-4a43-9859-72c47a23fdec")
-		)
-		(pin "3"
-			(uuid "ad49c129-365d-458a-be04-eed3a60b6d0d")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "Q2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 497.84 331.47)
-			(xy 497.84 328.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2417ed2f-b5fd-4b2b-9c34-e8057ee25a84")
-	)
-	(wire
-		(pts
-			(xy 497.84 328.93)
-			(xy 505.46 328.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "70e2125c-7c5a-478c-bdc9-f62f6dc6e62c")
-	)
-	(label "OUT_MIL"
-		(at 505.46 328.93 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "4be3812c-75fe-480b-a978-6ce804a90f2d")
-	)
-	(wire
-		(pts
-			(xy 497.84 346.71)
-			(xy 497.84 353.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "001ac698-b9f6-491f-b293-c3bd82877e02")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 497.84 353.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c59d6667-cbb3-488e-a7e5-d65f84e2890c")
-		(property "Reference" "#PWR114"
-			(at 497.84 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 497.84 358.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.06 1.06)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 497.84 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 497.84 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 497.84 353.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eb71d0e0-9c48-42e9-a133-ae9a819d506f")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR114")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 487.68 339.09)
-			(xy 482.6 339.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bb8d9dab-ef5c-46ec-98ae-c9b0eac608b4")
-	)
-	(wire
-		(pts
-			(xy 482.6 339.09)
-			(xy 473.71 339.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d37859c4-41b1-4282-9b53-1de4d7cf7ba0")
-	)
-	(label "MIL_CMD"
-		(at 473.71 339.09 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "d2317e55-3c2d-4c1d-8155-578bbf1a1822")
-	)
-	(junction
-		(at 482.6 339.09)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c7f3924c-77c4-415d-8123-054f09c3de46")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 482.6 346.71 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b6d6db78-5540-4561-a2d1-7bf30feb052c")
-		(property "Reference" "R21"
-			(at 475.488 345.186 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.16 1.16)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "47k"
-			(at 475.488 348.234 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.16 1.16)
-				)
-			)
-		)
-		(property "Footprint" "hellen-one-common:R0805"
-			(at 482.6 346.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 482.6 346.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 482.6 346.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eec8c928-e7de-444a-997e-ad5f0714645c")
-		)
-		(pin "2"
-			(uuid "7d9972ad-838f-488b-87cf-389f8695ae1a")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "R21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 482.6 339.09)
-			(xy 482.6 342.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a4daa3b3-6770-4162-8fb5-0378b105008e")
-	)
-	(wire
-		(pts
-			(xy 482.6 350.52)
-			(xy 482.6 353.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81a728a1-187e-483e-a355-3d0b9a62939d")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 482.6 353.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2db7ce18-0bff-4540-89ae-03023a66ea0e")
-		(property "Reference" "#PWR115"
-			(at 482.6 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 482.6 358.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.06 1.06)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 482.6 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 482.6 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 482.6 353.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "01287d95-5c1e-4211-ae36-2d84224f5a14")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR115")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "3U    /    P17   PC7"
-		(exclude_from_sim no)
-		(at 529.59 322.58 0)
-		(effects
-			(font
-				(size 1.4 1.4)
-				(bold yes)
-				(color 0 98 109 1)
-			)
-			(justify left)
-		)
-		(uuid "ca9730e2-92f6-4b41-885a-b4500827fc93")
-	)
-	(symbol
-		(lib_id "Power_Management:AUIPS2041L")
-		(at 549.91 339.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ea7e3fc7-6171-4d7d-9d7d-ca601f2a019e")
-		(property "Reference" "Q3"
-			(at 563.88 336.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "ZXMS6005DGTA"
-			(at 563.88 341.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.12 1.12)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-			(at 549.91 339.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.diodes.com/datasheet/download/ZXMS6005DG-13.pdf"
-			(at 549.91 339.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Charge warning lamp low-side driver"
-			(at 549.91 339.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C174045"
-			(at 549.91 339.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0de149e9-ca92-43ad-a0e2-3c53419a01f4")
-		)
-		(pin "2"
-			(uuid "ffb6754b-818d-45bc-ae0f-a6a41a3ece15")
-		)
-		(pin "3"
-			(uuid "8031c3e3-0de0-4790-ad2e-67d47812ea27")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "Q3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 549.91 331.47)
-			(xy 549.91 328.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b827be6-688d-4b5c-9574-19c3aacd14eb")
-	)
-	(wire
-		(pts
-			(xy 549.91 328.93)
-			(xy 557.53 328.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5e768948-290c-483c-96b1-222ab9c59165")
-	)
-	(label "OUT_CHARGE"
-		(at 557.53 328.93 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "d65ab6be-3c24-4d1e-aed5-5671fc8357ff")
-	)
-	(wire
-		(pts
-			(xy 549.91 346.71)
-			(xy 549.91 353.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f64120d-f43b-4df9-b4a3-50eaf599ca7f")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 549.91 353.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9ecb8c2d-4d1f-4d4f-b477-2dabe8b07dea")
-		(property "Reference" "#PWR116"
-			(at 549.91 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 549.91 358.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.06 1.06)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 549.91 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 549.91 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 549.91 353.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "36c81e7b-2720-487d-be60-caf82307c8db")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR116")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 539.75 339.09)
-			(xy 534.67 339.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb83bd90-c1f3-4cdc-8659-d1e28944db6e")
-	)
-	(wire
-		(pts
-			(xy 534.67 339.09)
-			(xy 525.78 339.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c9d35721-ba3a-431c-8469-80bee4f9cf13")
-	)
-	(label "CHG_CMD"
-		(at 525.78 339.09 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "323a323b-0df7-4b6a-b72b-dff3a073c0aa")
-	)
-	(junction
-		(at 534.67 339.09)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "65315dad-dd7d-4fb7-a988-8837bb4a4297")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 534.67 346.71 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e902e4f3-16e2-4636-84ca-970ca87c49f7")
-		(property "Reference" "R22"
-			(at 527.558 345.186 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.16 1.16)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "47k"
-			(at 527.558 348.234 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.16 1.16)
-				)
-			)
-		)
-		(property "Footprint" "hellen-one-common:R0805"
-			(at 534.67 346.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 534.67 346.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 534.67 346.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1cd998db-6374-41e7-aaae-c9d35e27abd6")
-		)
-		(pin "2"
-			(uuid "507377f0-e48e-40b2-84f9-f8a9f9567058")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 534.67 339.09)
-			(xy 534.67 342.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d8ffde7-d22a-4433-ba19-7e5bfc72e053")
-	)
-	(wire
-		(pts
-			(xy 534.67 350.52)
-			(xy 534.67 353.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8c8a7f3-5b0b-46ee-a2c3-8c3675e9a5b0")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 534.67 353.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "21b0f2c3-a767-4b47-8ccf-3b16f0007c9a")
-		(property "Reference" "#PWR117"
-			(at 534.67 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 534.67 358.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.06 1.06)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 534.67 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 534.67 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 534.67 353.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fd853649-680b-495c-8600-81ec4b8c0bf1")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "#PWR117")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "Keep PB14 high. Fit both P15 and P17 contacts."
-		(exclude_from_sim no)
-		(at 476.25 363.22 0)
-		(effects
-			(font
-				(size 1.28 1.28)
-				(color 65 83 98 1)
-			)
-			(justify left)
-		)
-		(uuid "12874057-123b-476a-9a94-849e85b82061")
 	)
 	(symbol
 		(lib_id "Relay:Relay_SPDT")
