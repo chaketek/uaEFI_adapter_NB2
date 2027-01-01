@@ -254,7 +254,7 @@
 | DC_OUT | 1.00 mm | 0.80 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_DC2+`, `/OUT_DC2-` (2026-12-21 に追加) |
 | INJ | 0.60 mm | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_INJ1`, `/OUT_INJ2`, `/OUT_INJ3`, `/OUT_INJ4` |
 | SOLENOID | 0.60 mm | 0.50 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_IAC`, `/OUT_VVT`, `/OUT_PURGE` |
-| LOAD | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_PUMP`, `/OUT_RAD_FAN`, `/OUT_AC_FAN`, `/2C`, `/OUT_AC_RELAY`, `/OUT_TACH`, `/IN_VIGN`, `/VDRV`, `/USB_VBUS` |
+| LOAD | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `/OUT_PUMP`, `/OUT_RAD_FAN`, `/OUT_AC_FAN`, `/OUT_AC_RELAY`, `/OUT_TACH`, `/VDRV`, `/USB_VBUS` |
 | SENSOR_PWR | 0.40 mm | 0.30 mm | 0.20 mm | 0.8 / 0.4 mm | `+5VP`, `GNDA` |
 | Default | 0.25 mm | 0.20 mm | 0.15 mm | 0.8 / 0.4 mm | 上記以外 (センサ、スイッチ、IGN ロジック、CAN、LSU 信号線、オルタネータ制御など) |
 
@@ -264,7 +264,7 @@
 |---|---|---|
 | 2A | `/OUT_INJ1` | INJ |
 | 2B | `/OUT_RAD_FAN` | LOAD |
-| 2C | `/2C` | LOAD |
+| 2C | `/OUT_AC_FAN` | LOAD |
 | 2D | `/OUT_INJ2` | INJ |
 | 2G | `/OUT_INJ3` | INJ |
 | 2J | `/OUT_INJ4` | INJ |
@@ -313,8 +313,6 @@
 | F1 | misc:Jumper-Pad-Pad | 10A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AF`, 2=`/KEY_12V` | メインリレー出力 (4AF、キー ON 中) → KEY_12V |
 | F2 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 (v3) | 1=`/2P`, 2=`/KEY_12V` | 2P (ISC の片側) へ 12V |
 | F3 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 (v3) | 1=`/4D`, 2=`/KEY_12V` | 4D (OCV の片側) へ 12V |
-| JP1 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 実装 | 1=`/KEY_12V`, 2=`/IN_VIGN` | IN_VIGN をキー連動の KEY_12V (4AF → F1) から取る。保持側の +12V_RAW から取ってはいけない (docs/power-hold.md) |
-| JP3 | misc:Jumper-Pad-Pad | Jumper | `kicad6-libraries:PAD-0805-PAD` | 実装 | 1=`/2C`, 2=`/OUT_AC_FAN` | A/C fan relay |
 | R6 | Device:R | 0R | `hellen-one-common:R0805` | 実装 | 1=`/ALT_DRV`, 2=`/OUT_ALT` | Alternator control series |
 | C1 | Device:C | 100nF | `hellen-one-common:C0805` | 実装 | 1=`/OUT_ALT`, 2=`GND` | Alternator control filter |
 | U1 | Driver_FET:TC4427xOA | TC4427VOA | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | 実装 | 1=`NC`, 2=`Net-(U1-IN_A)`, 3=`GND`, 4=`Net-(U1-IN_B)`, 5=`Net-(U1-OUT_B)`, 6=`/VDRV`, 7=`Net-(U1-OUT_A)`, 8=`NC` | オルタ / タコ |

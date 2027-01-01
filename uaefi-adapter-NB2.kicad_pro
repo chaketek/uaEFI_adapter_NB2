@@ -807,19 +807,11 @@
       },
       {
         "netclass": "LOAD",
-        "pattern": "/2C"
-      },
-      {
-        "netclass": "LOAD",
         "pattern": "/OUT_AC_RELAY"
       },
       {
         "netclass": "LOAD",
         "pattern": "/OUT_TACH"
-      },
-      {
-        "netclass": "LOAD",
-        "pattern": "/IN_VIGN"
       },
       {
         "netclass": "LOAD",

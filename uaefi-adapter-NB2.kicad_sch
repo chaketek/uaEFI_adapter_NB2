@@ -9877,7 +9877,7 @@
 		)
 		(uuid "42211235-c58f-4195-a0c2-1211796e4e76")
 	)
-	(label "2C"
+	(label "OUT_AC_FAN"
 		(at 46.99 53.34 180)
 		(effects
 			(font
@@ -12174,7 +12174,7 @@
 		)
 		(uuid "59e7900b-850c-4950-8961-93ddb9e27a02")
 	)
-	(label "IN_VIGN"
+	(label "KEY_12V"
 		(at 233.68 55.88 180)
 		(effects
 			(font
@@ -14815,7 +14815,7 @@
 		)
 		(uuid "f49058b8-3a3f-4d82-8efc-f283a7f884d2")
 	)
-	(text "Spare pads   /   GND test pin"
+	(text "GND test pin"
 		(exclude_from_sim no)
 		(at 21.59 356.87 0)
 		(effects
@@ -14904,97 +14904,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "misc:Jumper-Pad-Pad")
-		(at 83.82 377.19 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "54e1db2f-2e12-44e6-a3fd-b4aa812a3230")
-		(property "Reference" "JP15"
-			(at 83.82 370.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "Jumper-Pad-Pad"
-			(at 83.82 383.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
-			(at 83.82 377.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 377.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 83.82 377.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C17477"
-			(at 83.82 377.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d9ecc9ec-1a94-4c00-8f27-760cd01b58b5")
-		)
-		(pin "2"
-			(uuid "4e96fa76-f891-4a12-9ec8-2464165901ab")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "JP15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "JP15 is open by design. P3 is a GND test pin."
+	(text "Ground reference for the P8 and P32 signals."
 		(exclude_from_sim no)
 		(at 21.59 394.97 0)
 		(effects
@@ -15147,87 +15057,7 @@
 		)
 		(uuid "8f72f9ee-277f-486a-b1cd-eb68808197d5")
 	)
-	(symbol
-		(lib_id "misc:Jumper-Pad-Pad")
-		(at 381 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5fba4494-aaa8-4519-95e7-b53e1a38848c")
-		(property "Reference" "JP1"
-			(at 381 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "Jumper"
-			(at 381 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
-			(at 381 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Ignition 4S to uaEFI A7"
-			(at 381 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "02ebc4ed-ff48-45c1-9f7f-1acf94b77a80")
-		)
-		(pin "2"
-			(uuid "6e90bc96-040f-4fef-bc17-27ffac7cccd7")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "JP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "IN_VIGN"
+	(label "KEY_12V"
 		(at 506.73 124.46 0)
 		(effects
 			(font
@@ -16013,7 +15843,7 @@
 		)
 		(uuid "55c86b45-5bd7-46f4-b935-cac3ab0c6e81")
 	)
-	(text "07   /   Switch inputs, MAF and A/C fan"
+	(text "07   /   Switch inputs and MAF"
 		(exclude_from_sim no)
 		(at 201.93 290.83 0)
 		(effects
@@ -16801,141 +16631,6 @@
 			(justify left)
 		)
 		(uuid "fba075c3-398b-4568-a0e9-07b527d99b36")
-	)
-	(text "2C   /   Condenser fan relay"
-		(exclude_from_sim no)
-		(at 289.56 354.33 0)
-		(effects
-			(font
-				(size 1.48 1.48)
-				(bold yes)
-				(color 0 98 109 1)
-			)
-			(justify left)
-		)
-		(uuid "54e307cc-841b-4b62-8245-8573cade69c9")
-	)
-	(symbol
-		(lib_id "misc:Jumper-Pad-Pad")
-		(at 320.04 374.65 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "71a209e5-c377-48d8-9d31-26df4e4cf86f")
-		(property "Reference" "JP3"
-			(at 320.04 368.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(bold yes)
-				)
-			)
-		)
-		(property "Value" "Jumper"
-			(at 320.04 370.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "kicad6-libraries:PAD-0805-PAD"
-			(at 320.04 374.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.04 374.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "A/C fan relay"
-			(at 320.04 374.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "777258c0-7d00-4484-ba62-1cf37e8763bb")
-		)
-		(pin "2"
-			(uuid "9b736e15-9709-4982-a420-06be7386a250")
-		)
-		(instances
-			(project "uaefi-adapter-NB2"
-				(path "/63d2dd9f-d5ff-4811-a88d-0ba932475460"
-					(reference "JP3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "2C"
-		(at 292.1 374.65 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "2fd81a20-3e72-4c47-821f-baf4d66f41c8")
-	)
-	(wire
-		(pts
-			(xy 292.1 374.65)
-			(xy 314.96 374.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2d51e43-c538-4f63-be53-467d0951a087")
-	)
-	(wire
-		(pts
-			(xy 325.12 374.65)
-			(xy 347.98 374.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a67dbfb2-df9c-4fba-9108-1c785f771381")
-	)
-	(label "OUT_AC_FAN"
-		(at 347.98 374.65 0)
-		(effects
-			(font
-				(size 1.2 1.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "c9e94971-ae04-46ef-ac20-c58d193270a7")
 	)
 	(no_connect
 		(at 241.3 50.8)
@@ -24361,7 +24056,7 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 124.46) (xy 375.92 124.46)
+			(xy 355.6 124.46) (xy 506.73 124.46)
 		)
 		(stroke
 			(width 0)
@@ -24378,16 +24073,6 @@
 			(type default)
 		)
 		(uuid "86281a39-7819-5260-a6a2-a4af6635e1ff")
-	)
-	(wire
-		(pts
-			(xy 386.08 124.46) (xy 506.73 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "850b46c2-9ad5-5d5a-9086-5d00b15fc400")
 	)
 	(wire
 		(pts

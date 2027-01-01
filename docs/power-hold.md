@@ -29,7 +29,7 @@
 ECU 本体 (A8) だけを 4AG で保持する。ISC、OCV、LSU のヒータなど、キー OFF 後に要らない負荷はすべて 4AF (`KEY_12V`) から取る。
 
 ```
-P1 4AF ─[F1 10A]─ KEY_12V ─┬─[JP1]─ IN_VIGN ─ uaEFI A7 (キー検出、起動)
+P1 4AF ─[F1 10A]─ KEY_12V ─┬─ uaEFI A7 (IN_VIGN。キー検出、起動)
  (メインリレー出力)         ├─[F2 5A]─ 2P (ISC)   ← D5 がコイルの両端 (2P - 2Q)
                             ├─[F3 5A]─ 4D (OCV)   ← D6 がコイルの両端 (4D - 4R)
                             ├─[F6 5A]─ J6 の 1 番 (LSU 4.9 のヒータ+)

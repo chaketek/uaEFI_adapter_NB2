@@ -26,7 +26,7 @@
 | 機能 | 車両ピン | uaEFI | 回路 (部品) | 根拠 | 詳細 |
 |---|---|---|---|---|---|
 | 自己電源保持 (キー OFF 後も書き込みが終わるまで給電) | 4AG (常時 12V、10A ROOM)、4AF | A8 (IN_V_MAIN)、B9 (メインリレー出力) | A8 (`+12V_RAW`) を 2 つの経路から給電する。4AF 側は KEY_12V → D4 (PMEG6030ELP)、4AG 側は F4 (3A) → D1 (TVS、SMBJ22CA) → K1 (ACJ1112) の NO。コイルは D2 (B5819W、逆接止め) → K1 → JP7 → B9、D3 (B5819W) が還流。K1 の NC は未接続 | 方式は **Hellen** / **uaEFI** (ECU がメインリレーを引いて電源を保つ)。**JDM** は車両のリレーを握れないので、基板に載せた。ダイオードで合流させ、保持するのを ECU 本体だけにしたのは **ユーザー** (2026-12-22) | [power-hold.md](power-hold.md) |
-| キー連動電源 KEY_12V | 4AF (メインリレー出力) | A7 (IN_VIGN) | F1 (10A) → KEY_12V → JP1 → IN_VIGN。ISC、OCV、LSU のヒータ、J3、J5、G1、オプションポートの 12V と D4 も KEY_12V から取る | F1 は **Hellen** (4AF を F1 ヒューズパッドで受ける)。JP1 は **Hellen** の IN_VIGN 選択ジャンパの名残。入力元が 4S でなく 4AF なのは **JDM** (4S に端子がない) | [jdm-pin-review.md](jdm-pin-review.md)、[power-hold.md](power-hold.md) |
+| キー連動電源 KEY_12V | 4AF (メインリレー出力) | A7 (IN_VIGN) | F1 (10A) → KEY_12V。A7 には内層の KEY_12V の面から直接つながる。ISC、OCV、LSU のヒータ、J3、J5、G1、オプションポートの 12V と D4 も KEY_12V から取る | F1 は **Hellen** (4AF を F1 ヒューズパッドで受ける)。**Hellen** の IN_VIGN 選択ジャンパにならった JP1 は、選ぶ相手がないので 2027-01-01 に外した (**ユーザー**)。入力元が 4S でなく 4AF なのは **JDM** (4S に端子がない) | [jdm-pin-review.md](jdm-pin-review.md)、[power-hold.md](power-hold.md) |
 | ISC バルブの 12V | 2P | - | F2 (5A)。KEY_12V → 2P。D5 (B5819W) がコイルの両端 (2P と 2Q) の還流 | 4AF から取るのは **ユーザー** (2026-12-22)。**JDM** (ISC の片側が 2P、もう片側が 2Q)、**Link** (2P = +14V) | [jdm-pin-review.md](jdm-pin-review.md) |
 | OCV (VVT) の 12V | 4D | - | F3 (5A)。KEY_12V → 4D。D6 (B5819W) がコイルの両端 (4D と 4R) の還流 | **Hellen** (F6 ヒューズパッド経由で 4AF へ)、**JDM** (OCV は 4D と 4R の間)。**Link** は 4D をハイサイド駆動・4R を GND にしており方式が違うが、OCV にかかる電圧は同じ | [jdm-pin-review.md](jdm-pin-review.md) の「違いがあったもの」 |
 
@@ -40,7 +40,6 @@
 |---|---|---|---|---|---|
 | タコメータ | 3O | B10 (IGN6) | U1 B、R14 / R16、R18 100Ω、C3 10nF | Hellen PP2。Q1 とプルアップ R1 は撤去 | [変更点](#tc4427) |
 | オルタネータ発電制御 | 3M | B13 (IGN5) | U1 A、R13 / R15、R17 100Ω、C2 10nF、R6 0Ω、C1 100nF | Hellen PP1 とフレーム側の RC | [変更点](#tc4427) |
-| コンデンサ (A/C) ファンリレー | 2C | B2 (INJ5) | JP3 (ジャンパ、実装) | **Hellen** (INJ5 をジャンパ経由で割り当て) | [pin-assignment.md](pin-assignment.md) の「配線するピン」の 2C |
 
 ### 入力
 
@@ -61,7 +60,7 @@
 | CAN | D7 / D8 | J3 (Molex Micro-Fit 2x3、未実装)。GND と +12V (`KEY_12V` → F7 5A) も出す | CAN の 2 極は Template のまま。GND と +12V は**ユーザー**。**NA6** も残している。**Link** も CAN は車両コネクタでなく別コネクタで出している | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
 | EGT | C10 / C20 | J4 (Molex Micro-Fit 2x1) | Template のまま。**NA6** も残している | 同上 |
 | 補助の +12V / GND | - (KEY_12V) | J5 (Molex Micro-Fit 2x2)。1 番と 4 番は未接続 | Template のまま。FLEX 端子は、D5 をニュートラル入力に使うので切り離した。+12V はキー連動 (2026-12-22 に保持側から変更) | [pin-assignment.md](pin-assignment.md) の「テンプレートから変えた箇所」 |
-| プロトエリア、DC 用テストパッド、予備ジャンパ | - | G1 / G2、P3 / P8 / P32、JP15 | Template のまま (P3 だけ GND につないだ)。**NA6** も残している。DC1 用の P4 / P30 は 2027-01-01 に外した | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
+| プロトエリア、DC 用テストパッド | - | G1 / G2、P3 / P8 / P32 | Template のまま (P3 だけ GND につないだ)。**NA6** も残している。DC1 用の P4 / P30 と、予備のジャンパ JP15 は 2027-01-01 に外した | [CLAUDE.md](../CLAUDE.md) の「現在の基板の状態」 |
 
 ### J3〜J5 とピンヘッダの端子
 

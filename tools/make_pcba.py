@@ -32,7 +32,6 @@ from check_netlist import reduce_netlist
 NAME = 'uaefi-adapter-NB2'
 CLI = os.environ.get('KICAD_CLI') or shutil.which('kicad-cli') or 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'
 BASELINE = 'docs/handover/netlist-baseline.txt'
-KNOWN_ERC = {'JP15'}  # spare jumper from the template, left unconnected on purpose
 # JLCPCB Economic assembly fees in USD (price page of 2026-10-22): setup + stencil, per Extended part number
 FEE_FIXED, FEE_EXTENDED = 8.18 + 1.53, 3.07
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
@@ -49,7 +48,7 @@ def natural(ref):
 
 
 def findings(drc, erc):
-    """DRC, unconnected, parity and ERC items that are not on the known list, as text lines."""
+    """DRC, unconnected, parity and ERC items as text lines. The board has none when it is clean."""
     out = []
     d = json.load(open(drc, encoding='utf-8'))
     for key, label in (('violations', 'DRC'), ('unconnected_items', 'unconnected'), ('schematic_parity', 'parity')):
@@ -57,8 +56,6 @@ def findings(drc, erc):
     for sheet in json.load(open(erc, encoding='utf-8'))['sheets']:
         for v in sheet['violations']:
             items = [i['description'] for i in v['items']]
-            if v['type'] == 'pin_not_connected' and any(set(re.findall(r'\w+', i)) & KNOWN_ERC for i in items):
-                continue
             out.append('ERC %s: %s' % (v['type'], ' / '.join(items)))
     return out
 

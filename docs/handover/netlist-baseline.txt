@@ -25,9 +25,6 @@ C J4 | 43045-0212 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_
 C J5 | 43045-0412 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical | 
 C J6 | 5569-06A2 | Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal | 
 C J7 | USB_C | kicad6-libraries:USB_C | 
-C JP1 | Jumper | kicad6-libraries:PAD-0805-PAD | 
-C JP15 | Jumper-Pad-Pad | kicad6-libraries:PAD-0805-PAD | 
-C JP3 | Jumper | kicad6-libraries:PAD-0805-PAD | 
 C JP7 | SolderJumper_2_Bridged | Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm | exclude_from_bom exclude_from_pos_files
 C K1 | ACJ1112 | NB2:Relay_SPDT_Panasonic_ACJ1 | 
 C M1 | Module:uaefi/0.2 | hellen-one-uaefi-0.2:uaefi | 
@@ -161,12 +158,6 @@ P J7.B7 | /USB_D-
 P J7.B8 | unconnected-(J7-SBU2-PadB8)
 P J7.B9 | /USB_VBUS
 P J7.S1 | GND
-P JP1.1 | /KEY_12V
-P JP1.2 | /IN_VIGN
-P JP15.1 | unconnected-(JP15-Pad1)
-P JP15.2 | unconnected-(JP15-Pad2)
-P JP3.1 | /2C
-P JP3.2 | /OUT_AC_FAN
 P JP7.1 | /PWR_CTRL
 P JP7.2 | /OUT_MAIN_RELAY
 P K1.11 | +12V_RAW
@@ -180,7 +171,7 @@ P M1.A3 | GND
 P M1.A4 | GND
 P M1.A5 | unconnected-(M1-OUT_DC1+-PadA5)
 P M1.A6 | /OUT_DC2+
-P M1.A7 | /IN_VIGN
+P M1.A7 | /KEY_12V
 P M1.A8 | +12V_RAW
 P M1.B1 | /OUT_AC_RELAY
 P M1.B10 | /OUT_IGN6
@@ -286,7 +277,7 @@ P P1.13 | unconnected-(P1E-5U-Pad13)
 P P1.14 | unconnected-(P1E-5X-Pad14)
 P P1.15 | unconnected-(P1E-5AB-Pad15)
 P P1.16 | unconnected-(P1E-5AE-Pad16)
-P P1.17 | /2C
+P P1.17 | /OUT_AC_FAN
 P P1.18 | unconnected-(P1B-2F-Pad18)
 P P1.19 | unconnected-(P1B-2I-Pad19)
 P P1.2 | unconnected-(P1A-1F-Pad2)
