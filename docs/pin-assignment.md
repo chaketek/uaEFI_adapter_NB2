@@ -5,7 +5,7 @@
 > | uaEFI | 今回の接続 |
 > |---|---|
 > | B15 / B12 (IGN1 / 3) | 3I (1・4 番気筒) / 3F (2・3 番気筒)。2027-01-01 に変更 |
-> | B14 / B11 (IGN2 / 4) | TP1 と 1D / TP2 と 1G、将来の独立点火用 |
+> | B14 / B11 (IGN2 / 4) | TP1 と J8 の 12 番 / TP2 と J8 の 13 番、将来の独立点火用 |
 > | B13 (IGN5) | U1 A → 3M オルタ |
 > | B10 (IGN6) | U1 B → 3O タコ |
 > | P15 / P17 | NC。MIL (2R) とチャージ警告灯 (3U) は 2027-01-01 に外した ([理由](circuits.md#mil-とチャージ警告灯は配線しない)) |
@@ -33,6 +33,7 @@
 - イモビライザはない。
 - 基板は部品実装 (PCBA) なしで発注する。
 - 車両コネクタは TE 8-5353015-1 (122 ピン)。ピン名 = Mazda のピン名、パッド番号 = フットプリント (P1) のパッド番号。
+  - **2027-01-02 に TE 353830-5 (72 ピン、グループ 2〜4 だけ) へ変えた**。ピン名は同じで、パッド番号は 1〜72 に変わった。以下の表のパッド番号は 122 ピン版のもの ([照合](circuits.md#p1-と-j8-の照合))。
 
 ## 情報源
 
@@ -302,7 +303,7 @@
 
 上記以外の P1 のピンには、回路図でノーコネクトフラグを付けている。
 
-**グループ 1 (オプションポート) の 19 極を使っている** (2026-12-21 にグループ 5 へ追加し、2026-12-23 にグループ 1 へ移した。グループ 5 は全極が未接続)。端子ごとのネットは [circuits.md](circuits.md#オプションポートと-usb-c) の表にある。
+**オプションポートは J8 (TE 9-6437287-8) の 25 極** (2026-12-21 に P1 のグループ 5 へ追加し、2026-12-23 にグループ 1 へ、2027-01-02 に J8 へ移して CAN H / L を足し、並びを変えた)。端子ごとのネットは [circuits.md](circuits.md#オプションポートと-usb-c) の表にある。
 
 ### 追加した部品
 
@@ -342,7 +343,7 @@
 | R29 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_BRAKE`, 2=`GND` | 4B プルダウン (2027-01-01 に追加) |
 | R30 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_AC_REQ`, 2=`GND` | 4F プルダウン (2027-01-01 に追加) |
 | R31 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_NEUTRAL`, 2=`GND` | 4H プルダウン (2027-01-01 に追加) |
-| R32 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_BUTTON3`, 2=`GND` | 1O プルダウン (2027-01-01 に追加) |
+| R32 | Device:R | 10k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_BUTTON3`, 2=`GND` | J8 の 1 番のプルダウン (2027-01-01 に追加) |
 | R7 | Device:R | TBD | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_MAF`, 2=`GNDA` | MAF 入力のプルダウン (v3。値は実機で MAF の出力を見て決める) |
 | F4 | misc:Jumper-Pad-Pad | 3A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AG`, 2=`/BATT_FUSED` | 自己電源保持回路の入力ヒューズ (docs/power-hold.md、以下同じ) |
 | D1 | Device:D_TVS | SMBJ22CA | `Diode_SMD:D_SMB` | 実装 | 1=`/BATT_FUSED`, 2=`GND` | 入力の双方向 TVS |
@@ -359,9 +360,9 @@
 | J7 | misc:USB_C | USB_C | `kicad6-libraries:USB_C` | 実装 | A4/A9/B4/B9=`/USB_VBUS`, A6/B6=`/USB_D+`, A7/B7=`/USB_D-`, A5=`Net-(J7-CC1)`, B5=`Net-(J7-CC2)`, A1/A12/B1/B12/S1=`GND`, A8/B8=未接続 | USB-C (2026-12-21。uaEFI の J9 と同じ部品。右辺に固定) |
 | R23 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC1)`, 2=`GND` | USB-C の CC1 プルダウン |
 | R24 | Device:R | 5.1k | `hellen-one-common:R0805` | 実装 | 1=`Net-(J7-CC2)`, 2=`GND` | USB-C の CC2 プルダウン |
-| F5 | misc:Jumper-Pad-Pad | Fuse-Pad | `hellen-one-common:PAD-1206-PAD` | 未実装 (DNP) | 1=`/KEY_12V`, 2=`/OPT_12V` | オプションポートの 12V (1A / 1B)。使うときにヒューズかリンクを付ける |
-| R25 | Device:R | 4.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+12V_RAW`, 2=`/IN_BUTTON3` | 1O のプルアップ (GND に落とすスイッチをつなぐとき。2027-01-01 に 1k、+5VP から変更) |
-| R26 | Device:R | 2.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_PPS2` | 1Q のプルアップ (温度センサや GND に落とすスイッチをつなぐとき) |
+| F5 | misc:Jumper-Pad-Pad | 5A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/KEY_12V`, 2=`/OPT_12V` | オプションポートの 12V (J8 の 25 / 26 番)。2027-01-02 に未実装から変更 |
+| R25 | Device:R | 4.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+12V_RAW`, 2=`/IN_BUTTON3` | J8 の 1 番のプルアップ (GND に落とすスイッチをつなぐとき。2027-01-01 に 1k、+5VP から変更) |
+| R26 | Device:R | 2.7k | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`+5VP`, 2=`/IN_PPS2` | J8 の 15 番のプルアップ (温度センサや GND に落とすスイッチをつなぐとき) |
 | JP7 | Jumper:SolderJumper_2_Bridged | SolderJumper_2_Bridged | `Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm` | 実装 (標準で短絡、BOM 対象外) | 1=`/PWR_CTRL`, 2=`/OUT_MAIN_RELAY` | uaEFI B9 で保持。切るとキー連動だけ |
 
 ### テンプレートから変えた箇所
