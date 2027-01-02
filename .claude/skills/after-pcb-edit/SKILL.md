@@ -60,6 +60,6 @@ python tools/check_tracks.py uaefi-adapter-NB2.kicad_pcb
 ## 5. 発注の直前だけ
 
 - 部品ページで在庫と単価を見直す。とくに U2、U1、R19。U2 は取り寄せの条件が `docs/pcba-jlcpcb.md` の 6 節にある。
-- 発注画面の設定と、配置プレビューで見る点は `docs/pcba-jlcpcb.md` の「見積もりの材料と手順」。
+- 発注画面の設定と、配置プレビューで見る点は `docs/pcba-jlcpcb.md` の「発注の手順」。
 - `revision.txt` は、一度製造したあとに内容を変えるなら、先に上げる。ファイル名に入る。
 - JLCPCB へのアップロードは、ユーザーの了承を得てから。注文と支払いはユーザーがする。

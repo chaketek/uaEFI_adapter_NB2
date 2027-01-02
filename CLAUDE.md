@@ -26,7 +26,7 @@
 - **[docs/handover-astra.md](docs/handover-astra.md)**: 配線担当 (GPT-Astra) への引き継ぎ。Hellen NB2 とのクロスレビュー (作業 R)、回路図の整理 (作業 A)、基板の再配置・再配線 (作業 B)。作業 R と A は完了し、残りは作業 B (2026-12-21 に作業 B 用へ書き直した)。
 - **[docs/handover-astra-c.md](docs/handover-astra-c.md)**: 作業 C (USB-C とオプションポートの配置・配線) の引き継ぎ。2026-12-21 作成。
 - **[docs/handover-astra-d.md](docs/handover-astra-d.md)**: 作業 D (配線を整える引き直し。CAN と EGT を対にする、など) の引き継ぎ。2026-12-21 作成。作業 D は完了した (2026-12-21)。
-- [docs/pcba-jlcpcb.md](docs/pcba-jlcpcb.md): JLCPCB で部品実装 (PCBA) する場合の調査 (2026-12-21、別セッションで作成)。条件、部品ごとの LCSC 候補、BOM / CPL の作り方、設計側で直す点。
+- [docs/pcba-jlcpcb.md](docs/pcba-jlcpcb.md): **JLCPCB への発注の手順**と、部品実装 (PCBA) する場合の調査 (2026-12-21、別セッションで作成)。条件、部品ごとの LCSC 候補、BOM / CPL の作り方、設計側で直す点。
 - [docs/astra-result.md](docs/astra-result.md) / [docs/review-hellen.md](docs/review-hellen.md): Astra による作業 R と A の結果。
 - **[docs/layout-result-4layer.md](docs/layout-result-4layer.md)**: 4 層での配置・配線 (作業 B) の結果。作業 C / D / E と配線の整理の結果も、この文書の後ろにある。各層の画像と検査結果は `docs/layout-4layer/`。
 - [docs/layout-brief.md](docs/layout-brief.md) / [docs/layout-result.md](docs/layout-result.md): 1 回目の配置・配線の指示書と結果。
