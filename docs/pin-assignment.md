@@ -346,7 +346,7 @@
 | R7 | Device:R | TBD | `hellen-one-common:R0805` | 未実装 (DNP) | 1=`/IN_MAF`, 2=`GNDA` | MAF 入力のプルダウン (v3。値は実機で MAF の出力を見て決める) |
 | F4 | misc:Jumper-Pad-Pad | 3A | `hellen-one-common:PAD-1206-PAD` | 実装 | 1=`/4AG`, 2=`/BATT_FUSED` | 自己電源保持回路の入力ヒューズ (docs/power-hold.md、以下同じ) |
 | D1 | Device:D_TVS | SMBJ22CA | `Diode_SMD:D_SMB` | 実装 | 1=`/BATT_FUSED`, 2=`GND` | 入力の双方向 TVS |
-| K1 | Relay:Relay_SPDT | ACJ1112 | `NB2:Relay_SPDT_Panasonic_ACJ1` | 実装 | 11=`+12V_RAW`, 12=未接続, 14=`/BATT_FUSED`, A1=`/RELAY_COIL`, A2=`/PWR_CTRL` | 4AG の保持スイッチ (NO = 4AG 側、COM = +12V_RAW) |
+| K1 | Relay:Relay_SPDT | ACJ1212 | `NB2:Relay_SPDT_Panasonic_ACJ1` | 実装 | 11=`+12V_RAW`, 12=未接続, 14=`/BATT_FUSED`, A1=`/RELAY_COIL`, A2=`/PWR_CTRL` | 4AG の保持スイッチ (NO = 4AG 側、COM = +12V_RAW) |
 | D2 | Device:D_Schottky | B5819W | `Diode_SMD:D_SOD-123` | 実装 | K=`/RELAY_COIL`, A=`/BATT_FUSED` | K1 のコイルの直列ダイオード (逆接でリレーが引かれないようにする) |
 | D3 | Device:D_Schottky | B5819W | `Diode_SMD:D_SOD-123` | 実装 | K=`/RELAY_COIL`, A=`/PWR_CTRL` | K1 のコイルの還流ダイオード |
 | D4 | Device:D_Schottky | PMEG6030ELP | `Diode_SMD:D_SOD-128` | 実装 | K=`+12V_RAW`, A=`/KEY_12V` | 4AF から A8 への合流 (2026-12-22) |

@@ -26,7 +26,7 @@ C J5 | 43045-0412 | Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_
 C J6 | 5569-06A2 | Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal | 
 C J7 | USB_C | kicad6-libraries:USB_C | 
 C JP7 | SolderJumper_2_Bridged | Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm | exclude_from_bom exclude_from_pos_files
-C K1 | ACJ1112 | NB2:Relay_SPDT_Panasonic_ACJ1 | 
+C K1 | ACJ1212 | NB2:Relay_SPDT_Panasonic_ACJ1 | 
 C M1 | Module:uaefi/0.2 | hellen-one-uaefi-0.2:uaefi | 
 C P1 | 8-5353015-1 | NB2:8-5353015-1 | 
 C P3 | Pad | kicad6-libraries:PAD-TH | 

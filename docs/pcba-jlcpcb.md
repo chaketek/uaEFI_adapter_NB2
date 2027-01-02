@@ -47,7 +47,7 @@ python tools/make_pcba.py
 | ビア | Tented。最小穴径 0.3 mm |
 | PCB Assembly | 有効にする。Economic、Top Side、2 枚か 5 枚 |
 | Tooling holes | **Added by Customer** (2027-01-01 に 3 個置いた) |
-| Confirm Parts Placement | Yes (0.45 ドル) |
+| Confirm Parts Placement | Yes (0.45 ドル)。「Do not confirm automatically」も選ぶ (選ばないと 72 時間で自動承認) |
 | BOM / CPL | 上の 2 つの CSV を入れる |
 
 配置プレビューでは、U1 と U2 (1 番ピン)、D2〜D6 (帯の側)、J7 (差し込み口が右の外側) を見る。JLCPCB の部品の中心は KiCad の原点と違うことがあるので、U2 と J7 は位置のずれも見る。
@@ -198,7 +198,7 @@ LCSC 番号は、部品を買うときの手がかりとして載せた。JLCPCB
 | 番号 | 値 | フットプリント | 扱い | LCSC 候補 | 区分 | 備考 |
 |---|---|---|---|---|---|---|
 | P1 | 8-5353015-1 | `NB2:8-5353015-1` | 手はんだ | C17584239 (TE) | Extended | **JLCPCB の在庫 0** (取り寄せの目安 20.6 ドル)。122 ピン。Hellen も NA6 も、車両コネクタは BOM に番号を入れていない (JLCPCB に載せさせていない) |
-| K1 | ACJ1112 | `NB2:Relay_SPDT_Panasonic_ACJ1` | 手はんだ | C1524362 (Panasonic) | Extended | **JLCPCB の在庫 0** (目安 2.1 ドル)。フットプリントが現物で未確認なので、どのみち自分で合わせる |
+| K1 | ACJ1212 | `NB2:Relay_SPDT_Panasonic_ACJ1` | 手はんだ | 調べていない | - | 2027-01-02 に ACJ1112 (C1524362、JLCPCB の在庫 0) から変えた。モノタロウの注文コード 40818305 (当日出荷、税込 571 円)。フットプリントは現物で未確認なので、どのみち自分で合わせる |
 | J4 | 43045-0212 | `Connector_Molex:Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical` | 手はんだ | C293362 (Molex) | Extended | 在庫 3433、0.39。回路図に番号あり (Template 由来)。NA6 は JLCPCB に載せさせている |
 | J5 | 43045-0412 | `Connector_Molex:Molex_Micro-Fit_3.0_43045-0412_2x02_P3.00mm_Vertical` | 手はんだ | C277721 (Molex) | Extended | 在庫 3.2 万、0.37 |
 | J6 | 5569-06A2 | `Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal` | 手はんだ | C19188572 (HanElectricity 9357WR-2X3P) | Extended | 在庫 1576、0.12。**uaEFI の J3 と同じ番号**。純正品は C114098 (Molex 39-30-1060、在庫 4676、0.52) |
